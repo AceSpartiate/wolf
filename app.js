@@ -23,7 +23,7 @@ const par = () => course().par;
 const NOTEE = { name: '', yards: null, rating: null, slope: null, yds: null, hcp: null };
 const tee = () => course().tees.find(t => t.name === S.tee) || course().tees[course().tees === LIBERTY.tees ? 2 : 0] || NOTEE;
 const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par(), pay: S.pay });
-const TIERS = ['Par or worse', 'Birdie', 'Eagle'];
+const TIERS = ['Par or worse', 'Birdie', 'Eagle', 'Albatross', 'Hole in one'];
 const usd = (v) => '$' + fmt(v);
 const parTot = (ps, a = 0, b = 18) => ps.slice(a, b).reduce((x, y) => x + y, 0);
 const scored = () => S.holes.some(h => h.scores.some(v => v != null));
@@ -75,7 +75,7 @@ function setupView() {
       <button class="step" data-act="pay" data-k="${k}" data-d="-1" aria-label="Less">−</button>
       <div class="sv pay">${usd(S.pay[k])}</div>
       <button class="step" data-act="pay" data-k="${k}" data-d="1" aria-label="More">+</button></div>`).join('')}
-    <p class="hint">Per player, for a 3-man team or each Wolf opponent. A new round starts back at ${PAY.map(usd).join(' / ')}.</p></div>
+    <p class="hint">Per player, for a 3-man team or each Wolf opponent. A hole in one pays its own amount, even on a par 3. A new round starts back at ${PAY.map(usd).join(' / ')}.</p></div>
   <button class="primary" data-act="start">${inRound ? 'Save and go back' : 'Start round'}</button>
   ${inRound ? '<button class="ghost" data-act="newround">New round (clears scores)</button>' : ''}
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
@@ -414,7 +414,8 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
-if (!Array.isArray(S.pay) || S.pay.length !== 3) S.pay = [...PAY];   // rounds saved before variable money
+if (!Array.isArray(S.pay)) S.pay = [...PAY];   // rounds saved before variable money
+if (S.pay.length < PAY.length) S.pay = [...S.pay, ...PAY.slice(S.pay.length)];   // wolf-v8 had par/birdie/eagle only
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
 render();
