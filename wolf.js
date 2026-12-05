@@ -11,7 +11,8 @@
    round.pay = [par, birdie, eagle, albatross, hole in one] $ per player (owner 2026-12-05: "the money should be variable";
    then "Add options for money with albatross and hole in ones ... logical progression for the defaults").
    Default par/birdie/eagle = the sheet's $2/$4/$6, then $8/$10. The sheet itself pays an albatross or ace as an eagle ($6).
-   A hole in one beats its score's own tier (an ace on a par 3 is the hole-in-one amount, not the eagle amount).
+   A hole in one pays the hole-in-one amount on any par, unless round.acePar (owner 2026-12-05 "a toggle that makes it
+   adaptive"): then an ace pays by strokes under par - par 3 = eagle, par 4 = albatross, par 5 = the hole-in-one amount.
 */
 export const PAY = [2, 4, 6, 8, 10];
 export const PAR = [4, 4, 3, 4, 4, 5, 3, 4, 5, 4, 4, 3, 4, 4, 5, 3, 4, 5];
@@ -58,7 +59,7 @@ export function scoreRound(round) {
       const aa = Math.min(...mine) - (mode === 'FW' ? 0.5 : 0), ab = Math.min(...theirs);
       winner = aa < ab ? 'R' : ab < aa ? 'O' : 'T';
       gross = winner === 'R' ? aa + (mode === 'FW' ? 0.5 : 0) : winner === 'O' ? ab : null;
-      if (gross !== null) { const d = gross - par; tier = gross === 1 ? 4 : d <= -3 ? 3 : d === -2 ? 2 : d === -1 ? 1 : 0; base = pay[tier]; }
+      if (gross !== null) { const d = gross - par; tier = (gross === 1 && !round.acePar) || d <= -4 ? 4 : d === -3 ? 3 : d === -2 ? 2 : d === -1 ? 1 : 0; base = pay[tier]; }
     }
     const betX = last3 ? ((H.bet === 'Double' && (h >= 17 || n >= 5)) ? 2 : (H.bet === 'Triple' && h === 18) ? 3 : 1) : 1;
     const wolfX = mode === 'VW' ? 2 : 1;
@@ -73,7 +74,7 @@ export function scoreRound(round) {
     }
     money.forEach((m, i) => { if (m !== null) cum[i] += m; });
     out.push({ hole: h, par, last3, roller, tie, die, picks, mode, partner, allIn, valid, winner, gross, base, betX, wolfX, pool, money,
-      label: label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H) });
+      label: label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H, gross) });
     prevRoller = roller;
   }
   const totals = P.map((_, i) => out.reduce((s, r) => s + (r.money[i] || 0), 0));
@@ -81,7 +82,7 @@ export function scoreRound(round) {
   return { holes: out, totals, balanced: check === 0, n };
 }
 
-function label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H) {
+function label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H, gross) {
   const R = P[roller - 1];
   if (picks && !H.pick) return last3 ? `${R} picks${tie ? ' (tie)' : ''}` : die === 5 ? 'Rolled 5: pick as they hit' : 'Rolled 6: pick';
   if (mode === 'P' && partner === roller) return "Can't pick the roller";
@@ -89,7 +90,8 @@ function label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last
   const team = partner === 0 ? R + (mode === 'VW' ? ' Wolf x2' : mode === 'FW' ? ' Wolf ½' : ' Wolf') : `${R}+${P[partner - 1]}`;
   if (!winner) return team + (betX > 1 ? ` (${betX === 2 ? 'Double' : 'Triple'})` : '');
   if (winner === 'T') return 'Push';
-  return `${winner === 'R' ? team : 'Others'} win, ${['par', 'birdie', 'eagle', 'albatross', 'hole in one!'][tier]}`;
+  const T = ['par', 'birdie', 'eagle', 'albatross', 'hole in one'];
+  return `${winner === 'R' ? team : 'Others'} win, ${gross === 1 ? 'hole in one!' + (tier < 4 ? ` (paid as ${T[tier]})` : '') : T[tier]}`;
 }
 
 /** Bet choices the sheet offers on a last-3 hole (16: Regular/Double, 17: Regular/Double, 18: +Triple). */

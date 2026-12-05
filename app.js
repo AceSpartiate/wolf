@@ -7,7 +7,7 @@ import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atas
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
 const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
-let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], holes: blank(), cur: 0 };
+let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], acePar: false, holes: blank(), cur: 0 };
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -22,9 +22,27 @@ const course = () => S.course || LIBERTY;
 const par = () => course().par;
 const NOTEE = { name: '', yards: null, rating: null, slope: null, yds: null, hcp: null };
 const tee = () => course().tees.find(t => t.name === S.tee) || course().tees[course().tees === LIBERTY.tees ? 2 : 0] || NOTEE;
-const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par(), pay: S.pay });
+const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par(), pay: S.pay, acePar: S.acePar });
 const TIERS = ['Par or worse', 'Birdie', 'Eagle', 'Albatross', 'Hole in one'];
 const usd = (v) => '$' + fmt(v);
+const tierName = (k) => k === 4 && S.acePar ? 'Ace on a par 5' : TIERS[k];
+const payDefault = () => S.pay.join() === PAY.join() && !S.acePar;
+const info = (id, label) => `<button class="info" data-act="info" data-id="${id}" aria-label="What is ${label}?">?</button>`;
+/* The (?) explanations (owner 2026-12-05: "one of those little circles with a question mark ... tells you what something is"). */
+const INFO = {
+  money: () => ['How the money works', `<p>Each amount is what <b>one losing player pays</b> on a hole won by a 3-man team, or what a Wolf wins or loses against each other player.</p>
+    <p>A 2-man team gets 1½ times as much (shown under each amount). Wolf ×2 and Double/Triple multiply on top.</p>
+    <p>Every new round starts back at ${PAY.map(usd).join(' / ')}, with aces paid the same on every hole.</p>`],
+  acepar: () => ['Pay aces by par', `<p><b>Off:</b> every hole in one pays the Hole in one amount (${usd(S.pay[4])}), whatever the par.</p>
+    <p><b>On:</b> a hole in one pays for how far under par it is:<br>par 3 ace = Eagle (${usd(S.pay[2])})<br>par 4 ace = Albatross (${usd(S.pay[3])})<br>par 5 ace = Hole in one (${usd(S.pay[4])})</p>
+    <p>It is <b>${S.acePar ? 'on' : 'off'}</b> for this round.</p>`],
+};
+function infoBox(id) {
+  const [h, body] = INFO[id](), d = document.getElementById('dlg');
+  document.getElementById('dlgBody').innerHTML = `<h3 class="dlgh">${h}</h3><div class="dlgtext">${body}</div><div class="acts"><button data-x="ok">Got it</button></div>`;
+  d.onclick = (e) => { if (e.target.dataset.x || e.target === d) d.close(); };
+  d.showModal();
+}
 const parTot = (ps, a = 0, b = 18) => ps.slice(a, b).reduce((x, y) => x + y, 0);
 const scored = () => S.holes.some(h => h.scores.some(v => v != null));
 
@@ -69,13 +87,16 @@ function setupView() {
   <div class="card"><h2>No-die finish</h2><div class="chips">
     ${[[0, 'Off'], [2, 'Last 2 holes'], [3, 'Last 3 holes']].map(([v, l]) => `<button class="chip ${S.noDie === v ? 'on' : ''}" data-act="nodie" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="hint">${S.noDie ? `On ${S.noDie === 3 ? '16–18' : '17–18'} there is no die: the most-down player picks and sets the bet.` : 'Every hole uses the die.'}</p></div>
-  <div class="card"><div class="h2row"><h2>Money</h2>
-    <button class="mini" data-act="payreset" ${S.pay.join() === PAY.join() ? 'disabled' : ''}>Reset</button></div>
-    ${TIERS.map((l, k) => `<div class="srow"><div class="nm">${l}<small>2-man team ${usd(S.pay[k] * 1.5)}</small></div>
+  <div class="card"><div class="h2row"><h2 class="withinfo">Money per player ${info('money', 'the money')}</h2>
+    <button class="mini" data-act="payreset" ${payDefault() ? 'disabled' : ''}>Reset</button></div>
+    ${TIERS.map((l, k) => `<div class="srow"><div class="nm">${tierName(k)}<small>2-man team ${usd(S.pay[k] * 1.5)}</small></div>
       <button class="step" data-act="pay" data-k="${k}" data-d="-1" aria-label="Less">−</button>
       <div class="sv pay">${usd(S.pay[k])}</div>
       <button class="step" data-act="pay" data-k="${k}" data-d="1" aria-label="More">+</button></div>`).join('')}
-    <p class="hint">Per player, for a 3-man team or each Wolf opponent. A hole in one pays its own amount, even on a par 3. A new round starts back at ${PAY.map(usd).join(' / ')}.</p></div>
+    <div class="togrow"><div class="nm">Pay aces by par ${info('acepar', 'pay aces by par')}
+      <small>${S.acePar ? 'Par 3 ace pays as an eagle, par 4 as an albatross' : 'Every ace pays the Hole in one amount'}</small></div>
+      <button class="sw ${S.acePar ? 'on' : ''}" role="switch" aria-checked="${S.acePar}" aria-label="Pay aces by par" data-act="acepar"></button></div>
+    <p class="hint">New rounds start back at ${PAY.map(usd).join(' / ')}.</p></div>
   <button class="primary" data-act="start">${inRound ? 'Save and go back' : 'Start round'}</button>
   ${inRound ? '<button class="ghost" data-act="newround">New round (clears scores)</button>' : ''}
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
@@ -223,10 +244,10 @@ function rulesView() {
     <p><b>Picking:</b> a partner, or Wolf (doubles the bet), or “forgot to pick” (left the tee without choosing: alone, no double, no ½ stroke).</p>
     <p><b>Scoring:</b> lowest gross on each side is the best ball. Ties push.</p>
     <p><b>No-die finish (optional):</b> no die on the last 3 holes (16–18), or only the last 2 (17–18). The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
-  <div class="card"><h2>Payouts per player${S.pay.join() === PAY.join() ? '' : ' (this round)'}</h2><table class="grid">
+  <div class="card"><h2>Payouts per player${payDefault() ? '' : ' (this round)'}</h2><table class="grid">
     <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
-    ${TIERS.map((l, k) => `<tr><td>${l}</td><td>${usd(S.pay[k])}</td><td>${usd(S.pay[k] * 1.5)}</td></tr>`).join('')}</table>
-    <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays ${S.pay.map(usd).join('/')} and each of the 2 wins ${S.pay.map(v => usd(v * 2)).join('/')}. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top.</p></div>`;
+    ${TIERS.map((l, k) => `<tr><td>${tierName(k)}</td><td>${usd(S.pay[k])}</td><td>${usd(S.pay[k] * 1.5)}</td></tr>`).join('')}</table>
+    <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays ${S.pay.map(usd).join('/')} and each of the 2 wins ${S.pay.map(v => usd(v * 2)).join('/')}. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top. ${S.acePar ? 'Aces pay by par: a par 3 ace as an eagle, a par 4 ace as an albatross.' : 'Any hole in one pays the Hole in one amount.'}</p></div>`;
 }
 
 
@@ -353,7 +374,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'bet') H.bet = b.dataset.b;
   else if (a === 'nodie') S.noDie = +b.dataset.v;
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
-  else if (a === 'payreset') S.pay = [...PAY];
+  else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = false; }
+  else if (a === 'acepar') S.acePar = !S.acePar;
+  else if (a === 'info') return infoBox(b.dataset.id);
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
     H.scores[i] = v == null ? par()[S.cur] : v + +b.dataset.d;
@@ -388,7 +411,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], course: S.course, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: false, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -414,7 +437,8 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
-if (!Array.isArray(S.pay)) S.pay = [...PAY];   // rounds saved before variable money
+if (!Array.isArray(S.pay)) S.pay = [...PAY];
+if (S.acePar === undefined) S.acePar = false;   // rounds saved before variable money
 if (S.pay.length < PAY.length) S.pay = [...S.pay, ...PAY.slice(S.pay.length)];   // wolf-v8 had par/birdie/eagle only
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
