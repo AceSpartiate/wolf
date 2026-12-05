@@ -7,7 +7,7 @@ import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atas
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
 const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
-let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], acePar: false, holes: blank(), cur: 0 };
+let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], acePar: true, holes: blank(), cur: 0 };
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -26,13 +26,13 @@ const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: 
 const TIERS = ['Par or worse', 'Birdie', 'Eagle', 'Albatross', 'Hole in one'];
 const usd = (v) => '$' + fmt(v);
 const tierName = (k) => k === 4 && S.acePar ? 'Ace on a par 5' : TIERS[k];
-const payDefault = () => S.pay.join() === PAY.join() && !S.acePar;
+const payDefault = () => S.pay.join() === PAY.join() && S.acePar;
 const info = (id, label) => `<button class="info" data-act="info" data-id="${id}" aria-label="What is ${label}?">?</button>`;
 /* The (?) explanations (owner 2026-12-05: "one of those little circles with a question mark ... tells you what something is"). */
 const INFO = {
   money: () => ['How the money works', `<p>Each amount is what <b>one losing player pays</b> on a hole won by a 3-man team, or what a Wolf wins or loses against each other player.</p>
     <p>A 2-man team gets 1½ times as much (shown under each amount). Wolf ×2 and Double/Triple multiply on top.</p>
-    <p>Every new round starts back at ${PAY.map(usd).join(' / ')}, with aces paid the same on every hole.</p>`],
+    <p>Every new round starts back at ${PAY.map(usd).join(' / ')}, with aces paid by par.</p>`],
   acepar: () => ['Pay aces by par', `<p><b>Off:</b> every hole in one pays the Hole in one amount (${usd(S.pay[4])}), whatever the par.</p>
     <p><b>On:</b> a hole in one pays for how far under par it is:<br>par 3 ace = Eagle (${usd(S.pay[2])})<br>par 4 ace = Albatross (${usd(S.pay[3])})<br>par 5 ace = Hole in one (${usd(S.pay[4])})</p>
     <p>It is <b>${S.acePar ? 'on' : 'off'}</b> for this round.</p>`],
@@ -374,7 +374,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'bet') H.bet = b.dataset.b;
   else if (a === 'nodie') S.noDie = +b.dataset.v;
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
-  else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = false; }
+  else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = true; }
   else if (a === 'acepar') S.acePar = !S.acePar;
   else if (a === 'info') return infoBox(b.dataset.id);
   else if (a === 'sc') {
@@ -411,7 +411,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: false, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: true, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -438,7 +438,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
 if (!Array.isArray(S.pay)) S.pay = [...PAY];
-if (S.acePar === undefined) S.acePar = false;   // rounds saved before variable money
+if (S.acePar === undefined) S.acePar = true;   // default on (owner 2026-12-05 "Set the adaptive toggle default to on")
 if (S.pay.length < PAY.length) S.pay = [...S.pay, ...PAY.slice(S.pay.length)];   // wolf-v8 had par/birdie/eagle only
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
