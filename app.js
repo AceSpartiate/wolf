@@ -1,7 +1,7 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
-import { scoreRound, PAR } from './wolf.js';
-import { TEES, COURSE } from './tees.js';
+import { scoreRound } from './wolf.js';
+import { LIBERTY, CREDIT, allCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
@@ -15,8 +15,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 const money = (v) => v === null || v === undefined ? '' : v > 0 ? `+$${fmt(v)}` : v < 0 ? `−$${fmt(-v)}` : '$0';
 const fmt = (v) => Number.isInteger(v) ? v : v.toFixed(2);
 const cls = (v) => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
-const tee = () => TEES.find(t => t.name === S.tee) || TEES[2];
-const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes });
+// The round's course (2026-12-05): S.course = null for Liberty (built in), else the whole course object, so a saved round
+// keeps its pars even if the course is later edited or removed from the phone.
+const course = () => S.course || LIBERTY;
+const par = () => course().par;
+const NOTEE = { name: '', yards: null, rating: null, slope: null, yds: null, hcp: null };
+const tee = () => course().tees.find(t => t.name === S.tee) || course().tees[course().tees === LIBERTY.tees ? 2 : 0] || NOTEE;
+const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par() });
+const parTot = (ps, a = 0, b = 18) => ps.slice(a, b).reduce((x, y) => x + y, 0);
+const scored = () => S.holes.some(h => h.scores.some(v => v != null));
 
 function die(n) {
   const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]],
@@ -31,13 +38,15 @@ function render() {
   if (S.view === 'board') return boardView();
   if (S.view === 'card') return cardView();
   if (S.view === 'rules') return rulesView();
+  if (S.view === 'course') return courseView();
+  if (S.view === 'editcourse') return editCourseView();
   return holeView();
 }
 
 function setupView() {
   const inRound = S.players.length >= 4;
   $app.innerHTML = `
-  <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${COURSE}</div></div>
+  <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${esc(course().name)}</div></div>
     ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
   <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
     <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
@@ -45,9 +54,14 @@ function setupView() {
       <input data-name="${i}" value="${esc(p)}" placeholder="${i >= 4 ? `Player ${i + 1} (optional)` : 'Player ' + (i + 1)}" autocomplete="off" autocapitalize="words">
       <button class="mv" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''}>▲</button></div>`).join('')}
     <p class="hint">Four, five or six names: the rules switch on their own. The roller rotates in this order.</p></div>
+  <div class="card"><div class="h2row"><h2>Course</h2>
+    <button class="mini dark" data-act="view" data-v="course" ${scored() ? 'disabled' : ''}>Change</button></div>
+    <div class="cname">${esc(course().name)}</div>
+    <p class="hint">${esc(course().place || '')}${course().place ? ' · ' : ''}Par ${parTot(par())}${scored() ? ' · start a new round to change course' : ''}</p></div>
   <div class="card"><h2>Tees</h2>
-    <select data-tee>${TEES.map(t => `<option ${t.name === S.tee ? 'selected' : ''}>${t.name}</option>`).join('')}</select>
-    <p class="hint">${tee().yards.toLocaleString()} yds · ${tee().rating.toFixed(1)} / ${tee().slope}</p></div>
+    ${course().tees.length ? `<select data-tee>${course().tees.map(t => `<option ${t.name === tee().name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+    <p class="hint">${[tee().yards ? tee().yards.toLocaleString() + ' yds' : '', tee().rating ? tee().rating.toFixed(1) + ' / ' + (tee().slope || '?') : ''].filter(Boolean).join(' · ') || 'No yardage for these tees.'}</p>`
+    : '<p class="hint" style="margin:0">No tee details for this course. Not needed: the money only uses each hole’s par.</p>'}</div>
   <div class="card"><h2>No-die finish</h2><div class="chips">
     ${[[0, 'Off'], [2, 'Last 2 holes'], [3, 'Last 3 holes']].map(([v, l]) => `<button class="chip ${S.noDie === v ? 'on' : ''}" data-act="nodie" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="hint">${S.noDie ? `On ${S.noDie === 3 ? '16–18' : '17–18'} there is no die: the most-down player picks and sets the bet.` : 'Every hole uses the die.'}</p></div>
@@ -59,11 +73,11 @@ function setupView() {
 function holeView() {
   const R = scoreRound(round()), h = R.holes[S.cur], H = S.holes[S.cur], n = R.n, T = tee(), P = S.players;
   const name = (i) => esc(P[i - 1]);
-  let html = `<div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${esc(T.name)} tees</div></div>
+  let html = `<div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${T.name ? esc(T.name) + ' tees' : esc(course().name)}</div></div>
     <button class="iconbtn" data-act="view" data-v="setup">Setup</button></div>
   <div class="strip">${R.holes.map((x, i) => `<button data-act="go" data-i="${i}" class="${i === S.cur ? 'cur' : x.winner ? 'done' : ''}">${i + 1}</button>`).join('')}</div>
   <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
-    <div class="facts"><span><b>${T.yds[S.cur]}</b>yds</span><span><b>${T.hcp[S.cur]}</b>hcp</span></div>
+    <div class="facts">${T.yds ? `<span><b>${T.yds[S.cur]}</b>yds</span>` : ''}${T.hcp ? `<span><b>${T.hcp[S.cur]}</b>hcp</span>` : ''}</div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
     ${h.last3 ? `<span class="tag">Last ${S.noDie} · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
 
@@ -151,9 +165,9 @@ function boardView() {
 function gross() {
   const n = Math.min(S.players.length, 6), P = S.players.slice(0, n);
   return P.map((name, i) => {
-    let st = 0, par = 0, thru = 0;
-    S.holes.forEach((h, k) => { const v = h.scores[i]; if (v != null) { st += v; par += PAR[k]; thru++; } });
-    return { i, name, st, toPar: st - par, thru };
+    let st = 0, pp = 0, thru = 0; const ps = par();
+    S.holes.forEach((h, k) => { const v = h.scores[i]; if (v != null) { st += v; pp += ps[k]; thru++; } });
+    return { i, name, st, toPar: st - pp, thru };
   });
 }
 const toPar = (v) => v === 0 ? 'E' : v > 0 ? '+' + v : '−' + -v;
@@ -169,16 +183,16 @@ function cardView() {
   const skins = P.map(() => 0);
   const row = (k) => {
     const L = lowOf(k, n); if (L && L.skin !== null) skins[L.skin]++;
-    return `<tr data-act="go" data-i="${k}"><td>${k + 1}</td><td class="par">${PAR[k]}</td>${P.map((_, i) => {
-      const v = S.holes[k].scores[i], c = v == null ? '' : v < PAR[k] - 1 ? 'eg' : v < PAR[k] ? 'bd' : v > PAR[k] + 1 ? 'db' : v > PAR[k] ? 'bg' : '';
+    return `<tr data-act="go" data-i="${k}"><td>${k + 1}</td><td class="par">${par()[k]}</td>${P.map((_, i) => {
+      const v = S.holes[k].scores[i], c = v == null ? '' : v < par()[k] - 1 ? 'eg' : v < par()[k] ? 'bd' : v > par()[k] + 1 ? 'db' : v > par()[k] ? 'bg' : '';
       const lo = L && L.who.includes(i) ? (L.skin === i ? ' skin' : ' low') : '';
       return `<td><span class="sc ${c}${lo}">${v ?? ''}</span></td>`; }).join('')}
       <td class="lowc">${!L ? '' : L.skin !== null ? `<b>${L.lo}</b> ${esc(P[L.skin].slice(0, 6))}` : `${L.lo} tie`}</td></tr>`;
   };
-  const sum = (a, b, label) => `<tr class="tot"><td>${label}</td><td class="par">${PAR.slice(a, b).reduce((x, y) => x + y, 0)}</td>${P.map((_, i) => {
+  const sum = (a, b, label) => `<tr class="tot"><td>${label}</td><td class="par">${parTot(par(), a, b)}</td>${P.map((_, i) => {
     const v = S.holes.slice(a, b).map(h => h.scores[i]).filter(x => x != null); return `<td>${v.length ? v.reduce((x, y) => x + y, 0) : ''}</td>`; }).join('')}<td></td></tr>`;
   const body = [...Array(9).keys()].map(row).join('') + sum(0, 9, 'Out') + [...Array(9).keys()].map(k => row(k + 9)).join('') + sum(9, 18, 'In') + sum(0, 18, 'Tot');
-  $app.innerHTML = `<div class="top"><div><h1>Scorecard</h1><div class="sub">${esc(S.tee)} tees · gross</div></div>
+  $app.innerHTML = `<div class="top"><div><h1>Scorecard</h1><div class="sub">${tee().name ? esc(tee().name) + ' tees · ' : ''}gross</div></div>
     <button class="iconbtn" data-act="view" data-v="hole">Back to hole ${S.cur + 1}</button></div>
   <div class="card"><h2>Gross standings</h2>${order.length ? order.map((g, k) => `<div class="lb"><span class="pl">${k + 1}</span>
     <span class="nm">${esc(g.name)}<br><span class="hint" style="margin:0">${g.st} strokes · thru ${g.thru}</span></span>
@@ -202,6 +216,70 @@ function rulesView() {
     <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
     <tr><td>Par or worse</td><td>$2</td><td>$3</td></tr><tr><td>Birdie</td><td>$4</td><td>$6</td></tr><tr><td>Eagle</td><td>$6</td><td>$9</td></tr></table>
     <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays $2/$4/$6 and each of the 2 wins $4/$8/$12. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top.</p></div>`;
+}
+
+
+/* ---------------- courses ---------------- */
+const STATES = 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' ');
+let CV = { q: '', st: 'TX', results: null, busy: false, err: '' };   // search screen (not saved)
+let ED = null;                                                       // course being checked: { course, warn, isNew }
+
+function courseView() {
+  const cur = course().id;
+  $app.innerHTML = `
+  <div class="top"><div><h1>Course</h1><div class="sub">Pick one, find one, or type one in</div></div>
+    <button class="iconbtn" data-act="view" data-v="setup">Back</button></div>
+  <div class="card"><h2>On this phone</h2>
+    ${allCourses().map(c => `<div class="crow ${c.id === cur ? 'on' : ''}"><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(c.place || '')}${c.place ? ' · ' : ''}Par ${parTot(c.par)}${c.id === cur ? ' · in use' : ''}</span></button>
+      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`).join('')}</div>
+  <div class="card"><h2>Find a course</h2>
+    <div class="srch"><input data-q value="${esc(CV.q)}" placeholder="Course name or city" autocomplete="off" enterkeyhint="search">
+      <select data-st><option value="">Any</option>${STATES.map(x => `<option ${x === CV.st ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+    <button class="primary" style="margin-top:10px" data-act="csearch" ${CV.busy ? 'disabled' : ''}>${CV.busy ? 'Searching…' : 'Search'}</button>
+    ${CV.err ? `<p class="warn">${esc(CV.err)}</p>` : ''}
+    ${CV.results ? (CV.results.length ? CV.results.map((r, i) => `<button class="cres" data-act="cres" data-i="${i}"><b>${esc(r.name)}</b>
+      <span class="hint" style="margin:0">${esc(r.place)}${r.par ? ' · par ' + r.par : ''}</span></button>`).join('')
+      : '<p class="hint">No courses found. Try fewer words, another state, or type it in.</p>') : ''}
+    <p class="hint">Needs signal. You check the pars before it is saved. ${CREDIT}.</p></div>
+  <button class="ghost" data-act="cnew">Type a course in</button>`;
+}
+
+function editCourseView() {
+  const c = ED.course, warn = [...ED.warn, ...checkPars(c, ED.listedPar).filter(w => c.src !== 'typed' || !w.startsWith('Every hole'))];   // typed-in starts as all 4s
+  $app.innerHTML = `
+  <div class="top"><div><h1>Check the course</h1><div class="sub">Tap a par to change it (3 → 4 → 5)</div></div>
+    <button class="iconbtn" data-act="view" data-v="course">Back</button></div>
+  <div class="card"><h2>Name</h2>
+    <input data-cname value="${esc(c.name)}" placeholder="Course name" autocomplete="off" autocapitalize="words">
+    <input data-cplace value="${esc(c.place)}" placeholder="City, state (optional)" autocomplete="off" style="margin-top:8px"></div>
+  ${warn.length ? `<div class="card warnbox">${warn.map(w => `<p>⚠ ${esc(w)}</p>`).join('')}</div>` : ''}
+  <div class="card"><h2>Pars</h2>
+    <div class="pars">${c.par.map((p, i) => `<button data-act="cpar" data-i="${i}" class="p${p}"><small>${i + 1}</small>${p}</button>`).join('')}</div>
+    <p class="hint">Out ${parTot(c.par, 0, 9)} · In ${parTot(c.par, 9, 18)} · Total <b>${parTot(c.par)}</b></p></div>
+  <div class="card"><h2>Tees</h2><p class="hint" style="margin:0">${c.tees.length ? c.tees.map(t => esc(t.name) + (t.rating ? ` (${t.rating.toFixed(1)}/${t.slope || '?'})` : '')).join(' · ')
+    : 'None. Not needed: the money only uses par.'}</p></div>
+  <button class="primary" data-act="csave">Save and use this course</button>
+  ${ED.isNew ? '' : '<button class="ghost" data-act="cdel">Remove from this phone</button>'}`;
+}
+
+async function doSearch() {
+  if (CV.q.trim().length < 3) { CV.err = 'Type at least 3 letters.'; return render(); }
+  CV.busy = true; CV.err = ''; render();
+  try { CV.results = await searchCourses(CV.q, CV.st); } catch (e) { CV.err = e.message; CV.results = null; }
+  CV.busy = false; render();
+}
+async function openResult(i) {
+  const hit = CV.results[i]; CV.busy = true; CV.err = ''; render();
+  try { const { course: c, warn, listedPar } = await fetchCourse(hit); ED = { course: c, warn, listedPar, isNew: true }; S.view = 'editcourse'; window.scrollTo(0, 0); }
+  catch (e) { CV.err = e.message; }
+  CV.busy = false; save(); render();
+}
+function useCourse(c) {
+  if (scored()) return alert('Scores are already in. Start a new round to change course.');
+  S.course = c.src === 'built-in' ? null : c;
+  S.tee = c.src === 'built-in' ? 'White/Blue' : (c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
+  S.view = 'setup'; window.scrollTo(0, 0);
 }
 
 /* ---------------- actions ---------------- */
@@ -241,7 +319,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'nodie') S.noDie = +b.dataset.v;
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
-    H.scores[i] = v == null ? PAR[S.cur] : v + +b.dataset.d;
+    H.scores[i] = v == null ? par()[S.cur] : v + +b.dataset.d;
     if (H.scores[i] < 1) H.scores[i] = null; if (H.scores[i] > 15) H.scores[i] = 15;
   }
   else if (a === 'up') { const i = +b.dataset.i; [S.draft[i - 1], S.draft[i]] = [S.draft[i], S.draft[i - 1]]; }
@@ -253,10 +331,23 @@ document.addEventListener('click', (e) => {
     if (S.holes.some(h => h.scores.length) && old && old !== names.length) return alert('You can rename players mid-round but not change how many. Start a new round for that.');
     renamePicks(S.players, names); S.players = names; S.view = 'hole';
   }
+  else if (a === 'csearch') return doSearch();
+  else if (a === 'cres') return openResult(+b.dataset.i);
+  else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) useCourse(c); }
+  else if (a === 'cedit') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) { ED = { course: JSON.parse(JSON.stringify(c)), warn: [], isNew: false }; S.view = 'editcourse'; window.scrollTo(0, 0); } }
+  else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; S.view = 'editcourse'; window.scrollTo(0, 0); }
+  else if (a === 'cpar') { const i = +b.dataset.i; ED.course.par[i] = ED.course.par[i] === 5 ? 3 : ED.course.par[i] + 1; }
+  else if (a === 'csave') {
+    const c = ED.course; c.name = c.name.trim(); c.place = c.place.trim();
+    if (!c.name) return alert('Give the course a name.');
+    saveCourse(c); ED = null; useCourse(c);
+  }
+  else if (a === 'cdel') return confirmBox(`Remove ${esc(ED.course.name || 'this course')} from this phone?`, () => {
+    removeCourse(ED.course.id); ED = null; S.view = 'course'; save(); render(); });
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -265,6 +356,9 @@ function renamePicks(oldP, newP) {
 }
 document.addEventListener('input', (e) => {
   const t = e.target;
+  if (t.matches('[data-q]')) CV.q = t.value;
+  if (t.matches('[data-cname]')) ED.course.name = t.value;
+  if (t.matches('[data-cplace]')) ED.course.place = t.value;
   if (t.dataset.name !== undefined) {
     S.draft[+t.dataset.name] = t.value; save();
     const c = document.querySelector('[data-act="clearnames"]'); if (c) c.disabled = !S.draft.some(x => x.trim());
@@ -273,8 +367,11 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-tee]')) { S.tee = t.value; save(); render(); }
+  if (t.matches('[data-st]')) CV.st = t.value;
 });
 
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
+if (S.view === 'editcourse' || S.view === 'course') S.view = 'setup';   // ED/CV are not saved across reloads
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
 render();

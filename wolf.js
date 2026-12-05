@@ -18,7 +18,7 @@ export function scoreRound(round) {
   const cum = new Array(n).fill(0);            // money so far, for the last-3 "most down" rule
   let prevRoller = 0;
   for (let h = 1; h <= 18; h++) {
-    const H = round.holes[h - 1] || {}, par = PAR[h - 1];
+    const H = round.holes[h - 1] || {}, par = (round.par || PAR)[h - 1];   // round.par: the chosen course (2026-12-05)
     // No-die finish (owner 2026-12-04): last 3 holes (the sheet's checkbox) or sometimes only the last 2. `last3` = this hole has no die.
     const N = round.noDie ?? (round.last3 ? 3 : 0);
     const last3 = N > 0 && h > 18 - N;

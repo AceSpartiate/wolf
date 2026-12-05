@@ -1,0 +1,75 @@
+/* Courses (owner 2026-12-05: "an option for other golf courses", any course, phone app only; the Google Sheet stays
+   Liberty-only). A course = { id, name, place, par[18], tees[{ name, yards, rating, slope, yds[18]|null, hcp[18]|null }], src }.
+   Liberty is built in. Others come from a free search (OpenGolfAPI: OpenStreetMap-based, ODbL, no key, CORS open) or are
+   typed in; either way the player checks the pars, and the course is saved on this phone only.
+   ceiling: the search is name-based and its small-course data is patchy (some entries are filler such as eighteen
+   par-4s), so fetched pars are always shown for checking with warnings, never used blind. */
+import { TEES, COURSE } from './tees.js';
+import { PAR } from './wolf.js';
+
+export const LIBERTY = { id: 'liberty', name: COURSE, place: 'Liberty, TX', par: PAR, tees: TEES, src: 'built-in' };
+const KEY = 'wolf.courses.v1';
+const API = 'https://api.opengolfapi.org/v1/courses';
+export const CREDIT = 'Course search: OpenGolfAPI · data © OpenStreetMap contributors (ODbL)';
+
+export function savedCourses() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+export function saveCourse(c) {
+  const all = savedCourses().filter(x => x.id !== c.id);
+  all.unshift(c);
+  localStorage.setItem(KEY, JSON.stringify(all.slice(0, 40)));
+}
+export function removeCourse(id) { localStorage.setItem(KEY, JSON.stringify(savedCourses().filter(x => x.id !== id))); }
+export const allCourses = () => [LIBERTY, ...savedCourses()];
+
+async function getJSON(url) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status === 429 ? 'Too many searches today; try again tomorrow.' : `Search failed (${r.status}).`);
+    return await r.json();
+  } catch (e) {
+    throw new Error(e.name === 'AbortError' || e instanceof TypeError ? 'No connection to the course search. Check your signal, or type the course in.' : e.message);
+  } finally { clearTimeout(t); }
+}
+
+export async function searchCourses(q, state) {
+  const d = await getJSON(`${API}/search?q=${encodeURIComponent(q.trim())}${state ? `&state=${state}` : ''}`);
+  return (d.courses || []).filter(c => c.name).slice(0, 25)
+    .map(c => ({ id: c.id, name: c.name, place: [c.city, c.state].filter(Boolean).join(', '), par: c.par }));
+}
+
+/* Fetch one course's holes + tees and turn them into a draft course plus warnings for the player to check. */
+export async function fetchCourse(hit) {
+  const [h, t] = await Promise.all([getJSON(`${API}/${hit.id}/holes`), getJSON(`${API}/${hit.id}/tees`).catch(() => ({ tees: [] }))]);
+  let holes = (h.holes || []).filter(x => x.number >= 1).sort((a, b) => a.number - b.number);
+  const warn = [];
+  if (!holes.length) warn.push('The search has no hole-by-hole pars for this course. Set each par below.');
+  let nine = false;
+  if (holes.length === 9) { nine = true; holes = [...holes, ...holes]; warn.push('This is a 9-hole course: the 9 are played twice. Check the back nine.'); }
+  if (holes.length && holes.length !== 18) { warn.push(`The search has ${holes.length} holes, not 18. Check every par.`); holes = []; }
+  const par = holes.length ? holes.map(x => [3, 4, 5].includes(x.par) ? x.par : 4) : new Array(18).fill(4);
+  if (holes.some(x => ![3, 4, 5].includes(x.par))) warn.push('Some holes had no par; they are set to 4. Check them.');
+  const tees = (t.tees || []).filter(x => x.tee_name).map(x => {
+    const col = (x.tee_color || x.tee_name || '').toLowerCase();
+    const yds = holes.length && holes.every(z => z.yardages && z.yardages[col]) ? holes.map(z => z.yardages[col]) : null;
+    const hcp = holes.length && holes.every(z => z.handicap_index) ? holes.map(z => z.handicap_index) : null;
+    return { name: x.tee_name + (x.gender === 'Female' ? ' (Women)' : ''), yards: (x.yardage || 0) * (nine ? 2 : 1) || null,
+             rating: x.course_rating ? x.course_rating * (nine && x.course_rating < 50 ? 2 : 1) : null,
+             slope: x.slope || null, yds, hcp };
+  });
+  const course = { id: 'oga-' + hit.id, name: hit.name, place: hit.place, par, tees, src: 'search' };
+  return { course, warn, listedPar: hit.par || null };   // par checks run live in the editor, so fixes clear them
+}
+
+/* Warnings about a set of pars (fetched or typed). listedPar = the course total the search reported, if any. */
+export function checkPars(c, listedPar) {
+  const w = [], tot = c.par.reduce((a, b) => a + b, 0);
+  if (c.par.every(p => p === c.par[0])) w.push(`Every hole is a par ${c.par[0]}. That is almost surely wrong: check the scorecard.`);
+  if (listedPar && listedPar !== tot && listedPar * 2 !== tot) w.push(`The holes add up to ${tot}, but the course is listed as par ${listedPar}. One of them is off.`);
+  if (tot < 60 || tot > 76) w.push(`Total par ${tot} is unusual for 18 holes. Double-check.`);
+  return w;
+}
+
+export function blankCourse() {
+  return { id: 'my-' + Date.now().toString(36), name: '', place: '', par: new Array(18).fill(4), tees: [], src: 'typed' };
+}
