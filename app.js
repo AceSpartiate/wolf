@@ -39,7 +39,8 @@ function setupView() {
   $app.innerHTML = `
   <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${COURSE}</div></div>
     ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
-  <div class="card"><h2>Players, in tee order</h2>
+  <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
+    <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
     ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
       <input data-name="${i}" value="${esc(p)}" placeholder="${i >= 4 ? `Player ${i + 1} (optional)` : 'Player ' + (i + 1)}" autocomplete="off" autocapitalize="words">
       <button class="mv" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''}>▲</button></div>`).join('')}
@@ -252,6 +253,8 @@ document.addEventListener('click', (e) => {
     if (S.holes.some(h => h.scores.length) && old && old !== names.length) return alert('You can rename players mid-round but not change how many. Start a new round for that.');
     renamePicks(S.players, names); S.players = names; S.view = 'hole';
   }
+  else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
+    S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
     S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
@@ -262,7 +265,10 @@ function renamePicks(oldP, newP) {
 }
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.dataset.name !== undefined) { S.draft[+t.dataset.name] = t.value; save(); }
+  if (t.dataset.name !== undefined) {
+    S.draft[+t.dataset.name] = t.value; save();
+    const c = document.querySelector('[data-act="clearnames"]'); if (c) c.disabled = !S.draft.some(x => x.trim());
+  }
 });
 document.addEventListener('change', (e) => {
   const t = e.target;
