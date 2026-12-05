@@ -120,3 +120,14 @@ dialog::backdrop { background: rgba(0,0,0,.5); }
 dialog .acts { display: flex; gap: 10px; margin-top: 14px; }
 dialog .acts button { flex: 1; padding: 13px; border-radius: 12px; font-weight: 800; background: #fff; border: 2px solid var(--line); }
 dialog .acts button.dang { background: var(--red); color: #fff; border-color: var(--red); }
+/* scorecard */
+.bar button { padding: 15px 8px; white-space: nowrap; }
+table.card18 td { padding: 4px 2px; }
+table.card18 .par { color: var(--muted); }
+table.card18 tr.tot td { font-weight: 800; background: rgba(0,0,0,.04); }
+.sc { display: inline-grid; place-items: center; min-width: 26px; height: 26px; font-weight: 700; font-size: 15px; }
+.sc.bd { border: 1.5px solid currentColor; border-radius: 99px; } .sc.eg { border: 3px double currentColor; border-radius: 99px; }
+.sc.bg { border: 1.5px solid currentColor; } .sc.db { border: 3px double currentColor; }
+.sc.low { background: #e6e0cf; } .sc.skin { background: var(--gold); color: #3a2a00; }
+.sc.low:not(.bd):not(.eg), .sc.skin:not(.bd):not(.eg) { border-radius: 6px; }
+.lowc { font-size: 12px; white-space: nowrap; text-align: left !important; }

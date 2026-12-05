@@ -29,6 +29,7 @@ function die(n) {
 function render() {
   if (S.view === 'setup') return setupView();
   if (S.view === 'board') return boardView();
+  if (S.view === 'card') return cardView();
   if (S.view === 'rules') return rulesView();
   return holeView();
 }
@@ -122,6 +123,7 @@ function holeView() {
   }
   html += `<div class="bar"><div class="in"><button data-act="go" data-i="${S.cur - 1}" ${S.cur === 0 ? 'disabled' : ''}>◀</button>
     <button data-act="view" data-v="board">$ Board</button>
+    <button data-act="view" data-v="card">Card</button>
     <button class="go" data-act="go" data-i="${S.cur + 1}" ${S.cur === 17 ? 'disabled' : ''}>Hole ${Math.min(S.cur + 2, 18)} ▶</button></div></div>`;
   $app.innerHTML = html;
   const cur = $app.querySelector('.strip .cur'); if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 120;
@@ -138,8 +140,52 @@ function boardView() {
     <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
   <div class="card"><h2>Hole by hole</h2><table class="grid"><tr><th>#</th>${P.map(p => `<th>${esc(p.slice(0, 6))}</th>`).join('')}</tr>
     ${R.holes.map((h, i) => `<tr data-act="go" data-i="${i}"><td>${h.hole}</td>${P.map((_, k) => `<td class="${cls(h.money[k])}">${money(h.money[k])}</td>`).join('')}</tr>`).join('')}</table></div>
+  <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>
   <button class="ghost" data-act="newround">New round</button>`;
+}
+
+/* Gross standings + a normal scorecard. Each hole's low score is ringed; a lone low (gross skin, ties = no skin, owner
+   2026-12-04) is gold and named in the Low column, so groups can compare lows phone to phone. */
+function gross() {
+  const n = Math.min(S.players.length, 6), P = S.players.slice(0, n);
+  return P.map((name, i) => {
+    let st = 0, par = 0, thru = 0;
+    S.holes.forEach((h, k) => { const v = h.scores[i]; if (v != null) { st += v; par += PAR[k]; thru++; } });
+    return { i, name, st, toPar: st - par, thru };
+  });
+}
+const toPar = (v) => v === 0 ? 'E' : v > 0 ? '+' + v : '−' + -v;
+function lowOf(k, n) {
+  const sc = S.holes[k].scores.slice(0, n);
+  if (sc.length < n || sc.some(v => v == null)) return null;   // wait for the whole group
+  const lo = Math.min(...sc), who = sc.map((v, i) => v === lo ? i : -1).filter(i => i >= 0);
+  return { lo, who, skin: who.length === 1 ? who[0] : null };
+}
+function cardView() {
+  const G = gross(), n = G.length, P = G.map(g => g.name);
+  const order = [...G].filter(g => g.thru).sort((a, b) => a.toPar - b.toPar || b.thru - a.thru);
+  const skins = P.map(() => 0);
+  const row = (k) => {
+    const L = lowOf(k, n); if (L && L.skin !== null) skins[L.skin]++;
+    return `<tr data-act="go" data-i="${k}"><td>${k + 1}</td><td class="par">${PAR[k]}</td>${P.map((_, i) => {
+      const v = S.holes[k].scores[i], c = v == null ? '' : v < PAR[k] - 1 ? 'eg' : v < PAR[k] ? 'bd' : v > PAR[k] + 1 ? 'db' : v > PAR[k] ? 'bg' : '';
+      const lo = L && L.who.includes(i) ? (L.skin === i ? ' skin' : ' low') : '';
+      return `<td><span class="sc ${c}${lo}">${v ?? ''}</span></td>`; }).join('')}
+      <td class="lowc">${!L ? '' : L.skin !== null ? `<b>${L.lo}</b> ${esc(P[L.skin].slice(0, 6))}` : `${L.lo} tie`}</td></tr>`;
+  };
+  const sum = (a, b, label) => `<tr class="tot"><td>${label}</td><td class="par">${PAR.slice(a, b).reduce((x, y) => x + y, 0)}</td>${P.map((_, i) => {
+    const v = S.holes.slice(a, b).map(h => h.scores[i]).filter(x => x != null); return `<td>${v.length ? v.reduce((x, y) => x + y, 0) : ''}</td>`; }).join('')}<td></td></tr>`;
+  const body = [...Array(9).keys()].map(row).join('') + sum(0, 9, 'Out') + [...Array(9).keys()].map(k => row(k + 9)).join('') + sum(9, 18, 'In') + sum(0, 18, 'Tot');
+  $app.innerHTML = `<div class="top"><div><h1>Scorecard</h1><div class="sub">${esc(S.tee)} tees · gross</div></div>
+    <button class="iconbtn" data-act="view" data-v="hole">Back to hole ${S.cur + 1}</button></div>
+  <div class="card"><h2>Gross standings</h2>${order.length ? order.map((g, k) => `<div class="lb"><span class="pl">${k + 1}</span>
+    <span class="nm">${esc(g.name)}<br><span class="hint" style="margin:0">${g.st} strokes · thru ${g.thru}</span></span>
+    <span class="amt">${toPar(g.toPar)}</span></div>`).join('') : '<p class="hint">No scores yet.</p>'}</div>
+  <div class="card"><table class="grid card18"><tr><th>#</th><th class="par">Par</th>${P.map(p => `<th>${esc(p.slice(0, 5))}</th>`).join('')}<th>Low</th></tr>${body}
+    <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${skins[i] || ''}</td>`).join('')}<td></td></tr></table>
+    <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.</p></div>
+  <button class="ghost" data-act="view" data-v="board">$ Money board</button>`;
 }
 
 function rulesView() {
