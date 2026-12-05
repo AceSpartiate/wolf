@@ -2,6 +2,7 @@
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
 import { scoreRound } from './wolf.js';
 import { LIBERTY, CREDIT, allCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
+import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
@@ -40,6 +41,7 @@ function render() {
   if (S.view === 'rules') return rulesView();
   if (S.view === 'course') return courseView();
   if (S.view === 'editcourse') return editCourseView();
+  if (S.view === 'atasc') return atascView();
   return holeView();
 }
 
@@ -55,7 +57,7 @@ function setupView() {
       <button class="mv" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''}>▲</button></div>`).join('')}
     <p class="hint">Four, five or six names: the rules switch on their own. The roller rotates in this order.</p></div>
   <div class="card"><div class="h2row"><h2>Course</h2>
-    <button class="mini dark" data-act="view" data-v="course" ${scored() ? 'disabled' : ''}>Change</button></div>
+    <button class="mini dark" ${course().group === 'atascocita' ? 'data-act="atasc"' : 'data-act="view" data-v="course"'} ${scored() ? 'disabled' : ''}>Change</button></div>
     <div class="cname">${esc(course().name)}</div>
     <p class="hint">${esc(course().place || '')}${course().place ? ' · ' : ''}Par ${parTot(par())}${scored() ? ' · start a new round to change course' : ''}</p></div>
   <div class="card"><h2>Tees</h2>
@@ -232,7 +234,8 @@ function courseView() {
   <div class="card"><h2>On this phone</h2>
     ${allCourses().map(c => `<div class="crow ${c.id === cur ? 'on' : ''}"><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
       <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(c.place || '')}${c.place ? ' · ' : ''}Par ${parTot(c.par)}${c.id === cur ? ' · in use' : ''}</span></button>
-      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`).join('')}</div>
+      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`
+      + (c.id === LIBERTY.id ? atascRow() : '')).join('')}</div>
   <div class="card"><h2>Find a course</h2>
     <div class="srch"><input data-q value="${esc(CV.q)}" placeholder="Course name or city" autocomplete="off" enterkeyhint="search">
       <select data-st><option value="">Any</option>${STATES.map(x => `<option ${x === CV.st ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -263,6 +266,28 @@ function editCourseView() {
   ${ED.isNew ? '' : '<button class="ghost" data-act="cdel">Remove from this phone</button>'}`;
 }
 
+/* Atascocita: 3 nines, any front + any back (atascocita.js). AT = the picker's choice (not saved). */
+let AT = { f: 'Pinehurst', b: 'Point' };
+function atascRow() {
+  const c = course(), on = c.group === 'atascocita';
+  return `<div class="crow ${on ? 'on' : ''}"><button class="cpick" data-act="atasc">
+    <b>${ATASC_NAME}</b><span class="hint" style="margin:0">${ATASC_PLACE} · 3 nines: pick front and back${on ? ` · in use: ${esc(c.front)}/${esc(c.back)}` : ''}</span></button>
+    <span class="chev">›</span></div>`;
+}
+function atascView() {
+  const c = atascocita(AT.f, AT.b), row = (side, pick) => `<div class="nines">${NINE_NAMES.map(n =>
+    `<button class="nine ${n === pick ? 'on' : ''}" data-act="${side}" data-n="${n}"><b>${n}</b><small>Par ${ninePar(n)}</small></button>`).join('')}</div>`;
+  $app.innerHTML = `
+  <div class="top"><div><h1>Atascocita</h1><div class="sub">Pick the nine you start on and the nine you finish on</div></div>
+    <button class="iconbtn" data-act="view" data-v="course">Back</button></div>
+  <div class="card"><h2>Front nine · holes 1–9</h2>${row('afront', AT.f)}</div>
+  <div class="card"><h2>Back nine · holes 10–18</h2>${row('aback', AT.b)}</div>
+  <div class="card"><div class="cname">${esc(AT.f)} / ${esc(AT.b)}</div>
+    <p class="hint">Par ${parTot(c.par)} · Out ${parTot(c.par, 0, 9)} · In ${parTot(c.par, 9, 18)}${AT.f === AT.b ? ` · ${esc(AT.f)} played twice` : ''}</p>
+    <p class="hint" style="margin-top:4px">${c.tees.filter(t => !/Women/.test(t.name)).map(t => `${esc(t.name)} ${t.yards.toLocaleString()}`).join(' · ')} yds</p></div>
+  <button class="primary" data-act="ause">Play ${esc(AT.f)} / ${esc(AT.b)}</button>`;
+}
+
 async function doSearch() {
   if (CV.q.trim().length < 3) { CV.err = 'Type at least 3 letters.'; return render(); }
   CV.busy = true; CV.err = ''; render();
@@ -278,7 +303,8 @@ async function openResult(i) {
 function useCourse(c) {
   if (scored()) return alert('Scores are already in. Start a new round to change course.');
   S.course = c.id === LIBERTY.id ? null : c;
-  S.tee = c.id === LIBERTY.id ? 'White/Blue' : (c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
+  S.tee = (c.tees.find(t => t.name === S.tee) || (c.id === LIBERTY.id ? { name: 'White/Blue' } : null)   // keep the tee when switching nines
+    || c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
   S.view = 'setup'; window.scrollTo(0, 0);
 }
 
@@ -333,6 +359,10 @@ document.addEventListener('click', (e) => {
   }
   else if (a === 'csearch') return doSearch();
   else if (a === 'cres') return openResult(+b.dataset.i);
+  else if (a === 'atasc') { const c = course(); if (c.group === 'atascocita') AT = { f: c.front, b: c.back }; S.view = 'atasc'; window.scrollTo(0, 0); }
+  else if (a === 'afront') AT.f = b.dataset.n;
+  else if (a === 'aback') AT.b = b.dataset.n;
+  else if (a === 'ause') useCourse(atascocita(AT.f, AT.b));
   else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) useCourse(c); }
   else if (a === 'cedit') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) { ED = { course: JSON.parse(JSON.stringify(c)), warn: [], isNew: false }; S.view = 'editcourse'; window.scrollTo(0, 0); } }
   else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; S.view = 'editcourse'; window.scrollTo(0, 0); }
@@ -371,7 +401,8 @@ document.addEventListener('change', (e) => {
 });
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
-if (S.view === 'editcourse' || S.view === 'course') S.view = 'setup';   // ED/CV are not saved across reloads
+if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
+if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
 render();

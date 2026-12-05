@@ -153,3 +153,11 @@ table.card18 tr.tot td { font-weight: 800; background: rgba(0,0,0,.04); }
 .pars button.p3 { background: #eef6f0; } .pars button.p5 { background: #fdf3dc; }
 input[data-q], input[data-cname], input[data-cplace] { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
 .srch select { flex: 0 0 84px; }
+
+/* Atascocita nine picker */
+.chev { font-size: 26px; color: var(--muted, #8a8a7a); padding: 0 4px; }
+.nines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nine { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 4px; border-radius: 14px; background: #fff;
+  border: 2px solid var(--line); font-size: 17px; color: inherit; }
+.nine small { font-size: 13px; opacity: .75; }
+.nine.on { border-color: var(--green); background: var(--green); color: #fff; }
