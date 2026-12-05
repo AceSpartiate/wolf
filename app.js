@@ -277,8 +277,8 @@ async function openResult(i) {
 }
 function useCourse(c) {
   if (scored()) return alert('Scores are already in. Start a new round to change course.');
-  S.course = c.src === 'built-in' ? null : c;
-  S.tee = c.src === 'built-in' ? 'White/Blue' : (c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
+  S.course = c.id === LIBERTY.id ? null : c;
+  S.tee = c.id === LIBERTY.id ? 'White/Blue' : (c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
   S.view = 'setup'; window.scrollTo(0, 0);
 }
 

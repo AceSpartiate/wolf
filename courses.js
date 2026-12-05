@@ -6,6 +6,7 @@
    par-4s), so fetched pars are always shown for checking with warnings, never used blind. */
 import { TEES, COURSE } from './tees.js';
 import { PAR } from './wolf.js';
+import { ATASCOCITA } from './atascocita.js';
 
 export const LIBERTY = { id: 'liberty', name: COURSE, place: 'Liberty, TX', par: PAR, tees: TEES, src: 'built-in' };
 const KEY = 'wolf.courses.v1';
@@ -19,7 +20,8 @@ export function saveCourse(c) {
   localStorage.setItem(KEY, JSON.stringify(all.slice(0, 40)));
 }
 export function removeCourse(id) { localStorage.setItem(KEY, JSON.stringify(savedCourses().filter(x => x.id !== id))); }
-export const allCourses = () => [LIBERTY, ...savedCourses()];
+export const BUILT_IN = [LIBERTY, ...ATASCOCITA];
+export const allCourses = () => [...BUILT_IN, ...savedCourses()];
 
 async function getJSON(url) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
