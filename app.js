@@ -6,7 +6,7 @@ import { TEES, COURSE } from './tees.js';
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
 const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
-let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', last3: true, holes: blank(), cur: 0 };
+let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, holes: blank(), cur: 0 };
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -16,7 +16,7 @@ const money = (v) => v === null || v === undefined ? '' : v > 0 ? `+$${fmt(v)}` 
 const fmt = (v) => Number.isInteger(v) ? v : v.toFixed(2);
 const cls = (v) => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 const tee = () => TEES.find(t => t.name === S.tee) || TEES[2];
-const round = () => ({ players: S.players, last3: S.last3, holes: S.holes });
+const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes });
 
 function die(n) {
   const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]],
@@ -46,8 +46,9 @@ function setupView() {
   <div class="card"><h2>Tees</h2>
     <select data-tee>${TEES.map(t => `<option ${t.name === S.tee ? 'selected' : ''}>${t.name}</option>`).join('')}</select>
     <p class="hint">${tee().yards.toLocaleString()} yds · ${tee().rating.toFixed(1)} / ${tee().slope}</p></div>
-  <div class="card"><label class="toggle"><input type="checkbox" data-last3 ${S.last3 ? 'checked' : ''}>
-    <span><b>Last 3 holes: no die</b><br><span class="hint" style="margin:0">On 16–18 the most-down player picks and sets the bet.</span></span></label></div>
+  <div class="card"><h2>No-die finish</h2><div class="chips">
+    ${[[0, 'Off'], [2, 'Last 2 holes'], [3, 'Last 3 holes']].map(([v, l]) => `<button class="chip ${S.noDie === v ? 'on' : ''}" data-act="nodie" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="hint">${S.noDie ? `On ${S.noDie === 3 ? '16–18' : '17–18'} there is no die: the most-down player picks and sets the bet.` : 'Every hole uses the die.'}</p></div>
   <button class="primary" data-act="start">${inRound ? 'Save and go back' : 'Start round'}</button>
   ${inRound ? '<button class="ghost" data-act="newround">New round (clears scores)</button>' : ''}
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
@@ -62,7 +63,7 @@ function holeView() {
   <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
     <div class="facts"><span><b>${T.yds[S.cur]}</b>yds</span><span><b>${T.hcp[S.cur]}</b>hcp</span></div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
-    ${h.last3 ? `<span class="tag">Last 3 · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
+    ${h.last3 ? `<span class="tag">Last ${S.noDie} · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
 
   if (!h.last3) {
     const d = H.die, why = d == null ? 'Roll the app’s die, or tap what you rolled.'
@@ -149,7 +150,7 @@ function rulesView() {
     <p><b>Six players:</b> every roll names a player, so the roller never chooses. <b>Five players:</b> a 6 lets the roller pick. <b>Four players:</b> a 5 means he picks as each player hits (take or pass right after each tee shot); a 6 means he sees every tee shot, then picks.</p>
     <p><b>Picking:</b> a partner, or Wolf (doubles the bet), or “forgot to pick” (left the tee without choosing: alone, no double, no ½ stroke).</p>
     <p><b>Scoring:</b> lowest gross on each side is the best ball. Ties push.</p>
-    <p><b>Last 3 holes (optional):</b> no die on 16–18. The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
+    <p><b>No-die finish (optional):</b> no die on the last 3 holes (16–18), or only the last 2 (17–18). The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
   <div class="card"><h2>Payouts per player</h2><table class="grid">
     <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
     <tr><td>Par or worse</td><td>$2</td><td>$3</td></tr><tr><td>Birdie</td><td>$4</td><td>$6</td></tr><tr><td>Eagle</td><td>$6</td><td>$9</td></tr></table>
@@ -190,6 +191,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'over') H.die = +b.dataset.k || null;
   else if (a === 'pick') H.pick = H.pick === b.dataset.p ? null : b.dataset.p;
   else if (a === 'bet') H.bet = b.dataset.b;
+  else if (a === 'nodie') S.noDie = +b.dataset.v;
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
     H.scores[i] = v == null ? PAR[S.cur] : v + +b.dataset.d;
@@ -205,7 +207,7 @@ document.addEventListener('click', (e) => {
     renamePicks(S.players, names); S.players = names; S.view = 'hole';
   }
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, last3: S.last3, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -219,9 +221,9 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-tee]')) { S.tee = t.value; save(); render(); }
-  if (t.matches('[data-last3]')) { S.last3 = t.checked; save(); }
 });
 
+if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

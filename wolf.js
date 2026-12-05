@@ -2,7 +2,8 @@
    (2026-12-04), checked against that sheet by test/compare.mjs (kept out of this repo).
    Pure: no DOM. Used by index.html in the browser and by the test in node.
 
-   round = { players: ['A','B','C','D'(,'E'(,'F'))],   6 players: app only, not in the sheet last3: bool, holes: [ {die, pick, bet, scores:[...]}, x18 ] }
+   round = { players: ['A','B','C','D'(,'E'(,'F'))],   6 players: app only, not in the sheet
+             noDie: 0 | 2 | 3 (no die on the last N holes; old rounds: last3 true = 3), holes: [ {die, pick, bet, scores:[...]}, x18 ] }
      die    1-6 or null (last-3 holes: optional override = player number who picks)
      pick   null | player name | 'Wolf' | 'Wolf (forgot)'   (only asked when the die / last-3 rule says the roller picks)
      bet    'Regular' | 'Double' | 'Triple'                 (last-3 holes only)
@@ -18,7 +19,9 @@ export function scoreRound(round) {
   let prevRoller = 0;
   for (let h = 1; h <= 18; h++) {
     const H = round.holes[h - 1] || {}, par = PAR[h - 1];
-    const last3 = !!round.last3 && h >= 16;
+    // No-die finish (owner 2026-12-04): last 3 holes (the sheet's checkbox) or sometimes only the last 2. `last3` = this hole has no die.
+    const N = round.noDie ?? (round.last3 ? 3 : 0);
+    const last3 = N > 0 && h > 18 - N;
     // V: roller (1-based)
     let roller, tie = false;
     if (!last3) roller = ((h - 1) % n) + 1;
