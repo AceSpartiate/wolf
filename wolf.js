@@ -8,7 +8,9 @@
      pick   null | player name | 'Wolf' | 'Wolf (forgot)'   (only asked when the die / last-3 rule says the roller picks)
      bet    'Regular' | 'Double' | 'Triple'                 (last-3 holes only)
      scores gross strokes per player, null = not in yet
+   round.pay = [par, birdie, eagle] $ per player (owner 2026-12-05: "the money should be variable"); default PAY = the sheet's.
 */
+export const PAY = [2, 4, 6];
 export const PAR = [4, 4, 3, 4, 4, 5, 3, 4, 5, 4, 4, 3, 4, 4, 5, 3, 4, 5];
 
 // Sheet columns -> names: U last3, V roller, W die, X mode (P partner, FW forced wolf, VW chosen wolf, FW2 forgot),
@@ -17,6 +19,7 @@ export function scoreRound(round) {
   const P = round.players, n = P.length, out = [];
   const cum = new Array(n).fill(0);            // money so far, for the last-3 "most down" rule
   let prevRoller = 0;
+  const pay = round.pay || PAY;
   for (let h = 1; h <= 18; h++) {
     const H = round.holes[h - 1] || {}, par = (round.par || PAR)[h - 1];   // round.par: the chosen course (2026-12-05)
     // No-die finish (owner 2026-12-04): last 3 holes (the sheet's checkbox) or sometimes only the last 2. `last3` = this hole has no die.
@@ -44,7 +47,7 @@ export function scoreRound(round) {
     if (mode === 'P') partner = picks ? (P.indexOf(H.pick) + 1) : die;
     const sc = (H.scores || []).slice(0, n);
     const allIn = sc.length === n && sc.every(v => typeof v === 'number' && isFinite(v));   // Z
-    let winner = '', base = null, gross = null;
+    let winner = '', base = null, gross = null, tier = null;
     const valid = mode !== '' && !(mode === 'P' && (partner === 0 || partner === roller));
     if (allIn && valid) {
       const mine = sc.filter((v, i) => i + 1 === roller || i + 1 === partner);
@@ -52,7 +55,7 @@ export function scoreRound(round) {
       const aa = Math.min(...mine) - (mode === 'FW' ? 0.5 : 0), ab = Math.min(...theirs);
       winner = aa < ab ? 'R' : ab < aa ? 'O' : 'T';
       gross = winner === 'R' ? aa + (mode === 'FW' ? 0.5 : 0) : winner === 'O' ? ab : null;
-      if (gross !== null) base = gross - par <= -2 ? 6 : gross - par === -1 ? 4 : 2;
+      if (gross !== null) { tier = gross - par <= -2 ? 2 : gross - par === -1 ? 1 : 0; base = pay[tier]; }
     }
     const betX = last3 ? ((H.bet === 'Double' && (h >= 17 || n >= 5)) ? 2 : (H.bet === 'Triple' && h === 18) ? 3 : 1) : 1;
     const wolfX = mode === 'VW' ? 2 : 1;
@@ -67,7 +70,7 @@ export function scoreRound(round) {
     }
     money.forEach((m, i) => { if (m !== null) cum[i] += m; });
     out.push({ hole: h, par, last3, roller, tie, die, picks, mode, partner, allIn, valid, winner, gross, base, betX, wolfX, pool, money,
-      label: label(P, roller, partner, mode, winner, base, betX, picks, die, n, last3, tie, H) });
+      label: label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H) });
     prevRoller = roller;
   }
   const totals = P.map((_, i) => out.reduce((s, r) => s + (r.money[i] || 0), 0));
@@ -75,7 +78,7 @@ export function scoreRound(round) {
   return { holes: out, totals, balanced: check === 0, n };
 }
 
-function label(P, roller, partner, mode, winner, base, betX, picks, die, n, last3, tie, H) {
+function label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H) {
   const R = P[roller - 1];
   if (picks && !H.pick) return last3 ? `${R} picks${tie ? ' (tie)' : ''}` : die === 5 ? 'Rolled 5: pick as they hit' : 'Rolled 6: pick';
   if (mode === 'P' && partner === roller) return "Can't pick the roller";
@@ -83,7 +86,7 @@ function label(P, roller, partner, mode, winner, base, betX, picks, die, n, last
   const team = partner === 0 ? R + (mode === 'VW' ? ' Wolf x2' : mode === 'FW' ? ' Wolf ½' : ' Wolf') : `${R}+${P[partner - 1]}`;
   if (!winner) return team + (betX > 1 ? ` (${betX === 2 ? 'Double' : 'Triple'})` : '');
   if (winner === 'T') return 'Push';
-  return `${winner === 'R' ? team : 'Others'} win, ${['par', 'birdie', 'eagle'][base / 2 - 1]}`;
+  return `${winner === 'R' ? team : 'Others'} win, ${['par', 'birdie', 'eagle'][tier]}`;
 }
 
 /** Bet choices the sheet offers on a last-3 hole (16: Regular/Double, 17: Regular/Double, 18: +Triple). */

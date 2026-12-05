@@ -1,13 +1,13 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
-import { scoreRound } from './wolf.js';
+import { scoreRound, PAY } from './wolf.js';
 import { LIBERTY, CREDIT, allCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
 const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
-let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, holes: blank(), cur: 0 };
+let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], holes: blank(), cur: 0 };
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -22,7 +22,9 @@ const course = () => S.course || LIBERTY;
 const par = () => course().par;
 const NOTEE = { name: '', yards: null, rating: null, slope: null, yds: null, hcp: null };
 const tee = () => course().tees.find(t => t.name === S.tee) || course().tees[course().tees === LIBERTY.tees ? 2 : 0] || NOTEE;
-const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par() });
+const round = () => ({ players: S.players, noDie: S.noDie, holes: S.holes, par: par(), pay: S.pay });
+const TIERS = ['Par or worse', 'Birdie', 'Eagle'];
+const usd = (v) => '$' + fmt(v);
 const parTot = (ps, a = 0, b = 18) => ps.slice(a, b).reduce((x, y) => x + y, 0);
 const scored = () => S.holes.some(h => h.scores.some(v => v != null));
 
@@ -67,6 +69,13 @@ function setupView() {
   <div class="card"><h2>No-die finish</h2><div class="chips">
     ${[[0, 'Off'], [2, 'Last 2 holes'], [3, 'Last 3 holes']].map(([v, l]) => `<button class="chip ${S.noDie === v ? 'on' : ''}" data-act="nodie" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="hint">${S.noDie ? `On ${S.noDie === 3 ? '16–18' : '17–18'} there is no die: the most-down player picks and sets the bet.` : 'Every hole uses the die.'}</p></div>
+  <div class="card"><div class="h2row"><h2>Money</h2>
+    <button class="mini" data-act="payreset" ${S.pay.join() === PAY.join() ? 'disabled' : ''}>Reset</button></div>
+    ${TIERS.map((l, k) => `<div class="srow"><div class="nm">${l}<small>2-man team ${usd(S.pay[k] * 1.5)}</small></div>
+      <button class="step" data-act="pay" data-k="${k}" data-d="-1" aria-label="Less">−</button>
+      <div class="sv pay">${usd(S.pay[k])}</div>
+      <button class="step" data-act="pay" data-k="${k}" data-d="1" aria-label="More">+</button></div>`).join('')}
+    <p class="hint">Per player, for a 3-man team or each Wolf opponent. A new round starts back at ${PAY.map(usd).join(' / ')}.</p></div>
   <button class="primary" data-act="start">${inRound ? 'Save and go back' : 'Start round'}</button>
   ${inRound ? '<button class="ghost" data-act="newround">New round (clears scores)</button>' : ''}
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
@@ -214,10 +223,10 @@ function rulesView() {
     <p><b>Picking:</b> a partner, or Wolf (doubles the bet), or “forgot to pick” (left the tee without choosing: alone, no double, no ½ stroke).</p>
     <p><b>Scoring:</b> lowest gross on each side is the best ball. Ties push.</p>
     <p><b>No-die finish (optional):</b> no die on the last 3 holes (16–18), or only the last 2 (17–18). The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
-  <div class="card"><h2>Payouts per player</h2><table class="grid">
+  <div class="card"><h2>Payouts per player${S.pay.join() === PAY.join() ? '' : ' (this round)'}</h2><table class="grid">
     <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
-    <tr><td>Par or worse</td><td>$2</td><td>$3</td></tr><tr><td>Birdie</td><td>$4</td><td>$6</td></tr><tr><td>Eagle</td><td>$6</td><td>$9</td></tr></table>
-    <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays $2/$4/$6 and each of the 2 wins $4/$8/$12. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top.</p></div>`;
+    ${TIERS.map((l, k) => `<tr><td>${l}</td><td>${usd(S.pay[k])}</td><td>${usd(S.pay[k] * 1.5)}</td></tr>`).join('')}</table>
+    <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays ${S.pay.map(usd).join('/')} and each of the 2 wins ${S.pay.map(v => usd(v * 2)).join('/')}. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top.</p></div>`;
 }
 
 
@@ -343,6 +352,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'pick') H.pick = H.pick === b.dataset.p ? null : b.dataset.p;
   else if (a === 'bet') H.bet = b.dataset.b;
   else if (a === 'nodie') S.noDie = +b.dataset.v;
+  else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
+  else if (a === 'payreset') S.pay = [...PAY];
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
     H.scores[i] = v == null ? par()[S.cur] : v + +b.dataset.d;
@@ -377,7 +388,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], course: S.course, holes: blank(), cur: 0 }; save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -403,6 +414,7 @@ document.addEventListener('change', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
+if (!Array.isArray(S.pay) || S.pay.length !== 3) S.pay = [...PAY];   // rounds saved before variable money
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
 render();
