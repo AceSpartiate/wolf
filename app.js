@@ -1,0 +1,227 @@
+/* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
+   The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
+import { scoreRound, PAR } from './wolf.js';
+import { TEES, COURSE } from './tees.js';
+
+const KEY = 'wolf.round.v1';
+const $app = document.getElementById('app');
+const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
+let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', last3: true, holes: blank(), cur: 0 };
+let rolling = false;
+
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = (v) => v === null || v === undefined ? '' : v > 0 ? `+$${fmt(v)}` : v < 0 ? `−$${fmt(-v)}` : '$0';
+const fmt = (v) => Number.isInteger(v) ? v : v.toFixed(2);
+const cls = (v) => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const tee = () => TEES.find(t => t.name === S.tee) || TEES[2];
+const round = () => ({ players: S.players, last3: S.last3, holes: S.holes });
+
+function die(n) {
+  const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+    5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] }[n];
+  if (!P) return `<svg viewBox="0 0 100 100"><text x="50" y="66" font-size="48" text-anchor="middle" fill="#c5bca5" font-weight="800">?</text></svg>`;
+  return `<svg viewBox="0 0 100 100">${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${n === 1 ? '#c0412f' : '#1d2a24'}"/>`).join('')}</svg>`;
+}
+
+/* ---------------- views ---------------- */
+function render() {
+  if (S.view === 'setup') return setupView();
+  if (S.view === 'board') return boardView();
+  if (S.view === 'rules') return rulesView();
+  return holeView();
+}
+
+function setupView() {
+  const inRound = S.players.length >= 4;
+  $app.innerHTML = `
+  <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${COURSE}</div></div>
+    ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
+  <div class="card"><h2>Players, in tee order</h2>
+    ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
+      <input data-name="${i}" value="${esc(p)}" placeholder="${i >= 4 ? `Player ${i + 1} (optional)` : 'Player ' + (i + 1)}" autocomplete="off" autocapitalize="words">
+      <button class="mv" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''}>▲</button></div>`).join('')}
+    <p class="hint">Four, five or six names: the rules switch on their own. The roller rotates in this order.</p></div>
+  <div class="card"><h2>Tees</h2>
+    <select data-tee>${TEES.map(t => `<option ${t.name === S.tee ? 'selected' : ''}>${t.name}</option>`).join('')}</select>
+    <p class="hint">${tee().yards.toLocaleString()} yds · ${tee().rating.toFixed(1)} / ${tee().slope}</p></div>
+  <div class="card"><label class="toggle"><input type="checkbox" data-last3 ${S.last3 ? 'checked' : ''}>
+    <span><b>Last 3 holes: no die</b><br><span class="hint" style="margin:0">On 16–18 the most-down player picks and sets the bet.</span></span></label></div>
+  <button class="primary" data-act="start">${inRound ? 'Save and go back' : 'Start round'}</button>
+  ${inRound ? '<button class="ghost" data-act="newround">New round (clears scores)</button>' : ''}
+  <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
+}
+
+function holeView() {
+  const R = scoreRound(round()), h = R.holes[S.cur], H = S.holes[S.cur], n = R.n, T = tee(), P = S.players;
+  const name = (i) => esc(P[i - 1]);
+  let html = `<div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${esc(T.name)} tees</div></div>
+    <button class="iconbtn" data-act="view" data-v="setup">Setup</button></div>
+  <div class="strip">${R.holes.map((x, i) => `<button data-act="go" data-i="${i}" class="${i === S.cur ? 'cur' : x.winner ? 'done' : ''}">${i + 1}</button>`).join('')}</div>
+  <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
+    <div class="facts"><span><b>${T.yds[S.cur]}</b>yds</span><span><b>${T.hcp[S.cur]}</b>hcp</span></div>
+    <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
+    ${h.last3 ? `<span class="tag">Last 3 · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
+
+  if (!h.last3) {
+    const d = H.die, why = d == null ? 'Roll the app’s die, or tap what you rolled.'
+      : d === h.roller ? `Rolled own number: <b>forced Wolf</b>, ½ stroke, no double.`
+      : h.picks ? (n === 4 && d === 5 ? `Rolled 5: ${name(h.roller)} takes or passes on each player right after that player’s tee shot.` : `Rolled 6: ${name(h.roller)} sees every tee shot, then picks.`)
+      : `Partner: <b>${name(d)}</b>.`;
+    html += `<div class="card"><h2>Die</h2>
+      <div class="dierow"><div class="bigdie ${rolling ? 'rolling' : ''}" id="bigdie">${die(d)}</div>
+        <button class="rollbtn" data-act="roll" ${rolling ? 'disabled' : ''}>🎲 Roll for me</button></div>
+      <p class="or">or tap the number you rolled</p>
+      <div class="faces">${[1, 2, 3, 4, 5, 6].map(k => `<button data-act="die" data-k="${k}" class="${d === k ? 'on' : ''}" aria-label="${k}">${die(k)}</button>`).join('')}</div>
+      <p class="hint">${why}</p></div>`;
+  } else {
+    html += `<div class="card"><h2>Who picks</h2>
+      <p class="hint" style="margin:0 0 10px">${name(h.roller)} ${H.die ? 'was chosen by hand' : 'is the most money down' + (h.tie ? ' (tied: next in tee order after the last roller)' : '')}.</p>
+      <div class="chips"><button class="chip ${!H.die ? 'on' : ''}" data-act="over" data-k="0">Auto</button>
+      ${P.slice(0, n).map((p, i) => `<button class="chip ${H.die === i + 1 ? 'on' : ''}" data-act="over" data-k="${i + 1}">${esc(p)}</button>`).join('')}</div>
+      <p class="hint">Tap a name to overrule it (coin flip, etc.).</p></div>`;
+  }
+
+  if (h.picks) {
+    html += `<div class="card"><h2>${name(h.roller)} picks</h2><div class="chips">
+      ${P.slice(0, n).map((p, i) => i + 1 === h.roller ? '' : `<button class="chip ${H.pick === p ? 'on' : ''}" data-act="pick" data-p="${esc(p)}">${esc(p)}</button>`).join('')}
+      <button class="chip wolf ${H.pick === 'Wolf' ? 'on' : ''}" data-act="pick" data-p="Wolf">🐺 Wolf ×2</button>
+      <button class="chip wolf ${H.pick === 'Wolf (forgot)' ? 'on' : ''}" data-act="pick" data-p="Wolf (forgot)">Forgot to pick</button></div>
+      <p class="hint">Forgot to pick = left the tee without choosing: alone, no double, no ½ stroke.</p></div>`;
+  }
+  if (h.last3) {
+    const opts = h.hole === 18 ? ['Regular', 'Double', 'Triple'] : h.hole === 17 || n >= 5 ? ['Regular', 'Double'] : ['Regular'];
+    html += `<div class="card"><h2>Bet</h2><div class="chips">${opts.map(o => `<button class="chip ${(H.bet || 'Regular') === o ? 'on' : ''}" data-act="bet" data-b="${o}">${o}</button>`).join('')}</div>
+      ${opts.length === 1 ? '<p class="hint">No Double on 16 with four players.</p>' : ''}</div>`;
+  }
+
+  if (h.mode && h.valid) {
+    const side = [h.roller, h.partner].filter(Boolean), others = P.slice(0, n).map((p, i) => i + 1).filter(i => !side.includes(i));
+    const tag = (h.mode === 'VW' ? ' 🐺×2' : h.mode === 'FW' ? ' 🐺 ½' : h.mode === 'FW2' ? ' 🐺' : '') + (h.betX > 1 ? (h.betX === 2 ? ' · Double' : ' · Triple') : '');
+    html += `<div class="teams"><div class="team r">${side.map(name).join(' + ')}${tag}</div><div class="vs">VS</div><div class="team">${others.map(name).join(' + ')}</div></div><div style="height:12px"></div>`;
+  }
+
+  const onSide = (i) => i === h.roller || i === h.partner;
+  html += `<div class="card"><h2>Scores</h2>${P.slice(0, n).map((p, i) => {
+    const v = H.scores[i], rel = v == null ? '' : v - h.par;
+    const rl = v == null ? '' : rel === 0 ? 'par' : rel < 0 ? (rel === -1 ? 'birdie' : rel === -2 ? 'eagle' : rel) : '+' + rel;
+    return `<div class="srow ${h.mode && h.valid && onSide(i + 1) ? 'side' : ''}"><div class="nm">${esc(p)}</div>
+      <button class="step" data-act="sc" data-i="${i}" data-d="-1">−</button>
+      <div class="sv ${v == null ? 'empty' : ''}">${v == null ? '–' : v}<span class="rel ${rel < 0 ? 'bird' : rel > 0 ? 'bog' : ''}">${rl}</span></div>
+      <button class="step" data-act="sc" data-i="${i}" data-d="1">+</button></div>`;
+  }).join('')}<p class="hint">First tap sets par. Below 1 clears the score.</p></div>`;
+
+  if (h.winner) {
+    html += `<div class="card result"><div class="big">${esc(h.label)}</div>
+      <div class="money">${P.slice(0, n).map((p, i) => `<div>${esc(p)}<b class="${cls(h.money[i])}">${money(h.money[i])}</b></div>`).join('')}</div></div>`;
+  } else {
+    const need = !h.valid && (H.die != null || h.last3) && h.picks && !H.pick ? `Waiting on ${name(h.roller)}’s pick.` : !h.mode ? (h.last3 ? '' : 'Waiting on the die.') : !h.allIn ? 'Money shows when every score is in.' : '';
+    if (need) html += `<p class="hint" style="color:#b9c9bf;text-align:center">${need}</p>`;
+  }
+  html += `<div class="bar"><div class="in"><button data-act="go" data-i="${S.cur - 1}" ${S.cur === 0 ? 'disabled' : ''}>◀</button>
+    <button data-act="view" data-v="board">$ Board</button>
+    <button class="go" data-act="go" data-i="${S.cur + 1}" ${S.cur === 17 ? 'disabled' : ''}>Hole ${Math.min(S.cur + 2, 18)} ▶</button></div></div>`;
+  $app.innerHTML = html;
+  const cur = $app.querySelector('.strip .cur'); if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 120;
+}
+
+function boardView() {
+  const R = scoreRound(round()), n = R.n, P = S.players.slice(0, n);
+  const order = P.map((p, i) => i).sort((a, b) => R.totals[b] - R.totals[a]);
+  const played = R.holes.filter(h => h.winner).length, gross = P.map((_, i) => S.holes.reduce((s, h) => s + (h.scores[i] || 0), 0));
+  $app.innerHTML = `<div class="top"><div><h1>Money board</h1><div class="sub">${played} of 18 holes settled</div></div>
+    <button class="iconbtn" data-act="view" data-v="hole">Back to hole ${S.cur + 1}</button></div>
+  <div class="card">${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${gross[i] ? gross[i] + ' strokes' : ''}</span></span>
+    <span class="amt ${cls(R.totals[i])}">${money(R.totals[i])}</span></div>`).join('')}
+    <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
+  <div class="card"><h2>Hole by hole</h2><table class="grid"><tr><th>#</th>${P.map(p => `<th>${esc(p.slice(0, 6))}</th>`).join('')}</tr>
+    ${R.holes.map((h, i) => `<tr data-act="go" data-i="${i}"><td>${h.hole}</td>${P.map((_, k) => `<td class="${cls(h.money[k])}">${money(h.money[k])}</td>`).join('')}</tr>`).join('')}</table></div>
+  <button class="ghost" data-act="view" data-v="rules">How the game works</button>
+  <button class="ghost" data-act="newround">New round</button>`;
+}
+
+function rulesView() {
+  $app.innerHTML = `<div class="top"><div><h1>How it works</h1></div><button class="iconbtn" data-act="back">Back</button></div>
+  <div class="card rules">
+    <p><b>Each hole</b> the roller (rotating in tee order) rolls the die. A player’s number makes that player his partner.</p>
+    <p><b>Rolled his own number:</b> forced Wolf with a ½ stroke and no double.</p>
+    <p><b>Six players:</b> every roll names a player, so the roller never chooses. <b>Five players:</b> a 6 lets the roller pick. <b>Four players:</b> a 5 means he picks as each player hits (take or pass right after each tee shot); a 6 means he sees every tee shot, then picks.</p>
+    <p><b>Picking:</b> a partner, or Wolf (doubles the bet), or “forgot to pick” (left the tee without choosing: alone, no double, no ½ stroke).</p>
+    <p><b>Scoring:</b> lowest gross on each side is the best ball. Ties push.</p>
+    <p><b>Last 3 holes (optional):</b> no die on 16–18. The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
+  <div class="card"><h2>Payouts per player</h2><table class="grid">
+    <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
+    <tr><td>Par or worse</td><td>$2</td><td>$3</td></tr><tr><td>Birdie</td><td>$4</td><td>$6</td></tr><tr><td>Eagle</td><td>$6</td><td>$9</td></tr></table>
+    <p class="hint">Losers pay what winners collect. With four, 2 vs 2 is the 2-man amount each way. With six, each of the 4 pays $2/$4/$6 and each of the 2 wins $4/$8/$12. A Wolf wins or loses the per-opponent amount from every other player, doubled for a chosen Wolf, then Double/Triple on top.</p></div>`;
+}
+
+/* ---------------- actions ---------------- */
+let back = 'hole';
+function confirmBox(msg, ok) {
+  const d = document.getElementById('dlg');
+  document.getElementById('dlgBody').innerHTML = `<p style="margin:0;font-size:17px">${msg}</p><div class="acts"><button data-x="no">Cancel</button><button class="dang" data-x="yes">Yes</button></div>`;
+  d.onclick = (e) => { const x = e.target.dataset.x; if (!x) return; d.close(); if (x === 'yes') ok(); };
+  d.showModal();
+}
+function roll() {
+  if (rolling) return;
+  rolling = true; render();
+  const el = () => document.getElementById('bigdie');
+  let t = 0; const iv = setInterval(() => { if (el()) el().innerHTML = die(1 + Math.floor(Math.random() * 6)); if (++t > 9) {
+    clearInterval(iv); const a = new Uint8Array(1); do crypto.getRandomValues(a); while (a[0] >= 252);
+    rolling = false; setDie(1 + (a[0] % 6)); if (navigator.vibrate) navigator.vibrate(30); } }, 70);
+}
+function setDie(k) {
+  const H = S.holes[S.cur]; H.die = k;
+  const n = S.players.length;
+  if (!(n === 4 ? k >= 5 : n === 5 ? k >= 6 : false)) H.pick = null;
+  save(); render();
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act, H = S.holes[S.cur];
+  if (a === 'view') { if (b.dataset.v === 'rules') back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
+  else if (a === 'back') S.view = back === 'rules' ? 'hole' : back;
+  else if (a === 'go') { const i = +b.dataset.i; if (i < 0 || i > 17) return; S.cur = i; S.view = 'hole'; window.scrollTo(0, 0); }
+  else if (a === 'roll') return roll();
+  else if (a === 'die') return setDie(H.die === +b.dataset.k ? null : +b.dataset.k);
+  else if (a === 'over') H.die = +b.dataset.k || null;
+  else if (a === 'pick') H.pick = H.pick === b.dataset.p ? null : b.dataset.p;
+  else if (a === 'bet') H.bet = b.dataset.b;
+  else if (a === 'sc') {
+    const i = +b.dataset.i, v = H.scores[i];
+    H.scores[i] = v == null ? PAR[S.cur] : v + +b.dataset.d;
+    if (H.scores[i] < 1) H.scores[i] = null; if (H.scores[i] > 15) H.scores[i] = 15;
+  }
+  else if (a === 'up') { const i = +b.dataset.i; [S.draft[i - 1], S.draft[i]] = [S.draft[i], S.draft[i - 1]]; }
+  else if (a === 'start') {
+    const names = S.draft.map(s => s.trim()).filter(Boolean);
+    if (names.length < 4) return alert('Enter at least four players.');
+    if (new Set(names.map(s => s.toLowerCase())).size !== names.length) return alert('Each player needs a different name.');
+    const old = S.players.length;
+    if (S.holes.some(h => h.scores.length) && old && old !== names.length) return alert('You can rename players mid-round but not change how many. Start a new round for that.');
+    renamePicks(S.players, names); S.players = names; S.view = 'hole';
+  }
+  else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, last3: S.last3, holes: blank(), cur: 0 }; save(); render(); });
+  save(); render();
+});
+function renamePicks(oldP, newP) {
+  const map = {}; oldP.filter(Boolean).forEach((p, i) => { if (newP[i]) map[p] = newP[i]; });
+  S.holes.forEach(h => { if (h.pick && map[h.pick]) h.pick = map[h.pick]; });
+}
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.name !== undefined) { S.draft[+t.dataset.name] = t.value; save(); }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('[data-tee]')) { S.tee = t.value; save(); render(); }
+  if (t.matches('[data-last3]')) { S.last3 = t.checked; save(); }
+});
+
+if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

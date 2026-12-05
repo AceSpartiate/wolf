@@ -1,0 +1,87 @@
+/* Wolf with Dice: the rules engine. A line-by-line port of the "Wolf" Google Sheet's Scorecard formulas
+   (2026-12-04), checked against that sheet by test/compare.mjs (kept out of this repo).
+   Pure: no DOM. Used by index.html in the browser and by the test in node.
+
+   round = { players: ['A','B','C','D'(,'E'(,'F'))],   6 players: app only, not in the sheet last3: bool, holes: [ {die, pick, bet, scores:[...]}, x18 ] }
+     die    1-6 or null (last-3 holes: optional override = player number who picks)
+     pick   null | player name | 'Wolf' | 'Wolf (forgot)'   (only asked when the die / last-3 rule says the roller picks)
+     bet    'Regular' | 'Double' | 'Triple'                 (last-3 holes only)
+     scores gross strokes per player, null = not in yet
+*/
+export const PAR = [4, 4, 3, 4, 4, 5, 3, 4, 5, 4, 4, 3, 4, 4, 5, 3, 4, 5];
+
+// Sheet columns -> names: U last3, V roller, W die, X mode (P partner, FW forced wolf, VW chosen wolf, FW2 forgot),
+// Y partner (0 = none), AC winner (R roller side, O others, T push), AE base $, AF bet x, AG wolf x, AH pool.
+export function scoreRound(round) {
+  const P = round.players, n = P.length, out = [];
+  const cum = new Array(n).fill(0);            // money so far, for the last-3 "most down" rule
+  let prevRoller = 0;
+  for (let h = 1; h <= 18; h++) {
+    const H = round.holes[h - 1] || {}, par = PAR[h - 1];
+    const last3 = !!round.last3 && h >= 16;
+    // V: roller (1-based)
+    let roller, tie = false;
+    if (!last3) roller = ((h - 1) % n) + 1;
+    else if (Number.isInteger(H.die) && H.die >= 1 && H.die <= n) roller = H.die;
+    else {
+      const min = Math.min(...cum), nx = (prevRoller % n) + 1;
+      let best = 99;
+      for (let s = 1; s <= n; s++) if (cum[s - 1] === min) {
+        const d = (((s - nx) % n) + n) % n; if (d < best) { best = d; roller = s; }
+      }
+      tie = cum.filter(c => c === min).length > 1;
+    }
+    const die = last3 ? null : (Number.isInteger(H.die) ? H.die : null);           // W
+    // 6 players (owner 2026-12-04): every face names a player, so no roll ever lets the roller choose.
+    const picks = last3 || (die !== null && (n === 4 ? die >= 5 : n === 5 ? die >= 6 : false));   // roller chooses
+    let mode = '';                                                                  // X
+    if (picks) mode = !H.pick ? '' : H.pick === 'Wolf' ? 'VW' : H.pick === 'Wolf (forgot)' ? 'FW2' : 'P';
+    else if (die !== null) mode = die === roller ? 'FW' : 'P';
+    let partner = 0;                                                                // Y
+    if (mode === 'P') partner = picks ? (P.indexOf(H.pick) + 1) : die;
+    const sc = (H.scores || []).slice(0, n);
+    const allIn = sc.length === n && sc.every(v => typeof v === 'number' && isFinite(v));   // Z
+    let winner = '', base = null, gross = null;
+    const valid = mode !== '' && !(mode === 'P' && (partner === 0 || partner === roller));
+    if (allIn && valid) {
+      const mine = sc.filter((v, i) => i + 1 === roller || i + 1 === partner);
+      const theirs = sc.filter((v, i) => i + 1 !== roller && i + 1 !== partner);
+      const aa = Math.min(...mine) - (mode === 'FW' ? 0.5 : 0), ab = Math.min(...theirs);
+      winner = aa < ab ? 'R' : ab < aa ? 'O' : 'T';
+      gross = winner === 'R' ? aa + (mode === 'FW' ? 0.5 : 0) : winner === 'O' ? ab : null;
+      if (gross !== null) base = gross - par <= -2 ? 6 : gross - par === -1 ? 4 : 2;
+    }
+    const betX = last3 ? ((H.bet === 'Double' && (h >= 17 || n >= 5)) ? 2 : (H.bet === 'Triple' && h === 18) ? 3 : 1) : 1;
+    const wolfX = mode === 'VW' ? 2 : 1;
+    // 6 players, 2 vs 4 (owner 2026-12-04): each of the 4 pays the per-player amount, so the pot is 4x (2-man team +$4 each on par).
+    const pool = base === null ? null : partner === 0 ? (n - 1) * base * betX * wolfX : (n === 6 ? 4 : 3) * base * betX;
+    const money = new Array(n).fill(null);
+    if (winner) for (let p = 1; p <= n; p++) {
+      if (winner === 'T') { money[p - 1] = 0; continue; }
+      const onR = p === roller || p === partner;
+      const sz = onR ? (partner === 0 ? 1 : 2) : (partner === 0 ? n - 1 : n - 2);
+      money[p - 1] = (onR ? winner === 'R' : winner === 'O') ? pool / sz : -pool / sz;
+    }
+    money.forEach((m, i) => { if (m !== null) cum[i] += m; });
+    out.push({ hole: h, par, last3, roller, tie, die, picks, mode, partner, allIn, valid, winner, gross, base, betX, wolfX, pool, money,
+      label: label(P, roller, partner, mode, winner, base, betX, picks, die, n, last3, tie, H) });
+    prevRoller = roller;
+  }
+  const totals = P.map((_, i) => out.reduce((s, r) => s + (r.money[i] || 0), 0));
+  const check = Math.round(totals.reduce((a, b) => a + b, 0) * 100) / 100;
+  return { holes: out, totals, balanced: check === 0, n };
+}
+
+function label(P, roller, partner, mode, winner, base, betX, picks, die, n, last3, tie, H) {
+  const R = P[roller - 1];
+  if (picks && !H.pick) return last3 ? `${R} picks${tie ? ' (tie)' : ''}` : die === 5 ? 'Rolled 5: pick as they hit' : 'Rolled 6: pick';
+  if (mode === 'P' && partner === roller) return "Can't pick the roller";
+  if (!mode) return '';
+  const team = partner === 0 ? R + (mode === 'VW' ? ' Wolf x2' : mode === 'FW' ? ' Wolf ½' : ' Wolf') : `${R}+${P[partner - 1]}`;
+  if (!winner) return team + (betX > 1 ? ` (${betX === 2 ? 'Double' : 'Triple'})` : '');
+  if (winner === 'T') return 'Push';
+  return `${winner === 'R' ? team : 'Others'} win, ${['par', 'birdie', 'eagle'][base / 2 - 1]}`;
+}
+
+/** Bet choices the sheet offers on a last-3 hole (16: Regular/Double, 17: Regular/Double, 18: +Triple). */
+export const betOptions = (h) => h === 18 ? ['Regular', 'Double', 'Triple'] : ['Regular', 'Double'];
