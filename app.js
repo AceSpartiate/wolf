@@ -303,21 +303,44 @@ function ydsOf(T, p, tee) {
   const t = (p.nine ? p.nine.tees : T.tees).find(x => x.name === tee);
   return t && t.yds ? [...t.yds] : Array(p.holes).fill('');
 }
+/* Tees in the draft (owner 2026-12-06: "allow users to add, rename and/or remove tee boxes. Obviously they'll need to add all the
+   appropriate information for those tees. The last set of tees for a course may not be deleted."): d.tees = [{ id, orig, name, F }]
+   (orig = the tee's name on the card, null = added; name without " Women"; F = women's tee). Yards / rating / slope are kept per
+   part by tee id, so a rename never loses them. An added tee needs yards on every hole plus rating and slope on every part. */
+const baseName = (n) => n.replace(/\s*\bwomen\b/i, '').trim();
+const fullName = (dt) => { const b = dt.name.trim(); return dt.F ? (/women/i.test(b) ? b : b + ' Women') : baseName(b); };
+function teeInfo(T, p, tee) { const t = (p.nine ? p.nine.tees : T.tees).find(x => x.name === tee); return t || null; }
 function draftOf(T) {
-  const d = { name: T.name, place: T.place || '', par: {}, yds: {}, hcp: {} }, names = teeNames(T).length ? teeNames(T) : [NOTEE_NAME];
+  const names = teeNames(T);
+  const d = { name: T.name, place: T.place || '', par: {}, yds: {}, hcp: {}, rs: {}, n: names.length,
+              tees: names.map((n, i) => ({ id: 't' + i, orig: n, name: baseName(n) || n, F: teeSex(n) === 'F' })) };
   parts(T).forEach(p => {
     d.par[p.key] = [...p.par];
-    d.yds[p.key] = Object.fromEntries(names.map(n => [n, ydsOf(T, p, n).map(String)]));
+    d.yds[p.key] = Object.fromEntries(d.tees.map(dt => [dt.id, ydsOf(T, p, dt.orig).map(String)]));
+    d.rs[p.key] = Object.fromEntries(d.tees.map(dt => { const t = teeInfo(T, p, dt.orig);
+      const r = t && t.rating ? String(t.rating) : '', sl = t && t.slope ? String(t.slope) : '';
+      return [dt.id, { r, s: sl, r0: r, s0: sl }]; }));   // r0/s0: the card's own values, never re-checked (some list an 18-hole rating on a nine)
     d.hcp[p.key] = { M: hcpOf(T, p, 'M').map(String), F: hcpOf(T, p, 'F').map(String) };
   });
   return d;
 }
+const dtee = () => SC.d.tees.find(x => x.id === SC.tid) || SC.d.tees[0] || null;
+function addTee() {
+  const d = SC.d, id = 't' + (d.n++);
+  d.tees.push({ id, orig: null, name: '', F: false });
+  Object.keys(d.par).forEach(k => { d.yds[k][id] = Array(d.par[k].length).fill(''); d.rs[k][id] = { r: '', s: '' }; });
+  SC.tid = id;
+}
 function cardView18() {
   const T = cardTarget(); if (!T) { SC = null; return courseView(); }
-  const d = SC.d, names = teeNames(T), edit = !!d, sex = teeSex(SC.tee);
-  const showY = edit || names.length > 0, showH = edit || parts(T).some(p => hcpOf(T, p, sex).some(Boolean));
+  const d = SC.d, names = teeNames(T), edit = !!d, dt = edit ? dtee() : null;
+  const sex = edit ? (dt && dt.F ? 'F' : 'M') : teeSex(SC.tee), tlabel = edit ? (dt ? fullName(dt) || 'New tee' : '') : SC.tee;
+  const showY = edit ? !!dt : names.length > 0, showH = edit || parts(T).some(p => hcpOf(T, p, sex).some(Boolean));
   const table = (p, off) => {
-    const par = edit ? d.par[p.key] : p.par, yds = edit ? d.yds[p.key][SC.tee] || Array(p.holes).fill('') : ydsOf(T, p, SC.tee);
+    const par = edit ? d.par[p.key] : p.par, yds = edit ? (dt && d.yds[p.key][dt.id]) || Array(p.holes).fill('') : ydsOf(T, p, SC.tee);
+    const rs = edit && dt ? d.rs[p.key][dt.id] : null, nine = p.holes === 9;
+    const rsBox = rs ? `<div class="rs"><label>${nine ? 'Nine rating' : 'Rating'} <input class="cin" inputmode="decimal" data-tr data-n="${esc(p.key)}" value="${esc(rs.r)}" placeholder="${nine ? '35.2' : '70.4'}"></label>
+      <label>Slope <input class="cin" inputmode="numeric" data-ts data-n="${esc(p.key)}" value="${esc(rs.s)}" placeholder="125"></label></div>` : '';
     const hc = edit ? d.hcp[p.key][sex] : hcpOf(T, p, sex), nk = esc(p.key);
     const line = (i) => `<tr><td>${off + i + 1}</td>
       <td class="par">${edit ? `<button class="pbtn p${par[i]}" data-act="scpar" data-n="${nk}" data-i="${i}">${par[i]}</button>` : par[i]}</td>
@@ -325,18 +348,25 @@ function cardView18() {
       ${showH ? `<td>${edit ? `<input class="cin" inputmode="numeric" data-sh="${i}" data-n="${nk}" value="${esc(hc[i] ?? '')}">` : hc[i] || '–'}</td>` : ''}</tr>`;
     const tot = (a, b, label) => { const yy = yds.slice(a, b).map(Number); return `<tr class="tot"><td>${label}</td><td class="par">${par.slice(a, b).reduce((x, y) => x + y, 0)}</td>
       ${showY ? `<td>${yy.every(x => x > 0) ? yy.reduce((x, y) => x + y, 0).toLocaleString() : ''}</td>` : ''}${showH ? '<td></td>' : ''}</tr>`; };
-    const head = `<tr><th>#</th><th class="par">Par</th>${showY ? `<th>${esc(SC.tee)} yds</th>` : ''}${showH ? '<th>Hcp</th>' : ''}</tr>`;
+    const head = `<tr><th>#</th><th class="par">Par</th>${showY ? `<th>${esc(tlabel)} yds</th>` : ''}${showH ? '<th>Hcp</th>' : ''}</tr>`;
     const rows = p.holes === 18 ? [...Array(9).keys()].map(line).join('') + tot(0, 9, 'Out') + [...Array(9).keys()].map(i => line(i + 9)).join('') + tot(9, 18, 'In') + tot(0, 18, 'Tot')
       : [...Array(9).keys()].map(line).join('') + tot(0, 9, 'Tot');
-    return `<div class="card">${p.title ? `<h2>${esc(p.title)} nine</h2>` : ''}<table class="grid scard">${head}${rows}</table></div>`;
+    return `<div class="card">${p.title ? `<h2>${esc(p.title)} nine</h2>` : ''}${rsBox}<table class="grid scard">${head}${rows}</table></div>`;
   };
   const added = !T.nines && !BUILT.has(T.id) && T.id !== LIBERTY.id && !SC.pair;
   $app.innerHTML = `<div class="top"><div><h1>Scorecard</h1><div class="sub">${esc(T.name)}</div></div>
     <button class="iconbtn" data-act="view" data-v="${esc(SC.back === 'scard' ? 'course' : SC.back)}">Back</button></div>
   ${edit && added ? `<div class="card"><h2>Name</h2><input data-scname value="${esc(d.name)}" placeholder="Course name" autocomplete="off">
     <input data-scplace value="${esc(d.place)}" placeholder="City, state (optional)" autocomplete="off" style="margin-top:8px"></div>` : ''}
-  ${names.length || edit ? `<div class="card"><h2>Tees</h2><select data-sctee>${(names.length ? names : [NOTEE_NAME]).map(n => `<option ${n === SC.tee ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
-    ${edit ? '<p class="hint">Yards are for the tee picked here. Hole handicaps are shared by every ' + (sex === 'F' ? "women's" : "men's") + ' tee.</p>' : ''}</div>` : ''}
+  ${edit ? `<div class="card"><h2>Tees</h2>
+    ${d.tees.length ? `<select data-sctid>${d.tees.map(x => `<option value="${x.id}" ${dt && x.id === dt.id ? 'selected' : ''}>${esc(fullName(x) || 'New tee')}</option>`).join('')}</select>
+    <div class="tedit"><input data-tname value="${esc(dt.name)}" placeholder="Tee name (e.g. Blue)" autocomplete="off" autocapitalize="words">
+      <label class="chk"><input type="checkbox" data-tw ${dt.F ? 'checked' : ''}> Women's tee</label></div>` : '<p class="hint" style="margin:0">No tees on this card yet.</p>'}
+    <div class="duo"><button class="ghost" data-act="tadd">+ Add a tee</button>${d.tees.length > 1 ? `<button class="ghost" data-act="tdel">Remove ${esc(dt ? fullName(dt) || 'this tee' : '')}</button>` : ''}</div>
+    <p class="hint">${d.tees.length === 1 ? 'A course keeps at least one set of tees. ' : ''}Yards, rating and slope below are for the tee picked here${dt && !dt.orig ? ': a new tee needs all of them' : ''}. Hole handicaps are shared by every ${sex === 'F' ? "women's" : "men's"} tee.</p></div>`
+  : names.length ? `<div class="card"><h2>Tees</h2><select data-sctee>${names.map(n => `<option ${n === SC.tee ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    ${(() => { const ti = T.nines ? null : T.tees.find(x => x.name === SC.tee), bits = ti ? [ti.yards ? ti.yards.toLocaleString() + ' yds' : '', ti.rating ? 'rating ' + ti.rating + ' / slope ' + (ti.slope || '?') : ''].filter(Boolean) : [];
+      return bits.length ? `<p class="hint">${bits.join(' · ')}</p>` : ''; })()}</div>` : ''}
   ${edit ? '<p class="hint" style="color:#b9c9bf">Tap a par to change it (3 → 4 → 5). Leave yards or handicaps blank if you don’t know them.</p>' : ''}
   ${parts(T).map((p, k) => table(p, 0)).join('')}
   ${edit ? `<button class="primary" data-act="scsave">Save for everyone</button><button class="ghost" data-act="sccancel">Cancel</button>`
@@ -348,27 +378,44 @@ function saveCard() {
   const nums = (arr, lo, hi) => arr.map(v => String(v).trim() === '' ? null : Number(v)).map(v => v === null ? null : Number.isInteger(v) && v >= lo && v <= hi ? v : NaN);
   const full = (a) => a.every(v => v !== null && !Number.isNaN(v)), empty = (a) => a.every(v => v === null);
   const perm = (a, n) => full(a) && [...a].sort((x, y) => x - y).join() === [...Array(n).keys()].map(i => i + 1).join();
+  const tn = d.tees.map(fullName), low = tn.map(x => x.toLowerCase());
+  d.tees.forEach((dt, i) => { if (!dt.name.trim()) errs.push('Every tee needs a name.');
+    else if (low.indexOf(low[i]) !== i) errs.push(`Two tees are named ${tn[i]}.`); });
+  if (d.n && !d.tees.length) errs.push('A course keeps at least one set of tees.');
+  const dec = (v, lo, hi, step) => { const x = String(v).trim(); if (!x) return null; const n = Number(x); return n >= lo && n <= hi && (step || Number.isInteger(n)) ? Math.round(n * 10) / 10 : NaN; };
   parts(T).forEach(p => {
-    const label = p.title ? p.title + ' nine' : 'the card', par = d.par[p.key];
-    const yds = {}, hcp = {};
-    Object.entries(d.yds[p.key]).forEach(([tee, a]) => { const v = nums(a, 50, 800);
-      if (full(v)) yds[tee] = v; else if (!empty(v)) errs.push(`${tee} yards on ${label}: fill every hole (50–800) or leave them all blank.`); });
+    const label = p.title ? p.title + ' nine' : 'the card', par = d.par[p.key], nine = p.holes === 9;
+    const yds = {}, hcp = {}, rs = {};
+    d.tees.forEach((dt, i) => { const v = nums(d.yds[p.key][dt.id], 50, 800), tee = tn[i] || 'New tee';
+      if (full(v)) yds[dt.id] = v;
+      else if (!dt.orig) errs.push(`${tee} yards on ${label}: a new tee needs every hole (50–800).`);
+      else if (!empty(v)) errs.push(`${tee} yards on ${label}: fill every hole (50–800) or leave them all blank.`);
+      const q = d.rs[p.key][dt.id];
+      const r = q.r0 && q.r === q.r0 ? Number(q.r0) : dec(q.r, nine ? 25 : 50, nine ? 45 : 85, true), sl = q.s0 && q.s === q.s0 ? Number(q.s0) : dec(q.s, 55, 155);
+      if (Number.isNaN(r)) errs.push(`${tee} rating on ${label}: ${nine ? '25–45 for a nine' : '50–85'}, like ${nine ? '35.2' : '70.4'}.`);
+      if (Number.isNaN(sl)) errs.push(`${tee} slope on ${label}: a whole number 55–155.`);
+      if (!dt.orig && (r === null || sl === null)) errs.push(`${tee} on ${label}: a new tee needs its rating and slope.`);
+      rs[dt.id] = { rating: Number.isNaN(r) ? null : r, slope: Number.isNaN(sl) ? null : sl }; });
     ['M', 'F'].forEach(sx => { const v = nums(d.hcp[p.key][sx], 1, p.holes);
       if (perm(v, p.holes)) hcp[sx] = v; else if (!empty(v)) errs.push(`${sx === 'F' ? "Women's" : "Men's"} handicaps on ${label}: use each number 1–${p.holes} once, or leave them blank.`); });
+    const teesFor = (old, withHcp) => d.tees.map((dt, i) => {   // the part's new tee list, in the draft's order
+      const o = old.find(x => x.name === dt.orig);
+      if (!o && !yds[dt.id]) return null;                  // an old tee this nine never had, still without yards
+      const t = o ? { ...o } : { name: '', yards: 0, rating: null, slope: null, yds: null, ...(withHcp ? { hcp: null } : {}) };
+      t.name = tn[i]; t.rating = rs[dt.id].rating; t.slope = rs[dt.id].slope;
+      if (yds[dt.id]) { t.yds = yds[dt.id]; t.yards = t.yds.reduce((x, y) => x + y, 0); }
+      return t; }).filter(Boolean);
     if (p.nine) {
       const n = out.nines.find(x => x.name === p.key); n.par = [...par];
-      Object.entries(yds).forEach(([tee, v]) => { let t = n.tees.find(x => x.name === tee);
-        if (!t) { t = { name: tee, yards: 0, rating: null, slope: null, yds: null }; n.tees.push(t); }
-        t.yds = v; t.yards = v.reduce((x, y) => x + y, 0); });
+      n.tees = teesFor(n.tees, false);
       const order = (r) => r.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
       if (hcp.M) n.hm = order(hcp.M); if (hcp.F) n.hw = order(hcp.F);
     } else {
       out.par = [...par];
-      Object.entries(yds).forEach(([tee, v]) => { let t = out.tees.find(x => x.name === tee);
-        if (!t) { t = { name: tee, yards: 0, rating: null, slope: null, yds: null, hcp: null }; out.tees.push(t); }
-        t.yds = v; t.yards = v.reduce((x, y) => x + y, 0); });
-      if (hcp.M || hcp.F) { if (!out.tees.length) out.tees.push({ name: NOTEE_NAME, yards: 0, rating: null, slope: null, yds: null, hcp: null });
-        out.tees.forEach(t => { const h = hcp[teeSex(t.name)] || hcp.M || hcp.F; if (h) t.hcp = h; }); }
+      const old = out.tees; out.tees = teesFor(old, true);
+      const had = (sx) => (old.find(t => teeSex(t.name) === sx && t.hcp) || old.find(t => t.hcp) || {}).hcp || null;
+      if (hcp.M || hcp.F) { if (!out.tees.length) out.tees.push({ name: NOTEE_NAME, yards: 0, rating: null, slope: null, yds: null, hcp: null }); }
+      out.tees.forEach(t => { const h = hcp[teeSex(t.name)] || (!t.hcp && had(teeSex(t.name))) || (!t.hcp && (hcp.M || hcp.F)); if (h) t.hcp = [...h]; });
     }
   });
   if (!T.nines && !BUILT.has(T.id)) { out.name = (d.name || '').trim() || T.name; out.place = (d.place || '').trim(); }
@@ -376,11 +423,13 @@ function saveCard() {
   out.conf = 'player';
   shareCourse(out); loadSH();
   if (savedCourses().some(c => c.id === out.id)) saveCourse(out);
-  if (!scored()) {   // the course in use picks up the fix before any score is in
-    const c = course();
+  if (!scored()) {   // the course in use picks up the fix before any score is in (a renamed tee stays picked)
+    const c = course(), was = d.tees.find(x => x.orig === S.tee);
     if (c.id === out.id) S.course = out;
     else if (out.nines && c.group === out.id) S.course = clubCourse(out, c.front, c.back);
+    if (course() !== c) { if (was) S.tee = fullName(was); if (!course().tees.some(t => t.name === S.tee)) S.tee = (course().tees[0] || NOTEE).name; }
   }
+  const kept = d.tees.find(x => x.id === SC.tid) || d.tees[0]; if (kept) SC.tee = fullName(kept);
   SC.d = null; save(); return true;
 }
 
@@ -672,7 +721,10 @@ document.addEventListener('click', (e) => {
   else if (a === 'lbdays') { LBV.days = +b.dataset.d; }
   else if (a === 'lbkind') { LBV.kind = b.dataset.k; }
   else if (a === 'scard') openCard(b.dataset);
-  else if (a === 'scedit') { SC.d = draftOf(cardTarget()); }
+  else if (a === 'scedit') { SC.d = draftOf(cardTarget()); SC.tid = (SC.d.tees.find(x => x.orig === SC.tee) || SC.d.tees[0] || {}).id; }
+  else if (a === 'tadd') { addTee(); render(); document.querySelector('[data-tname]')?.focus(); return; }
+  else if (a === 'tdel') { const dt = dtee(); if (!dt || SC.d.tees.length < 2) return;   // the last set of tees stays
+    return confirmBox(`Remove ${esc(fullName(dt) || 'this tee')} from the card?`, () => { SC.d.tees = SC.d.tees.filter(x => x !== dt); SC.tid = SC.d.tees[0].id; render(); }); }
   else if (a === 'sccancel') { SC.d = null; }
   else if (a === 'scpar') { const p = SC.d.par[b.dataset.n || ''], i = +b.dataset.i; p[i] = p[i] >= 5 ? 3 : p[i] + 1; }
   else if (a === 'scsave') { if (!saveCard()) return; }
@@ -703,8 +755,11 @@ document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.matches('[data-q]')) CV.q = t.value;
   if (t.matches('[data-nq]')) { NQ = t.value; filterNearby(); }
-  if (t.dataset.sy !== undefined && SC?.d) SC.d.yds[t.dataset.n || ''][SC.tee][+t.dataset.sy] = t.value.trim();
-  if (t.dataset.sh !== undefined && SC?.d) SC.d.hcp[t.dataset.n || ''][teeSex(SC.tee)][+t.dataset.sh] = t.value.trim();
+  if (t.dataset.sy !== undefined && SC?.d && dtee()) SC.d.yds[t.dataset.n || ''][dtee().id][+t.dataset.sy] = t.value.trim();
+  if (t.dataset.sh !== undefined && SC?.d) SC.d.hcp[t.dataset.n || ''][dtee()?.F ? 'F' : 'M'][+t.dataset.sh] = t.value.trim();
+  if (t.dataset.tr !== undefined && SC?.d && dtee()) SC.d.rs[t.dataset.n || ''][dtee().id].r = t.value.trim();
+  if (t.dataset.ts !== undefined && SC?.d && dtee()) SC.d.rs[t.dataset.n || ''][dtee().id].s = t.value.trim();
+  if (t.matches('[data-tname]') && SC?.d && dtee()) dtee().name = t.value;
   if (t.matches('[data-scname]') && SC?.d) SC.d.name = t.value;
   if (t.matches('[data-scplace]') && SC?.d) SC.d.place = t.value;
   if (t.matches('[data-cname]')) ED.course.name = t.value;
@@ -719,6 +774,9 @@ document.addEventListener('change', (e) => {
   if (t.matches('[data-tee]')) { S.tee = t.value; save(); render(); }
   if (t.matches('[data-st]')) CV.st = t.value;
   if (t.matches('[data-sctee]') && SC) { SC.tee = t.value; render(); }
+  if (t.matches('[data-sctid]') && SC?.d) { SC.tid = t.value; render(); }
+  if (t.matches('[data-tw]') && SC?.d && dtee()) { dtee().F = t.checked; render(); }
+  if (t.matches('[data-tname]') && SC?.d) render();   // names in the picker and the column heading
 });
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });

@@ -151,7 +151,7 @@ table.card18 tr.tot td { font-weight: 800; background: rgba(0,0,0,.04); }
 .pars button { border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 20px; font-weight: 800; padding: 4px 0 6px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
 .pars button small { font-size: 11px; font-weight: 700; color: var(--muted); }
 .pars button.p3 { background: #eef6f0; } .pars button.p5 { background: #fdf3dc; }
-input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+input[data-q], input[data-nq], input[data-cname], input[data-cplace], input[data-scname], input[data-scplace], input[data-tname] { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
 .srch select { flex: 0 0 84px; }
 
 /* Atascocita nine picker */
@@ -191,3 +191,11 @@ input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 10
 table.scard td, table.scard th { text-align: center; padding: 4px 2px; }
 .pbtn { min-width: 40px; padding: 6px 0; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 16px; color: var(--ink); }
 .cin { width: 64px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 6px 4px; border-radius: 8px; border: 2px solid var(--line); text-align: center; background: #fff; color: var(--ink); }
+/* scorecard tee editing (v18) */
+.tedit { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.tedit input[data-tname] { flex: 1; min-width: 0; }
+.chk { display: flex; gap: 6px; align-items: center; white-space: nowrap; font-size: 15px; }
+.chk input { width: 20px; height: 20px; }
+.rs { display: flex; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
+.rs label { display: flex; gap: 6px; align-items: center; font-size: 15px; color: var(--muted); }
+.rs .cin { width: 72px; }
