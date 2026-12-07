@@ -268,11 +268,13 @@ function courseView() {
     <button class="iconbtn" data-act="view" data-v="setup">Back</button></div>
   <div class="card"><h2>Home courses</h2>
     ${home.length ? home.map(x => row(x, cur)).join('') : '<p class="hint" style="margin:0">None yet. Tap ☆ on any course below to keep it up here.</p>'}</div>
-  ${saved.length ? `<div class="card"><h2>On this phone</h2>${saved.map(x => row(x, cur)).join('')}</div>` : ''}
+  ${saved.length ? `<div class="card"><h2>Added by you</h2>${saved.map(x => row(x, cur)).join('')}</div>` : ''}
   <div class="card"><h2>All courses A–Z</h2>
     <input data-nq value="${esc(NQ)}" placeholder="Filter by name or town" autocomplete="off" enterkeyhint="search">
     ${rest.map(x => row(x, cur, true)).join('')}
-    <p class="hint nnone" ${nearbyShown() ? 'hidden' : ''}>No course matches. Try the search below.</p>
+    <div class="nnone" ${nearbyShown() ? 'hidden' : ''}><p class="hint">No course matches.</p>
+      <button class="primary" data-act="cnew" data-fill="1">Add it yourself</button></div>
+    <button class="ghost nadd" data-act="cnew" style="margin-top:12px" ${nearbyShown() ? "" : "hidden"}>Course not listed? Add it yourself</button>
     <p class="hint">Tap ☆ to make a course a home course (★ = home; tap again to remove). Pars checked against each club's scorecard. Drive times are rough. Private clubs need a member.</p></div>
   <div class="card"><h2>Find a course</h2>
     <div class="srch"><input data-q value="${esc(CV.q)}" placeholder="Course name or city" autocomplete="off" enterkeyhint="search">
@@ -283,7 +285,7 @@ function courseView() {
       <span class="hint" style="margin:0">${esc(r.place)}${r.par ? ' · par ' + r.par : ''}</span></button>`).join('')
       : '<p class="hint">No courses found. Try fewer words, another state, or type it in.</p>') : ''}
     <p class="hint">Needs signal. You check the pars before it is saved. ${CREDIT}.</p></div>
-  <button class="ghost" data-act="cnew">Type a course in</button>`;
+  <button class="ghost" data-act="cnew">Add a course yourself</button>`;
 }
 
 function editCourseView() {
@@ -344,6 +346,7 @@ function filterNearby() {   // hide rows in place: re-rendering would close the 
   const q = NQ.trim().toLowerCase();
   document.querySelectorAll('.nrow').forEach(r => { r.hidden = !!q && !r.dataset.k.includes(q); });
   const none = document.querySelector('.nnone'); if (none) none.hidden = nearbyShown();
+  const add = document.querySelector('.nadd'); if (add) add.hidden = !nearbyShown();   // one Add button at a time
 }
 /* Any front nine + any back nine of a nearby club (same rules as atascocita.js). NC = { club id, f, b }. */
 let NC = null;
@@ -486,7 +489,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'nback') NC.b = b.dataset.n;
   else if (a === 'nuse') useCourse(clubCourse(NEARBY_CLUBS.find(x => x.id === NC.id), NC.f, NC.b));
   else if (a === 'cedit') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) { ED = { course: JSON.parse(JSON.stringify(c)), warn: [], isNew: false }; S.view = 'editcourse'; window.scrollTo(0, 0); } }
-  else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; S.view = 'editcourse'; window.scrollTo(0, 0); }
+  else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; if (b.dataset.fill) ED.course.name = NQ.trim(); S.view = 'editcourse'; window.scrollTo(0, 0); }
   else if (a === 'cpar') { const i = +b.dataset.i; ED.course.par[i] = ED.course.par[i] === 5 ? 3 : ED.course.par[i] + 1; }
   else if (a === 'csave') {
     const c = ED.course; c.name = c.name.trim(); c.place = c.place.trim();

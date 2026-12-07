@@ -183,3 +183,4 @@ input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 10
 .nband .crow:first-of-type { border-top: 0; }
 .star { background: none; border: 0; font-size: 26px; line-height: 1; padding: 6px 4px; color: var(--muted); }
 .star.on { color: #d4a72c; }
+.card .ghost { background: transparent; color: var(--green); border: 2px solid var(--line); }

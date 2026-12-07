@@ -16,7 +16,8 @@ export function savedCourses() { try { return JSON.parse(localStorage.getItem(KE
 export function saveCourse(c) {
   const all = savedCourses().filter(x => x.id !== c.id);
   all.unshift(c);
-  localStorage.setItem(KEY, JSON.stringify(all.slice(0, 40)));
+  localStorage.setItem(KEY, JSON.stringify(all));   // no cap: a course the user added stays until they remove it (owner 2026-12-06)
+  try { navigator.storage?.persist?.(); } catch (e) {}   // ask the browser not to clear this site's storage
 }
 export function removeCourse(id) { localStorage.setItem(KEY, JSON.stringify(savedCourses().filter(x => x.id !== id))); }
 export const allCourses = () => [LIBERTY, ...savedCourses()];   // Atascocita has its own row + nine picker (atascocita.js)
