@@ -185,3 +185,9 @@ input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 10
 .star.on { color: #d4a72c; }
 .card .ghost { background: transparent; color: var(--green); border: 2px solid var(--line); }
 .lbchips { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 12px; } .lbchips .chip { min-width: 0; padding: 10px 2px; font-size: 14px; }
+/* Scorecards + leaderboards */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .duo .ghost { margin-top: 10px; padding: 12px 6px; }
+.lbkinds { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; } .lbkinds .chip { min-width: 0; padding: 10px 2px; font-size: 14px; }
+table.scard td, table.scard th { text-align: center; padding: 4px 2px; }
+.pbtn { min-width: 40px; padding: 6px 0; border-radius: 10px; border: 2px solid var(--line); background: #fff; font-weight: 800; font-size: 16px; color: var(--ink); }
+.cin { width: 64px; box-sizing: border-box; font: inherit; font-size: 16px; padding: 6px 4px; border-radius: 8px; border: 2px solid var(--line); text-align: center; background: #fff; color: var(--ink); }

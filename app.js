@@ -4,7 +4,7 @@ import { scoreRound, PAY } from './wolf.js';
 import { LIBERTY, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
-import { track, flush, fetchBoard, boardKey } from './leaderboard.js';
+import { track, flush, fetchBoard, boardKey, sharedCourses, shareCourse, refreshShared } from './leaderboard.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
@@ -13,7 +13,7 @@ let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''],
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
-function save() { track(S, course()); localStorage.setItem(KEY, JSON.stringify(S)); }   // track: finished 18s post to the course leaderboard
+function save() { track(S, course(), () => scoreRound(round()).totals); localStorage.setItem(KEY, JSON.stringify(S)); }   // track: finished rounds post to the course leaderboards
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = (v) => v === null || v === undefined ? '' : v > 0 ? `+$${fmt(v)}` : v < 0 ? `−$${fmt(-v)}` : '$0';
 const fmt = (v) => Number.isInteger(v) ? v : v.toFixed(2);
@@ -62,6 +62,7 @@ function render() {
   if (S.view === 'card') return cardView();
   if (S.view === 'rules') return rulesView();
   if (S.view === 'lb') return lbView();
+  if (S.view === 'scard') return SC ? cardView18() : courseView();
   if (S.view === 'course') return courseView();
   if (S.view === 'club') return NC ? clubView() : courseView();
   if (S.view === 'editcourse') return editCourseView();
@@ -84,7 +85,7 @@ function setupView() {
     <button class="mini dark" ${course().group === 'atascocita' ? 'data-act="atasc"' : 'data-act="view" data-v="course"'} ${scored() ? 'disabled' : ''}>Change</button></div>
     <div class="cname">${esc(course().name)}</div>
     <p class="hint">${esc(course().place || '')}${course().place ? ' · ' : ''}Par ${parTot(par())}${scored() ? ' · start a new round to change course' : ''}</p>
-    <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboard</button></div>
+    <div class="duo"><button class="ghost" data-act="scard" data-cur="1">▦ Scorecard</button><button class="ghost" data-act="view" data-v="lb">🏆 Leaderboards</button></div></div>
   <div class="card"><h2>Tees</h2>
     ${course().tees.length ? `<select data-tee>${course().tees.map(t => `<option ${t.name === tee().name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
     <p class="hint">${[tee().yards ? tee().yards.toLocaleString() + ' yds' : '', tee().rating ? tee().rating.toFixed(1) + ' / ' + (tee().slope || '?') : ''].filter(Boolean).join(' · ') || 'No yardage for these tees.'}</p>`
@@ -238,30 +239,149 @@ function cardView() {
     <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${skins[i] || ''}</td>`).join('')}<td></td></tr></table>
     <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.</p></div>
   <button class="ghost" data-act="view" data-v="board">$ Money board</button>
-  <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboard</button>`;
+  <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboards</button>`;
 }
 
-/* Course leaderboard (leaderboard.js): lowest gross 18-hole rounds at this course, everyone's, top 500. LBV is not saved. */
+/* Course leaderboards (leaderboard.js): everyone's rounds at this course, top 500: lowest gross, most money won, most lost.
+   LBV is not saved. */
 const AGES = [[0, 'All time'], [365, 'Past year'], [90, '90 days'], [30, '30 days']];
-let LBV = { days: 0, key: '', rows: null, err: '', busy: false };
+const KINDS = [['gross', 'Low gross'], ['won', 'Most won'], ['lost', 'Most lost']];
+let LBV = { days: 0, kind: 'gross', key: '', rows: null, err: '' };
 const lbDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
 function lbView() {
-  const c = course(), key = boardKey(c) + '|' + LBV.days;
-  if (LBV.key !== key) { LBV = { ...LBV, key, rows: null, err: '', busy: true }; loadBoard(key); }
-  $app.innerHTML = `<div class="top"><div><h1>Leaderboard</h1><div class="sub">${esc(c.name)} · lowest gross</div></div>
+  const c = course(), key = [boardKey(c), LBV.days, LBV.kind].join('|');
+  if (LBV.key !== key) { LBV = { ...LBV, key, rows: null, err: '' }; loadBoard(key); }
+  const val = (v) => LBV.kind === 'gross' ? v : `<span class="${cls(v)}">${money(v)}</span>`;
+  $app.innerHTML = `<div class="top"><div><h1>Leaderboards</h1><div class="sub">${esc(c.name)}</div></div>
     <button class="iconbtn" data-act="back">Back</button></div>
+  <div class="chips lbkinds">${KINDS.map(([k, l]) => `<button class="chip ${LBV.kind === k ? 'on' : ''}" data-act="lbkind" data-k="${k}">${l}</button>`).join('')}</div>
   <div class="chips lbchips">${AGES.map(([d, l]) => `<button class="chip ${LBV.days === d ? 'on' : ''}" data-act="lbdays" data-d="${d}">${l}</button>`).join('')}</div>
   <div class="card">${LBV.err ? `<p class="warn">${esc(LBV.err)}</p>` : !LBV.rows ? '<p class="hint" style="margin:0">Loading…</p>'
     : LBV.rows.length ? LBV.rows.map(([n, g, d], k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(n)}<br>
-      <span class="hint" style="margin:0">${lbDate(d)}</span></span><span class="amt">${g}</span></div>`).join('')
-    : '<p class="hint" style="margin:0">No rounds here yet.</p>'}</div>
-  <p class="hint" style="color:#b9c9bf">Every finished 18-hole round in this app posts here on its own. Top 500 shown.</p>`;
+      <span class="hint" style="margin:0">${lbDate(d)}</span></span><span class="amt">${val(g)}</span></div>`).join('')
+    : `<p class="hint" style="margin:0">${LBV.kind === 'gross' ? 'No rounds here yet.' : LBV.kind === 'won' ? 'Nobody has won money here yet.' : 'Nobody has lost money here yet.'}</p>`}</div>
+  <p class="hint" style="color:#b9c9bf">Every finished round in this app posts here on its own: gross when a player has all 18 holes, money once the whole group has. One round per line. Top 500 shown.</p>`;
 }
 async function loadBoard(key) {
-  const [id, days] = [key.slice(0, key.lastIndexOf('|')), +key.slice(key.lastIndexOf('|') + 1)];
-  try { const rows = await fetchBoard(id, days); if (LBV.key === key) LBV = { ...LBV, rows, busy: false }; }
-  catch (e) { if (LBV.key === key) LBV = { ...LBV, err: navigator.onLine ? 'Could not load the leaderboard. Try again in a minute.' : 'No signal: the leaderboard needs the internet.', busy: false }; }
+  const [id, days, kind] = key.split('|');
+  try { const rows = await fetchBoard(id, +days, kind); if (LBV.key === key) LBV = { ...LBV, rows }; }
+  catch (e) { if (LBV.key === key) LBV = { ...LBV, err: navigator.onLine ? 'Could not load the leaderboard. Try again in a minute.' : 'No signal: the leaderboard needs the internet.' }; }
   if (S.view === 'lb' && LBV.key === key) render();
+}
+
+/* ---------------- scorecards (owner 2026-12-06: "Players should be able to navigate to a scorecard where they can then edit
+   the scorecard ... saved and updated for everyone") ----------------
+   SC = { id, club, pair, tee, d }: d = the edit draft (null = just looking). One view for an 18-hole course and for a club's
+   nines (each nine its own table). Liberty and Atascocita are view-only: their cards come from the club's own scorecard. */
+let SC = null;
+const teeSex = (name) => /women/i.test(name) ? 'F' : 'M';
+const NOTEE_NAME = 'Tees';
+function openCard(ds) {
+  let id = ds.id, club = !!ds.club, pair = null;
+  if (ds.cur) { const c = course(); if (c.group === 'atascocita') pair = c; else if (c.group) { id = c.group; club = true; } else id = c.id; }
+  if (!pair && !club && id === 'atascocita') pair = atascocita(AT.f, AT.b);
+  SC = { id, club, pair, tee: '', d: null, back: S.view };
+  const T = cardTarget(); const names = teeNames(T);
+  SC.tee = names.includes(S.tee) ? S.tee : names.find(n => /white/i.test(n) && !/women/i.test(n)) || names[0] || NOTEE_NAME;
+  S.view = 'scard'; window.scrollTo(0, 0);
+}
+function cardTarget() {
+  if (SC.pair) return SC.pair;
+  if (SC.club) return CL().find(x => x.id === SC.id);
+  return courseItems().find(x => x.id === SC.id && x.c)?.c || (course().id === SC.id ? course() : LIBERTY);
+}
+const canEdit = (T) => !SC.pair && T.id !== LIBERTY.id;
+const teeNames = (T) => T.nines ? [...new Set(T.nines.flatMap(n => n.tees.map(t => t.name)))] : T.tees.map(t => t.name);
+const parts = (T) => T.nines ? T.nines.map(n => ({ key: n.name, title: n.name, par: n.par, holes: 9, nine: n })) : [{ key: '', title: '', par: T.par, holes: 18 }];
+function rankOf(order, n) { if (!order) return Array(n).fill(''); const r = Array(n).fill(''); order.forEach((i, k) => { r[i] = k + 1; }); return r; }
+function hcpOf(T, p, sex) {   // hole handicap ranks for one part ('' = unknown)
+  if (p.nine) return rankOf(sex === 'F' ? (p.nine.hw || p.nine.hm) : p.nine.hm, 9);
+  const t = T.tees.find(x => teeSex(x.name) === sex && x.hcp) || T.tees.find(x => x.hcp);
+  return t ? [...t.hcp] : Array(18).fill('');
+}
+function ydsOf(T, p, tee) {
+  const t = (p.nine ? p.nine.tees : T.tees).find(x => x.name === tee);
+  return t && t.yds ? [...t.yds] : Array(p.holes).fill('');
+}
+function draftOf(T) {
+  const d = { name: T.name, place: T.place || '', par: {}, yds: {}, hcp: {} }, names = teeNames(T).length ? teeNames(T) : [NOTEE_NAME];
+  parts(T).forEach(p => {
+    d.par[p.key] = [...p.par];
+    d.yds[p.key] = Object.fromEntries(names.map(n => [n, ydsOf(T, p, n).map(String)]));
+    d.hcp[p.key] = { M: hcpOf(T, p, 'M').map(String), F: hcpOf(T, p, 'F').map(String) };
+  });
+  return d;
+}
+function cardView18() {
+  const T = cardTarget(); if (!T) { SC = null; return courseView(); }
+  const d = SC.d, names = teeNames(T), edit = !!d, sex = teeSex(SC.tee);
+  const showY = edit || names.length > 0, showH = edit || parts(T).some(p => hcpOf(T, p, sex).some(Boolean));
+  const table = (p, off) => {
+    const par = edit ? d.par[p.key] : p.par, yds = edit ? d.yds[p.key][SC.tee] || Array(p.holes).fill('') : ydsOf(T, p, SC.tee);
+    const hc = edit ? d.hcp[p.key][sex] : hcpOf(T, p, sex), nk = esc(p.key);
+    const line = (i) => `<tr><td>${off + i + 1}</td>
+      <td class="par">${edit ? `<button class="pbtn p${par[i]}" data-act="scpar" data-n="${nk}" data-i="${i}">${par[i]}</button>` : par[i]}</td>
+      ${showY ? `<td>${edit ? `<input class="cin" inputmode="numeric" data-sy="${i}" data-n="${nk}" value="${esc(yds[i] ?? '')}">` : yds[i] || '–'}</td>` : ''}
+      ${showH ? `<td>${edit ? `<input class="cin" inputmode="numeric" data-sh="${i}" data-n="${nk}" value="${esc(hc[i] ?? '')}">` : hc[i] || '–'}</td>` : ''}</tr>`;
+    const tot = (a, b, label) => { const yy = yds.slice(a, b).map(Number); return `<tr class="tot"><td>${label}</td><td class="par">${par.slice(a, b).reduce((x, y) => x + y, 0)}</td>
+      ${showY ? `<td>${yy.every(x => x > 0) ? yy.reduce((x, y) => x + y, 0).toLocaleString() : ''}</td>` : ''}${showH ? '<td></td>' : ''}</tr>`; };
+    const head = `<tr><th>#</th><th class="par">Par</th>${showY ? `<th>${esc(SC.tee)} yds</th>` : ''}${showH ? '<th>Hcp</th>' : ''}</tr>`;
+    const rows = p.holes === 18 ? [...Array(9).keys()].map(line).join('') + tot(0, 9, 'Out') + [...Array(9).keys()].map(i => line(i + 9)).join('') + tot(9, 18, 'In') + tot(0, 18, 'Tot')
+      : [...Array(9).keys()].map(line).join('') + tot(0, 9, 'Tot');
+    return `<div class="card">${p.title ? `<h2>${esc(p.title)} nine</h2>` : ''}<table class="grid scard">${head}${rows}</table></div>`;
+  };
+  const added = !T.nines && !BUILT.has(T.id) && T.id !== LIBERTY.id && !SC.pair;
+  $app.innerHTML = `<div class="top"><div><h1>Scorecard</h1><div class="sub">${esc(T.name)}</div></div>
+    <button class="iconbtn" data-act="view" data-v="${esc(SC.back === 'scard' ? 'course' : SC.back)}">Back</button></div>
+  ${edit && added ? `<div class="card"><h2>Name</h2><input data-scname value="${esc(d.name)}" placeholder="Course name" autocomplete="off">
+    <input data-scplace value="${esc(d.place)}" placeholder="City, state (optional)" autocomplete="off" style="margin-top:8px"></div>` : ''}
+  ${names.length || edit ? `<div class="card"><h2>Tees</h2><select data-sctee>${(names.length ? names : [NOTEE_NAME]).map(n => `<option ${n === SC.tee ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    ${edit ? '<p class="hint">Yards are for the tee picked here. Hole handicaps are shared by every ' + (sex === 'F' ? "women's" : "men's") + ' tee.</p>' : ''}</div>` : ''}
+  ${edit ? '<p class="hint" style="color:#b9c9bf">Tap a par to change it (3 → 4 → 5). Leave yards or handicaps blank if you don’t know them.</p>' : ''}
+  ${parts(T).map((p, k) => table(p, 0)).join('')}
+  ${edit ? `<button class="primary" data-act="scsave">Save for everyone</button><button class="ghost" data-act="sccancel">Cancel</button>`
+    : canEdit(T) ? `<button class="primary" data-act="scedit">Fix this card</button><p class="hint" style="color:#b9c9bf">A fix is saved for everyone who uses the app.</p>`
+    : `<p class="hint" style="color:#b9c9bf">${SC.pair || T.id === 'atascocita' ? 'Atascocita' : 'Liberty'} comes from the club's own scorecard and can't be changed here.</p>`}`;
+}
+function saveCard() {
+  const T = cardTarget(), d = SC.d, out = JSON.parse(JSON.stringify(T)), errs = [];
+  const nums = (arr, lo, hi) => arr.map(v => String(v).trim() === '' ? null : Number(v)).map(v => v === null ? null : Number.isInteger(v) && v >= lo && v <= hi ? v : NaN);
+  const full = (a) => a.every(v => v !== null && !Number.isNaN(v)), empty = (a) => a.every(v => v === null);
+  const perm = (a, n) => full(a) && [...a].sort((x, y) => x - y).join() === [...Array(n).keys()].map(i => i + 1).join();
+  parts(T).forEach(p => {
+    const label = p.title ? p.title + ' nine' : 'the card', par = d.par[p.key];
+    const yds = {}, hcp = {};
+    Object.entries(d.yds[p.key]).forEach(([tee, a]) => { const v = nums(a, 50, 800);
+      if (full(v)) yds[tee] = v; else if (!empty(v)) errs.push(`${tee} yards on ${label}: fill every hole (50–800) or leave them all blank.`); });
+    ['M', 'F'].forEach(sx => { const v = nums(d.hcp[p.key][sx], 1, p.holes);
+      if (perm(v, p.holes)) hcp[sx] = v; else if (!empty(v)) errs.push(`${sx === 'F' ? "Women's" : "Men's"} handicaps on ${label}: use each number 1–${p.holes} once, or leave them blank.`); });
+    if (p.nine) {
+      const n = out.nines.find(x => x.name === p.key); n.par = [...par];
+      Object.entries(yds).forEach(([tee, v]) => { let t = n.tees.find(x => x.name === tee);
+        if (!t) { t = { name: tee, yards: 0, rating: null, slope: null, yds: null }; n.tees.push(t); }
+        t.yds = v; t.yards = v.reduce((x, y) => x + y, 0); });
+      const order = (r) => r.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      if (hcp.M) n.hm = order(hcp.M); if (hcp.F) n.hw = order(hcp.F);
+    } else {
+      out.par = [...par];
+      Object.entries(yds).forEach(([tee, v]) => { let t = out.tees.find(x => x.name === tee);
+        if (!t) { t = { name: tee, yards: 0, rating: null, slope: null, yds: null, hcp: null }; out.tees.push(t); }
+        t.yds = v; t.yards = v.reduce((x, y) => x + y, 0); });
+      if (hcp.M || hcp.F) { if (!out.tees.length) out.tees.push({ name: NOTEE_NAME, yards: 0, rating: null, slope: null, yds: null, hcp: null });
+        out.tees.forEach(t => { const h = hcp[teeSex(t.name)] || hcp.M || hcp.F; if (h) t.hcp = h; }); }
+    }
+  });
+  if (!T.nines && !BUILT.has(T.id)) { out.name = (d.name || '').trim() || T.name; out.place = (d.place || '').trim(); }
+  if (errs.length) { alert(errs.join('\n')); return false; }
+  out.conf = 'player';
+  shareCourse(out); loadSH();
+  if (savedCourses().some(c => c.id === out.id)) saveCourse(out);
+  if (!scored()) {   // the course in use picks up the fix before any score is in
+    const c = course();
+    if (c.id === out.id) S.course = out;
+    else if (out.nines && c.group === out.id) S.course = clubCourse(out, c.front, c.back);
+  }
+  SC.d = null; save(); return true;
 }
 
 function rulesView() {
@@ -346,12 +466,22 @@ function toggleHome(id) {
 const abc = (s) => s.replace(/^the\s+/i, '').toLowerCase();   // "The Woodlands CC" sorts under W
 /* Every course the list can show: Liberty, Atascocita, courses saved on this phone, nearby courses and nines clubs. */
 function courseItems() {
+  const saved = savedCourses().map(c => SH[c.id] || c), mine = new Set(saved.map(c => c.id));
   return [{ id: LIBERTY.id, kind: 'liberty', name: LIBERTY.name, place: LIBERTY.place, c: LIBERTY },
           { id: 'atascocita', kind: 'atasc', name: ATASC_NAME, place: ATASC_PLACE },
-          ...savedCourses().map(c => ({ id: c.id, kind: 'saved', name: c.name, place: c.place || '', c })),
-          ...NEARBY.map(c => ({ id: c.id, kind: 'near', name: c.name, place: c.place, c })),
-          ...NEARBY_CLUBS.map(c => ({ id: c.id, kind: 'club', name: c.name, place: c.place, c }))];
+          ...saved.map(c => ({ id: c.id, kind: 'saved', name: c.name, place: c.place || '', c })),
+          ...NB().map(c => ({ id: c.id, kind: 'near', name: c.name, place: c.place, c })),
+          ...CL().map(c => ({ id: c.id, kind: 'club', name: c.name, place: c.place, c })),
+          ...ADDED().filter(c => !mine.has(c.id)).map(c => ({ id: c.id, kind: 'added', name: c.name, place: c.place || '', c }))];
 }
+/* Shared courses (leaderboard.js): the newest version of every course a player edited or added, for everyone. SH = by id. */
+let SH = {};
+const loadSH = () => { SH = Object.fromEntries(sharedCourses().map(c => [c.id, c])); };
+loadSH();
+const NB = () => NEARBY.map(c => SH[c.id] || c);
+const CL = () => NEARBY_CLUBS.map(c => SH[c.id] || c);
+const BUILT = new Set([...NEARBY, ...NEARBY_CLUBS].map(c => c.id));
+const ADDED = () => Object.values(SH).filter(c => !BUILT.has(c.id) && !c.nines && Array.isArray(c.par));
 const star = (x) => { const on = homeIds().includes(x.id);
   return `<button class="star ${on ? 'on' : ''}" data-act="home" data-id="${esc(x.id)}" aria-label="${on ? 'Remove from' : 'Add to'} home courses">${on ? '★' : '☆'}</button>`; };
 function row(x, cur, filt) {
@@ -363,11 +493,11 @@ function row(x, cur, filt) {
       <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(nhint(c))} · ${c.nines.length} nines: pick front and back</span></button>${star(x)}<span class="chev">›</span></div>`; }
   const c = x.c, on = c.id === cur;
   return `<div class="crow${cls} ${on ? 'on' : ''}"${k}${hid}><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(x.kind === 'near' ? nhint(c) : c.place || '')}${x.kind === 'near' || c.place ? ' · ' : ''}Par ${parTot(c.par)}${on ? ' · in use' : ''}</span></button>
-      ${x.kind === 'saved' ? `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>` : ''}${star(x)}</div>`;
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(x.kind === 'near' ? nhint(c) : [c.place, x.kind === 'added' ? 'added by a player' : ''].filter(Boolean).join(' · '))}${x.kind === 'near' || c.place || x.kind === 'added' ? ' · ' : ''}Par ${parTot(c.par)}${on ? ' · in use' : ''}</span></button>
+      <button class="mini" data-act="scard" data-id="${esc(c.id)}">Card</button>${star(x)}</div>`;
 }
 const nearbyRows = () => courseItems().filter(x => x.kind !== 'saved' && !homeIds().includes(x.id));
-const nhint = (x) => [x.place, x.access && x.access !== 'public' ? x.access : '', '~' + x.mins + ' min', x.conf === 'low' ? 'pars not confirmed: check the card' : ''].filter(Boolean).join(' · ');
+const nhint = (x) => [x.place, x.access && x.access !== 'public' ? x.access : '', '~' + x.mins + ' min', x.conf === 'low' ? 'pars not confirmed: tap Card to check' : x.conf === 'player' ? 'card checked by a player' : ''].filter(Boolean).join(' · ');
 const nearbyShown = () => !NQ.trim() || nearbyRows().some(x => (x.name + ' ' + x.place).toLowerCase().includes(NQ.trim().toLowerCase()));
 function filterNearby() {   // hide rows in place: re-rendering would close the phone keyboard
   const q = NQ.trim().toLowerCase();
@@ -393,7 +523,7 @@ function clubCourse(cl, f, b) {
 }
 const slugN = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 function clubView() {
-  const cl = NEARBY_CLUBS.find(x => x.id === NC.id), c = clubCourse(cl, NC.f, NC.b);
+  const cl = CL().find(x => x.id === NC.id), c = clubCourse(cl, NC.f, NC.b);
   const row = (side, pick) => `<div class="nines">${cl.nines.map(n =>
     `<button class="nine ${n.name === pick ? 'on' : ''}" data-act="${side}" data-n="${esc(n.name)}"><b>${esc(n.name)}</b><small>Par ${parTot(n.par)}</small></button>`).join('')}</div>`;
   $app.innerHTML = `
@@ -404,7 +534,8 @@ function clubView() {
   <div class="card"><div class="cname">${esc(NC.f)} / ${esc(NC.b)}</div>
     <p class="hint">Par ${parTot(c.par)} · Out ${parTot(c.par, 0, 9)} · In ${parTot(c.par, 9, 18)}${NC.f === NC.b ? ` · ${esc(NC.f)} played twice` : ''}</p>
     ${c.tees.some(t => t.yards) ? `<p class="hint" style="margin-top:4px">${c.tees.filter(t => t.yards && !/women/i.test(t.name)).map(t => `${esc(t.name)} ${t.yards.toLocaleString()}`).join(' · ')} yds</p>` : ''}</div>
-  <button class="primary" data-act="nuse">Play ${esc(NC.f)} / ${esc(NC.b)}</button>`;
+  <button class="primary" data-act="nuse">Play ${esc(NC.f)} / ${esc(NC.b)}</button>
+  <button class="ghost" data-act="scard" data-id="${esc(cl.id)}" data-club="1">▦ Scorecard: all ${cl.nines.length} nines</button>`;
 }
 
 /* Atascocita: 3 nines, any front + any back (atascocita.js). AT = the picker's choice (not saved). */
@@ -426,7 +557,8 @@ function atascView() {
   <div class="card"><div class="cname">${esc(AT.f)} / ${esc(AT.b)}</div>
     <p class="hint">Par ${parTot(c.par)} · Out ${parTot(c.par, 0, 9)} · In ${parTot(c.par, 9, 18)}${AT.f === AT.b ? ` · ${esc(AT.f)} played twice` : ''}</p>
     <p class="hint" style="margin-top:4px">${c.tees.filter(t => !/Women/.test(t.name)).map(t => `${esc(t.name)} ${t.yards.toLocaleString()}`).join(' · ')} yds</p></div>
-  <button class="primary" data-act="ause">Play ${esc(AT.f)} / ${esc(AT.b)}</button>`;
+  <button class="primary" data-act="ause">Play ${esc(AT.f)} / ${esc(AT.b)}</button>
+  <button class="ghost" data-act="scard" data-id="atascocita">▦ Scorecard: ${esc(AT.f)} / ${esc(AT.b)}</button>`;
 }
 
 async function doSearch() {
@@ -475,7 +607,7 @@ function setDie(k) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, H = S.holes[S.cur];
-  if (a === 'view') { if (b.dataset.v === 'rules' || b.dataset.v === 'lb') back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
+  if (a === 'view') { if (['rules', 'lb'].includes(b.dataset.v)) back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
   else if (a === 'back') S.view = back === 'rules' ? 'hole' : back;
   else if (a === 'go') { const i = +b.dataset.i; if (i < 0 || i > 17) return; S.cur = i; S.view = 'hole'; window.scrollTo(0, 0); }
   else if (a === 'roll') return roll();
@@ -508,21 +640,27 @@ document.addEventListener('click', (e) => {
   else if (a === 'afront') AT.f = b.dataset.n;
   else if (a === 'aback') AT.b = b.dataset.n;
   else if (a === 'ause') useCourse(atascocita(AT.f, AT.b));
-  else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id) || NEARBY.find(x => x.id === b.dataset.id); if (c) useCourse(c); }
-  else if (a === 'nclub') { const cl = NEARBY_CLUBS.find(x => x.id === b.dataset.id), c = course();
+  else if (a === 'cpick') { const c = courseItems().find(x => x.id === b.dataset.id && x.c)?.c; if (c) useCourse(c); }
+  else if (a === 'nclub') { const cl = CL().find(x => x.id === b.dataset.id), c = course();
     NC = c.group === cl.id ? { id: cl.id, f: c.front, b: c.back } : { id: cl.id, f: cl.nines[0].name, b: cl.nines[1].name }; S.view = 'club'; window.scrollTo(0, 0); }
   else if (a === 'home') toggleHome(b.dataset.id);
   else if (a === 'lbdays') { LBV.days = +b.dataset.d; }
+  else if (a === 'lbkind') { LBV.kind = b.dataset.k; }
+  else if (a === 'scard') openCard(b.dataset);
+  else if (a === 'scedit') { SC.d = draftOf(cardTarget()); }
+  else if (a === 'sccancel') { SC.d = null; }
+  else if (a === 'scpar') { const p = SC.d.par[b.dataset.n || ''], i = +b.dataset.i; p[i] = p[i] >= 5 ? 3 : p[i] + 1; }
+  else if (a === 'scsave') { if (!saveCard()) return; }
   else if (a === 'nfront') NC.f = b.dataset.n;
   else if (a === 'nback') NC.b = b.dataset.n;
-  else if (a === 'nuse') useCourse(clubCourse(NEARBY_CLUBS.find(x => x.id === NC.id), NC.f, NC.b));
+  else if (a === 'nuse') useCourse(clubCourse(CL().find(x => x.id === NC.id), NC.f, NC.b));
   else if (a === 'cedit') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) { ED = { course: JSON.parse(JSON.stringify(c)), warn: [], isNew: false }; S.view = 'editcourse'; window.scrollTo(0, 0); } }
   else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; if (b.dataset.fill) ED.course.name = NQ.trim(); S.view = 'editcourse'; window.scrollTo(0, 0); }
   else if (a === 'cpar') { const i = +b.dataset.i; ED.course.par[i] = ED.course.par[i] === 5 ? 3 : ED.course.par[i] + 1; }
   else if (a === 'csave') {
     const c = ED.course; c.name = c.name.trim(); c.place = c.place.trim();
     if (!c.name) return alert('Give the course a name.');
-    saveCourse(c); ED = null; useCourse(c);
+    saveCourse(c); shareCourse(c); loadSH(); ED = null; useCourse(c);   // a player-added course is for everyone (owner 2026-12-06)
   }
   else if (a === 'cdel') return confirmBox(`Remove ${esc(ED.course.name || 'this course')} from this phone?`, () => {
     removeCourse(ED.course.id); ED = null; S.view = 'course'; save(); render(); });
@@ -540,6 +678,10 @@ document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.matches('[data-q]')) CV.q = t.value;
   if (t.matches('[data-nq]')) { NQ = t.value; filterNearby(); }
+  if (t.dataset.sy !== undefined && SC?.d) SC.d.yds[t.dataset.n || ''][SC.tee][+t.dataset.sy] = t.value.trim();
+  if (t.dataset.sh !== undefined && SC?.d) SC.d.hcp[t.dataset.n || ''][teeSex(SC.tee)][+t.dataset.sh] = t.value.trim();
+  if (t.matches('[data-scname]') && SC?.d) SC.d.name = t.value;
+  if (t.matches('[data-scplace]') && SC?.d) SC.d.place = t.value;
   if (t.matches('[data-cname]')) ED.course.name = t.value;
   if (t.matches('[data-cplace]')) ED.course.place = t.value;
   if (t.dataset.name !== undefined) {
@@ -551,12 +693,16 @@ document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-tee]')) { S.tee = t.value; save(); render(); }
   if (t.matches('[data-st]')) CV.st = t.value;
+  if (t.matches('[data-sctee]') && SC) { SC.tee = t.value; render(); }
 });
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
-if (S.view === 'lb') S.view = 'setup';
-flush();   // send any scores that were waiting for signal
+if (S.view === 'lb' || S.view === 'scard') S.view = 'setup';
+flush();   // send any scores or courses that were waiting for signal
+savedCourses().filter(c => !SH[c.id]).forEach(c => shareCourse(c));   // courses added before sharing existed: share them now
+loadSH();
+refreshShared(() => { loadSH(); if (['course', 'club', 'scard'].includes(S.view)) render(); });
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
 if (!Array.isArray(S.pay)) S.pay = [...PAY];
 if (S.acePar === undefined) S.acePar = true;   // default on (owner 2026-12-05 "Set the adaptive toggle default to on")
