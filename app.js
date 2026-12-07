@@ -4,6 +4,7 @@ import { scoreRound, PAY } from './wolf.js';
 import { LIBERTY, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
+import { track, flush, fetchBoard, boardKey } from './leaderboard.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
@@ -12,7 +13,7 @@ let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''],
 let rolling = false;
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
-function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function save() { track(S, course()); localStorage.setItem(KEY, JSON.stringify(S)); }   // track: finished 18s post to the course leaderboard
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = (v) => v === null || v === undefined ? '' : v > 0 ? `+$${fmt(v)}` : v < 0 ? `−$${fmt(-v)}` : '$0';
 const fmt = (v) => Number.isInteger(v) ? v : v.toFixed(2);
@@ -60,6 +61,7 @@ function render() {
   if (S.view === 'board') return boardView();
   if (S.view === 'card') return cardView();
   if (S.view === 'rules') return rulesView();
+  if (S.view === 'lb') return lbView();
   if (S.view === 'course') return courseView();
   if (S.view === 'club') return NC ? clubView() : courseView();
   if (S.view === 'editcourse') return editCourseView();
@@ -81,7 +83,8 @@ function setupView() {
   <div class="card"><div class="h2row"><h2>Course</h2>
     <button class="mini dark" ${course().group === 'atascocita' ? 'data-act="atasc"' : 'data-act="view" data-v="course"'} ${scored() ? 'disabled' : ''}>Change</button></div>
     <div class="cname">${esc(course().name)}</div>
-    <p class="hint">${esc(course().place || '')}${course().place ? ' · ' : ''}Par ${parTot(par())}${scored() ? ' · start a new round to change course' : ''}</p></div>
+    <p class="hint">${esc(course().place || '')}${course().place ? ' · ' : ''}Par ${parTot(par())}${scored() ? ' · start a new round to change course' : ''}</p>
+    <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboard</button></div>
   <div class="card"><h2>Tees</h2>
     ${course().tees.length ? `<select data-tee>${course().tees.map(t => `<option ${t.name === tee().name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
     <p class="hint">${[tee().yards ? tee().yards.toLocaleString() + ' yds' : '', tee().rating ? tee().rating.toFixed(1) + ' / ' + (tee().slope || '?') : ''].filter(Boolean).join(' · ') || 'No yardage for these tees.'}</p>`
@@ -234,7 +237,31 @@ function cardView() {
   <div class="card"><table class="grid card18"><tr><th>#</th><th class="par">Par</th>${P.map(p => `<th>${esc(p.slice(0, 5))}</th>`).join('')}<th>Low</th></tr>${body}
     <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${skins[i] || ''}</td>`).join('')}<td></td></tr></table>
     <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.</p></div>
-  <button class="ghost" data-act="view" data-v="board">$ Money board</button>`;
+  <button class="ghost" data-act="view" data-v="board">$ Money board</button>
+  <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboard</button>`;
+}
+
+/* Course leaderboard (leaderboard.js): lowest gross 18-hole rounds at this course, everyone's, top 500. LBV is not saved. */
+const AGES = [[0, 'All time'], [365, 'Past year'], [90, '90 days'], [30, '30 days']];
+let LBV = { days: 0, key: '', rows: null, err: '', busy: false };
+const lbDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+function lbView() {
+  const c = course(), key = boardKey(c) + '|' + LBV.days;
+  if (LBV.key !== key) { LBV = { ...LBV, key, rows: null, err: '', busy: true }; loadBoard(key); }
+  $app.innerHTML = `<div class="top"><div><h1>Leaderboard</h1><div class="sub">${esc(c.name)} · lowest gross</div></div>
+    <button class="iconbtn" data-act="back">Back</button></div>
+  <div class="chips lbchips">${AGES.map(([d, l]) => `<button class="chip ${LBV.days === d ? 'on' : ''}" data-act="lbdays" data-d="${d}">${l}</button>`).join('')}</div>
+  <div class="card">${LBV.err ? `<p class="warn">${esc(LBV.err)}</p>` : !LBV.rows ? '<p class="hint" style="margin:0">Loading…</p>'
+    : LBV.rows.length ? LBV.rows.map(([n, g, d], k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(n)}<br>
+      <span class="hint" style="margin:0">${lbDate(d)}</span></span><span class="amt">${g}</span></div>`).join('')
+    : '<p class="hint" style="margin:0">No rounds here yet.</p>'}</div>
+  <p class="hint" style="color:#b9c9bf">Every finished 18-hole round in this app posts here on its own. Top 500 shown.</p>`;
+}
+async function loadBoard(key) {
+  const [id, days] = [key.slice(0, key.lastIndexOf('|')), +key.slice(key.lastIndexOf('|') + 1)];
+  try { const rows = await fetchBoard(id, days); if (LBV.key === key) LBV = { ...LBV, rows, busy: false }; }
+  catch (e) { if (LBV.key === key) LBV = { ...LBV, err: navigator.onLine ? 'Could not load the leaderboard. Try again in a minute.' : 'No signal: the leaderboard needs the internet.', busy: false }; }
+  if (S.view === 'lb' && LBV.key === key) render();
 }
 
 function rulesView() {
@@ -448,7 +475,7 @@ function setDie(k) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, H = S.holes[S.cur];
-  if (a === 'view') { if (b.dataset.v === 'rules') back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
+  if (a === 'view') { if (b.dataset.v === 'rules' || b.dataset.v === 'lb') back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
   else if (a === 'back') S.view = back === 'rules' ? 'hole' : back;
   else if (a === 'go') { const i = +b.dataset.i; if (i < 0 || i > 17) return; S.cur = i; S.view = 'hole'; window.scrollTo(0, 0); }
   else if (a === 'roll') return roll();
@@ -485,6 +512,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'nclub') { const cl = NEARBY_CLUBS.find(x => x.id === b.dataset.id), c = course();
     NC = c.group === cl.id ? { id: cl.id, f: c.front, b: c.back } : { id: cl.id, f: cl.nines[0].name, b: cl.nines[1].name }; S.view = 'club'; window.scrollTo(0, 0); }
   else if (a === 'home') toggleHome(b.dataset.id);
+  else if (a === 'lbdays') { LBV.days = +b.dataset.d; }
   else if (a === 'nfront') NC.f = b.dataset.n;
   else if (a === 'nback') NC.b = b.dataset.n;
   else if (a === 'nuse') useCourse(clubCourse(NEARBY_CLUBS.find(x => x.id === NC.id), NC.f, NC.b));
@@ -527,6 +555,8 @@ document.addEventListener('change', (e) => {
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
+if (S.view === 'lb') S.view = 'setup';
+flush();   // send any scores that were waiting for signal
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
 if (!Array.isArray(S.pay)) S.pay = [...PAY];
 if (S.acePar === undefined) S.acePar = true;   // default on (owner 2026-12-05 "Set the adaptive toggle default to on")
