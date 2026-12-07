@@ -1,0 +1,15 @@
+1. Magnolia Ridge Country Club (private, 9) | Liberty | 3 mi from Liberty
+2. Eagle Pointe Golf Club | Mont Belvieu | 13 mi from Liberty | lat 29.8761, lon -94.8596
+3. Chambers County Golf Course |  | 18 mi from Liberty | lat 29.8335, lon -94.6335
+4. Indian Shores Golf Course |  | 20 mi from Liberty | lat 29.9799, lon -95.1132
+5. The Golf Club at The Grand | Cleveland | 20 mi from Liberty
+6. The Clubs of Kingwood - Deerwood | Kingwood | 22 mi from Liberty | lat 30.0442, lon -95.1657
+7. Walden on Lake Houston Golf & Country Club | Humble | 22 mi from Liberty | lat 29.9888, lon -95.1527
+8. The Clubs of Kingwood - Forest Course | Kingwood | 23 mi from Liberty | lat 30.0377, lon -95.183
+9. The Clubs of Kingwood - Lake Course | Kingwood | 25 mi from Liberty | lat 30.0371, lon -95.2061
+10. River Terrace Golf Course | Houston | 26 mi from Liberty | lat 29.8231, lon -95.1367
+11. Tour 18 | Humble | 26 mi from Liberty | lat 29.9897, lon -95.2253
+12. Oakhurst Golf Club | Porter | 28 mi from Liberty | lat 30.0829, lon -95.2578
+13. Idylwild Golf Club |  | 29 mi from Liberty | lat 30.1614, lon -94.3257
+14. Golf Club of Houston |  | 30 mi from Liberty | lat 29.9186, lon -95.2631
+15. Battleground Golf Course at Deer Park | Deer Park | 32 mi from Liberty | lat 29.6978, lon -95.137

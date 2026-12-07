@@ -1,0 +1,53 @@
+{
+ "n": 5,
+ "listed_name": "The Golf Club at The Grand | Cleveland",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Golf Club at The Grand (Grand Oaks Reserve) - Nine Grand",
+   "place": "Cleveland, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": null,
+   "par": null,
+   "tees": [
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3300,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/38949-grand-oaks-reserve-nine-grand/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/cleveland/golf-club-at-the-grand",
+    "https://www.golfcoursearchitecture.net/content/PgrID/573/PageID/3/artmid/574/articleid/13033"
+   ],
+   "par_check": "No hole-by-hole card found. Only totals: par 35, 3264 yd (GolfLink; GCA article ~3262).",
+   "confidence": "low"
+  },
+  {
+   "name": "The Golf Club at The Grand (Grand Oaks Reserve) - Three Grand",
+   "place": "Cleveland, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": null,
+   "par": null,
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/38950-grand-oaks-reserve-three-grand/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/cleveland/golf-club-at-the-grand-23060"
+   ],
+   "par_check": "No hole-by-hole card found. GolfLink lists par 27, 919 yd; short par-3 loop (holes 26-176 yd).",
+   "confidence": "low"
+  }
+ ],
+ "notes": "Nine Grand: 9-hole Mike Nuzzo course, par 35 total from two sources, per-hole pars not found anywhere. Three Grand is a 9-hole par-3 short course (not a regular course). Address 40291 Spyglass Hill Dr; phone 832-480-5220."
+}

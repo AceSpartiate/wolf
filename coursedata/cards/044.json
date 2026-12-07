@@ -1,0 +1,156 @@
+{
+ "n": 44,
+ "listed_name": "Woodlands Country Club - Palmer Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Woodlands Country Club - Palmer - Deacon",
+   "place": "The Woodlands, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "The Woodlands Country Club - Palmer",
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3474,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      503,
+      161,
+      427,
+      406,
+      196,
+      430,
+      376,
+      404,
+      571
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12754-palmer-at-woodlands-country-club-deacon-king/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12755-palmer-at-woodlands-country-club-general-deacon/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12756-palmer-at-woodlands-country-club-king-general/scorecard-and-layout",
+    "https://hole19golf.com/texas/woodlands-country-club-palmer",
+    "https://18birdies.com/golf-courses/club/8c93f080-86ac-11e4-8c28-020000005b00/the-woodlands-palmer"
+   ],
+   "par_check": "Deacon nine appears consistently in GolfPass Deacon/King front and General/Deacon back, and Hole19 Deacon-King front; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "The Woodlands Country Club - Palmer - King",
+   "place": "The Woodlands, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "The Woodlands Country Club - Palmer",
+   "par": [
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3602,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      426,
+      178,
+      564,
+      420,
+      446,
+      202,
+      549,
+      423,
+      394
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12754-palmer-at-woodlands-country-club-deacon-king/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12755-palmer-at-woodlands-country-club-general-deacon/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12756-palmer-at-woodlands-country-club-king-general/scorecard-and-layout",
+    "https://hole19golf.com/texas/woodlands-country-club-palmer",
+    "https://18birdies.com/golf-courses/club/8c93f080-86ac-11e4-8c28-020000005b00/the-woodlands-palmer"
+   ],
+   "par_check": "King nine consistent in GolfPass Deacon/King back, King/General front, and Hole19 Deacon-King back; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "The Woodlands Country Club - Palmer - General",
+   "place": "The Woodlands, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "The Woodlands Country Club - Palmer",
+   "par": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3597,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      449,
+      191,
+      402,
+      528,
+      403,
+      201,
+      426,
+      574,
+      423
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12754-palmer-at-woodlands-country-club-deacon-king/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12755-palmer-at-woodlands-country-club-general-deacon/scorecard-and-layout",
+    "https://www.golfpass.com/courses/12756-palmer-at-woodlands-country-club-king-general/scorecard-and-layout",
+    "https://hole19golf.com/texas/woodlands-country-club-palmer",
+    "https://18birdies.com/golf-courses/club/8c93f080-86ac-11e4-8c28-020000005b00/the-woodlands-palmer"
+   ],
+   "par_check": "General nine consistent in GolfPass General/Deacon front, King/General back, and 18Birdies King/General-labelled card; 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27-hole private club, Palmer course nines Deacon, King, General; normal 18-hole pairings Deacon/King (par 72, Black 7076, 74.4/140), General/Deacon (par 72, Black 7071, 74.4/142), King/General (par 72, Black 7199, 75.2/140). Ratings are per pairing so left null; hole handicaps depend on pairing, left out. The club also has Tournament, Player, and the West/North courses at the Trails, which are separate entries."
+}

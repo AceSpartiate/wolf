@@ -1,0 +1,110 @@
+{
+ "n": 89,
+ "listed_name": "Miller Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Bentwater Yacht & Country Club - Miller",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    5,
+    3,
+    5,
+    3,
+    4,
+    4,
+    5,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6809,
+     "rating": 73.8,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6353,
+     "rating": 71.7,
+     "slope": 131,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5943,
+     "rating": 70.0,
+     "slope": 122,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5943,
+     "rating": 75.2,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5459,
+     "rating": 67.8,
+     "slope": 116,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5459,
+     "rating": 72.6,
+     "slope": 127,
+     "yds": null
+    },
+    {
+     "name": "Silver",
+     "gender": "M",
+     "yards": 4711,
+     "rating": 64.6,
+     "slope": 110,
+     "yds": null
+    },
+    {
+     "name": "Silver",
+     "gender": "F",
+     "yards": 4711,
+     "rating": 68.9,
+     "slope": 113,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://golflink.com/golf-courses/tx/montgomery/bentwater-country-club-12958",
+    "https://www.golfpass.com/courses/3180-bentwater-yacht-country-club-miller-course/scorecard-and-layout"
+   ],
+   "par_check": "GolfLink full par list = 36+36=72; GolfPass states par 5s are 1,6,10,12,16, par 3s 4,8,11,13,17 and #14 par 4: all consistent",
+   "confidence": "high"
+  }
+ ],
+ "notes": "GolfPass prose calls #14 a lakeside par 3 but its own card and GolfLink both show par 4 (and par 3 there would make 71, not 72)."
+}

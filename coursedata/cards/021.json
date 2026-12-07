@@ -1,0 +1,100 @@
+{
+ "n": 21,
+ "listed_name": "Melrose Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Melrose Park Golf Course",
+   "place": "Houston, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "tees": [
+    {
+     "name": "Men",
+     "gender": "M",
+     "yards": 1917,
+     "rating": 53.1,
+     "slope": 99,
+     "yds": [
+      85,
+      105,
+      120,
+      115,
+      121,
+      70,
+      124,
+      90,
+      95,
+      111,
+      120,
+      87,
+      145,
+      110,
+      93,
+      114,
+      116,
+      96
+     ]
+    },
+    {
+     "name": "Women",
+     "gender": "F",
+     "yards": null,
+     "rating": 54.3,
+     "slope": 103,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    13,
+    3,
+    5,
+    1,
+    11,
+    17,
+    15,
+    9,
+    7,
+    8,
+    14,
+    16,
+    4,
+    12,
+    18,
+    6,
+    2,
+    10
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3045-melrose-golf-course/scorecard-and-layout",
+    "http://houstontx.gov/parks/golf-melrose"
+   ],
+   "par_check": "GolfPass card: 18 par 3s, total 54; City of Houston page lists par 54 (2250 yds listed there vs 1917 on GolfPass)",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Houston municipal par-3 course (18 holes, par 54), an actual scoring round but all par 3. 2025 reviews mention a clubhouse fire; course appears open."
+}

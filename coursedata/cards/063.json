@@ -1,0 +1,116 @@
+{
+ "n": 63,
+ "listed_name": "Pearland Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Pearland Golf Club at Country Place",
+   "place": "Pearland, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6791,
+     "rating": 73.6,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6540,
+     "rating": 72.3,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6175,
+     "rating": 70.8,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5399,
+     "rating": 71.8,
+     "slope": 121,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    1,
+    15,
+    9,
+    17,
+    3,
+    13,
+    7,
+    5,
+    4,
+    16,
+    12,
+    8,
+    14,
+    18,
+    2,
+    10,
+    6
+   ],
+   "hcp_women": [
+    7,
+    1,
+    15,
+    11,
+    17,
+    3,
+    13,
+    5,
+    9,
+    4,
+    18,
+    12,
+    8,
+    14,
+    16,
+    2,
+    10,
+    6
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3227-pearland-golf-club/scorecard-and-layout",
+    "https://hole19golf.com/courses/pearland-golf-club"
+   ],
+   "par_check": "GolfPass scorecard (36+36=72) and Hole19 give identical pars on all 18 holes; GolfAdvisor snippet also matches",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Hole yardages on the GolfPass card (Gold 6646) disagree with the tee table (6791), so yds left null. Not the same as Golfcrest CC or Southwyck (entry 69)."
+}

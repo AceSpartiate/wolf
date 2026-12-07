@@ -1,0 +1,90 @@
+{
+ "n": 83,
+ "listed_name": "Pine Forest Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Pine Forest Country Club - Green nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Pine Forest Country Club",
+   "par": [
+    5,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3039-green-gold-at-pine-forest-country-club/scorecard-and-layout",
+    "https://www.golfingrecord.com/golf-scorecard/42a92c9a-4a2e-4b02-bdc7-a4d794be0fb5"
+   ],
+   "par_check": "GolfPass and GolfingRecord (Green) agree; sums 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Pine Forest Country Club - White nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Pine Forest Country Club",
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3014-white-green-at-pine-forest-country-club/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/houston/pine-forest-country-club"
+   ],
+   "par_check": "GolfPass and GolfLink (White) agree; sums 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Pine Forest Country Club - Gold nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Pine Forest Country Club",
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3010-gold-white-at-pine-forest-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3039-green-gold-at-pine-forest-country-club/scorecard-and-layout"
+   ],
+   "par_check": "GolfPass only (same nine shows in the Green/Gold and Gold/White cards, consistent; sums 36, combos total 72); GolfLink gives total 36 but no hole pars",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "27-hole club at 18003 Clay Rd. Nine names inferred from the three GolfPass combo cards (each nine appears in two combos; White+Green = the 'White' 18 on GolfLink). Normal 18s: White/Green, Green/Gold, Gold/White (all par 72). Per-nine tee data not recorded. OpenGolfAPI has a junk 22-hole record, ignored."
+}

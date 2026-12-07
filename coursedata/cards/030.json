@@ -1,0 +1,150 @@
+{
+ "n": 30,
+ "listed_name": "Northgate Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Northgate Country Club - Creek nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Northgate Country Club",
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3256,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      533,
+      196,
+      316,
+      458,
+      376,
+      216,
+      404,
+      208,
+      549
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3020-creek-bunkers-at-northgate-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3036-bridges-creek-at-northgate-country-club/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b94d000-86ac-11e4-8c28-020000005b00/northgate-country-club"
+   ],
+   "par_check": "Creek nine on GolfPass Creek/Bunkers and Bridges/Creek pages; Bridges/Creek card also matches 18Birdies and Hole19; 35",
+   "confidence": "high"
+  },
+  {
+   "name": "Northgate Country Club - Bunkers nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Northgate Country Club",
+   "par": [
+    4,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3284,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      417,
+      173,
+      405,
+      440,
+      205,
+      512,
+      443,
+      365,
+      324
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3020-creek-bunkers-at-northgate-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3021-bunkers-bridges-at-northgate-country-club/scorecard-and-layout"
+   ],
+   "par_check": "Bunkers nine identical on two GolfPass combo pages (same source); no independent card found; 35",
+   "confidence": "medium"
+  },
+  {
+   "name": "Northgate Country Club - Bridges nine",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Northgate Country Club",
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3583,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      552,
+      394,
+      427,
+      157,
+      400,
+      442,
+      423,
+      193,
+      595
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3021-bunkers-bridges-at-northgate-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3036-bridges-creek-at-northgate-country-club/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b94d000-86ac-11e4-8c28-020000005b00/northgate-country-club",
+    "https://www.hole19golf.com/courses/northgate-country-club"
+   ],
+   "par_check": "GolfPass (2 pages), 18Birdies and Hole19 agree; 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27-hole club (17110 Northgate Forest Dr), mostly private/reciprocal-guest only. GolfPass pairings: Creek/Bunkers par 70 (Black 6540, 72.4/145), Bunkers/Bridges par 71 (6867, 73.7/150), Bridges/Creek par 71 (6839, 74.1/138). Per-nine ratings and hole handicaps (differ per pairing) not stored."
+}

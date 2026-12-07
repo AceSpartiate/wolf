@@ -1,0 +1,964 @@
+[
+{
+"mi": 3,
+"name": "Magnolia Ridge Country Club (private, 9)",
+"town": "Liberty",
+"n": 1
+},
+{
+"mi": 13,
+"name": "Eagle Pointe Golf Club",
+"town": "Mont Belvieu",
+"n": 2,
+"lat": 29.8761,
+"lon": -94.8596
+},
+{
+"mi": 18,
+"name": "Chambers County Golf Course",
+"town": "",
+"n": 3,
+"lat": 29.8335,
+"lon": -94.6335
+},
+{
+"mi": 20,
+"name": "Indian Shores Golf Course",
+"town": "",
+"n": 4,
+"lat": 29.9799,
+"lon": -95.1132
+},
+{
+"mi": 20,
+"name": "The Golf Club at The Grand",
+"town": "Cleveland",
+"n": 5
+},
+{
+"mi": 22,
+"name": "The Clubs of Kingwood - Deerwood",
+"town": "Kingwood",
+"n": 6,
+"lat": 30.0442,
+"lon": -95.1657
+},
+{
+"mi": 22,
+"name": "Walden on Lake Houston Golf & Country Club",
+"town": "Humble",
+"n": 7,
+"lat": 29.9888,
+"lon": -95.1527
+},
+{
+"mi": 23,
+"name": "The Clubs of Kingwood - Forest Course",
+"town": "Kingwood",
+"n": 8,
+"lat": 30.0377,
+"lon": -95.183
+},
+{
+"mi": 25,
+"name": "The Clubs of Kingwood - Lake Course",
+"town": "Kingwood",
+"n": 9,
+"lat": 30.0371,
+"lon": -95.2061
+},
+{
+"mi": 26,
+"name": "River Terrace Golf Course",
+"town": "Houston",
+"n": 10,
+"lat": 29.8231,
+"lon": -95.1367
+},
+{
+"mi": 26,
+"name": "Tour 18",
+"town": "Humble",
+"n": 11,
+"lat": 29.9897,
+"lon": -95.2253
+},
+{
+"mi": 28,
+"name": "Oakhurst Golf Club",
+"town": "Porter",
+"n": 12,
+"lat": 30.0829,
+"lon": -95.2578
+},
+{
+"mi": 29,
+"name": "Idylwild Golf Club",
+"town": "",
+"n": 13,
+"lat": 30.1614,
+"lon": -94.3257
+},
+{
+"mi": 30,
+"name": "Golf Club of Houston",
+"town": "",
+"n": 14,
+"lat": 29.9186,
+"lon": -95.2631
+},
+{
+"mi": 32,
+"name": "Battleground Golf Course at Deer Park",
+"town": "Deer Park",
+"n": 15,
+"lat": 29.6978,
+"lon": -95.137
+},
+{
+"mi": 32,
+"name": "Bay Forest Golf Club",
+"town": "La Porte",
+"n": 16,
+"lat": 29.6386,
+"lon": -95.0238
+},
+{
+"mi": 32,
+"name": "Cypresswood Golf Club",
+"town": "Spring",
+"n": 17,
+"lat": 30.0379,
+"lon": -95.3308
+},
+{
+"mi": 32,
+"name": "Highland Pines Golf Club",
+"town": "Porter",
+"n": 18,
+"lat": 30.1332,
+"lon": -95.3239
+},
+{
+"mi": 35,
+"name": "Lochinvar Golf Club",
+"town": "",
+"n": 19,
+"lat": 29.9779,
+"lon": -95.3806
+},
+{
+"mi": 36,
+"name": "Brentwood Country Club",
+"town": "",
+"n": 20,
+"lat": 30.0306,
+"lon": -94.1879
+},
+{
+"mi": 37,
+"name": "Melrose Golf Course",
+"town": "",
+"n": 21,
+"lat": 29.8769,
+"lon": -95.3781
+},
+{
+"mi": 38,
+"name": "Belle Oaks Golf Club",
+"town": "Beaumont",
+"n": 22
+},
+{
+"mi": 38,
+"name": "Gus Wortham Golf Course",
+"town": "Houston",
+"n": 23,
+"lat": 29.7287,
+"lon": -95.3055
+},
+{
+"mi": 38,
+"name": "Pasadena Municipal Golf Course",
+"town": "Houston",
+"n": 24,
+"lat": 29.6167,
+"lon": -95.1766
+},
+{
+"mi": 39,
+"name": "South Shore Harbour",
+"town": "League City",
+"n": 25,
+"lat": 29.5343,
+"lon": -95.0585
+},
+{
+"mi": 39,
+"name": "Wildwood Golf Course",
+"town": "",
+"n": 26,
+"lat": 30.5345,
+"lon": -94.4438
+},
+{
+"mi": 40,
+"name": "Bayou Din Golf Club (27 holes)",
+"town": "Beaumont",
+"n": 27
+},
+{
+"mi": 40,
+"name": "Henry Homberg Municipal (Tyrrell Park)",
+"town": "Beaumont",
+"n": 28
+},
+{
+"mi": 40,
+"name": "Rabbit Run at Brooks Road",
+"town": "Beaumont",
+"n": 29
+},
+{
+"mi": 41,
+"name": "Northgate Country Club",
+"town": "",
+"n": 30,
+"lat": 30.0134,
+"lon": -95.4809
+},
+{
+"mi": 41,
+"name": "River Plantation Country Club",
+"town": "Conroe",
+"n": 31,
+"lat": 30.2503,
+"lon": -95.4437
+},
+{
+"mi": 41,
+"name": "The Oaks",
+"town": "",
+"n": 32,
+"lat": 30.1305,
+"lon": -95.4793
+},
+{
+"mi": 42,
+"name": "Panther Trail",
+"town": "The Woodlands",
+"n": 33,
+"lat": 30.1499,
+"lon": -95.4821
+},
+{
+"mi": 42,
+"name": "Timber Creek Golf Club",
+"town": "Friendswood",
+"n": 34,
+"lat": 29.5581,
+"lon": -95.1936
+},
+{
+"mi": 43,
+"name": "Beacon Lakes Golf Club",
+"town": "Dickinson",
+"n": 35,
+"lat": 29.4783,
+"lon": -95.079
+},
+{
+"mi": 43,
+"name": "Golfcrest Country Club",
+"town": "Pearland",
+"n": 36,
+"lat": 29.5637,
+"lon": -95.2418
+},
+{
+"mi": 43,
+"name": "Hermann Park Golf Course",
+"town": "Houston",
+"n": 37,
+"lat": 29.7145,
+"lon": -95.3865
+},
+{
+"mi": 43,
+"name": "Memorial Park Golf Course",
+"town": "Houston",
+"n": 38,
+"lat": 29.7714,
+"lon": -95.4372
+},
+{
+"mi": 43,
+"name": "River Oaks Country Club",
+"town": "Houston",
+"n": 39,
+"lat": 29.7562,
+"lon": -95.4281
+},
+{
+"mi": 43,
+"name": "Willow Creek Golf Club",
+"town": "Spring",
+"n": 40,
+"lat": 30.1205,
+"lon": -95.5197
+},
+{
+"mi": 43,
+"name": "Windrose Golf Club",
+"town": "Spring",
+"n": 41,
+"lat": 30.0606,
+"lon": -95.5121
+},
+{
+"mi": 44,
+"name": "Augusta Pines Golf Course",
+"town": "Spring",
+"n": 42,
+"lat": 30.1247,
+"lon": -95.535
+},
+{
+"mi": 44,
+"name": "Champions Golf Club",
+"town": "Houston",
+"n": 43,
+"lat": 29.9844,
+"lon": -95.5282
+},
+{
+"mi": 44,
+"name": "Woodlands Country Club - Palmer Course",
+"town": "",
+"n": 44,
+"lat": 30.1903,
+"lon": -95.5198
+},
+{
+"mi": 45,
+"name": "Heron Lakes Golf Course",
+"town": "",
+"n": 45,
+"lat": 29.9348,
+"lon": -95.5405
+},
+{
+"mi": 45,
+"name": "Magnolia Creek Golf Club",
+"town": "League City",
+"n": 46,
+"lat": 29.4738,
+"lon": -95.1427
+},
+{
+"mi": 45,
+"name": "Riverwood Golf Club",
+"town": "Vidor",
+"n": 47
+},
+{
+"mi": 45,
+"name": "Tom Fazio Championship Course at Carlton Woods",
+"town": "The Woodlands",
+"n": 48,
+"lat": 30.1599,
+"lon": -95.5364
+},
+{
+"mi": 46,
+"name": "Cape Royal Golf Club",
+"town": "Coldspring TX",
+"n": 49,
+"lat": 30.6539,
+"lon": -95.1438
+},
+{
+"mi": 46,
+"name": "Chaparral Golf Club",
+"town": "",
+"n": 50,
+"lat": 29.4362,
+"lon": -95.081
+},
+{
+"mi": 46,
+"name": "Conroe Country Club",
+"town": "Conroe",
+"n": 51,
+"lat": 30.319,
+"lon": -95.4981
+},
+{
+"mi": 46,
+"name": "Gleannloch Golf Club",
+"town": "Spring",
+"n": 52,
+"lat": 30.0389,
+"lon": -95.5663
+},
+{
+"mi": 46,
+"name": "Houston Country Club",
+"town": "Houston",
+"n": 53,
+"lat": 29.7654,
+"lon": -95.4889
+},
+{
+"mi": 46,
+"name": "Jack Nicklaus Signature Golf Course at Carlton Woods",
+"town": "",
+"n": 54,
+"lat": 30.1951,
+"lon": -95.5477
+},
+{
+"mi": 46,
+"name": "Wildcat Golf Club - Highlands Course",
+"town": "Houston",
+"n": 55,
+"lat": 29.6565,
+"lon": -95.4189
+},
+{
+"mi": 47,
+"name": "Clear Creek Golf Club",
+"town": "Houston",
+"n": 56,
+"lat": 29.5896,
+"lon": -95.3642
+},
+{
+"mi": 47,
+"name": "Gary Player Signature Course",
+"town": "",
+"n": 57,
+"lat": 30.1955,
+"lon": -95.5681
+},
+{
+"mi": 47,
+"name": "Links at West Fork Golf Course",
+"town": "Conroe",
+"n": 58,
+"lat": 30.3268,
+"lon": -95.5191
+},
+{
+"mi": 47,
+"name": "Panorama Golf Club",
+"town": "",
+"n": 59,
+"lat": 30.3754,
+"lon": -95.4987
+},
+{
+"mi": 47,
+"name": "Tomball Country Club",
+"town": "Tomball",
+"n": 60,
+"lat": 30.083,
+"lon": -95.5836
+},
+{
+"mi": 47,
+"name": "Wildcat Golf Club - The Lakes Course",
+"town": "Houston",
+"n": 61,
+"lat": 29.6445,
+"lon": -95.4171
+},
+{
+"mi": 48,
+"name": "Jersey Meadow Golf Course",
+"town": "Jersey Village",
+"n": 62,
+"lat": 29.892,
+"lon": -95.5782
+},
+{
+"mi": 48,
+"name": "Pearland Golf Club",
+"town": "Pearland",
+"n": 63,
+"lat": 29.5823,
+"lon": -95.3731
+},
+{
+"mi": 48,
+"name": "Wedgewood Golf Course",
+"town": "",
+"n": 64,
+"lat": 30.3454,
+"lon": -95.5217
+},
+{
+"mi": 48,
+"name": "Woodforest Golf Club",
+"town": "",
+"n": 65,
+"lat": 30.2727,
+"lon": -95.5631
+},
+{
+"mi": 50,
+"name": "Babe Zaharias Golf Course",
+"town": "Port Arthur",
+"n": 66,
+"lat": 29.9425,
+"lon": -93.975
+},
+{
+"mi": 50,
+"name": "Lake Windcrest Golf Club",
+"town": "Magnolia",
+"n": 67,
+"lat": 30.2158,
+"lon": -95.6099
+},
+{
+"mi": 50,
+"name": "Sharpstown Country Club",
+"town": "Houston",
+"n": 68,
+"lat": 29.7102,
+"lon": -95.5296
+},
+{
+"mi": 50,
+"name": "Southwyck Golf Club",
+"town": "Pearland",
+"n": 69,
+"lat": 29.5426,
+"lon": -95.3712
+},
+{
+"mi": 50,
+"name": "Tom Lehman Golf Course",
+"town": "",
+"n": 70,
+"lat": 30.4508,
+"lon": -95.5086
+},
+{
+"mi": 51,
+"name": "BraeBurn Country Club",
+"town": "Houston",
+"n": 71,
+"lat": 29.677,
+"lon": -95.5217
+},
+{
+"mi": 51,
+"name": "Hearthstone Country Club",
+"town": "",
+"n": 72,
+"lat": 29.8871,
+"lon": -95.6302
+},
+{
+"mi": 51,
+"name": "Lakeside Country Club",
+"town": "Houston",
+"n": 73,
+"lat": 29.7618,
+"lon": -95.5821
+},
+{
+"mi": 51,
+"name": "Longwood Golf Club",
+"town": "",
+"n": 74,
+"lat": 29.9853,
+"lon": -95.6428
+},
+{
+"mi": 52,
+"name": "Royal Oaks Country Club",
+"town": "",
+"n": 75,
+"lat": 29.7237,
+"lon": -95.5812
+},
+{
+"mi": 52,
+"name": "Westwood Country Club",
+"town": "Houston",
+"n": 76,
+"lat": 29.6843,
+"lon": -95.5429
+},
+{
+"mi": 53,
+"name": "Grand Lake Estates",
+"town": "Montgomery",
+"n": 77,
+"lat": 30.2761,
+"lon": -95.6409
+},
+{
+"mi": 53,
+"name": "Houston National Golf Club",
+"town": "Houston",
+"n": 78,
+"lat": 29.9332,
+"lon": -95.6662
+},
+{
+"mi": 53,
+"name": "Lakeview Course",
+"town": "Montgomery",
+"n": 79,
+"lat": 30.3675,
+"lon": -95.6127
+},
+{
+"mi": 55,
+"name": "BlackHorse Golf Club",
+"town": "Cypress",
+"n": 80,
+"lat": 29.9561,
+"lon": -95.7081
+},
+{
+"mi": 55,
+"name": "Cypress Lakes Golf Club",
+"town": "Cypress",
+"n": 81,
+"lat": 29.9897,
+"lon": -95.711
+},
+{
+"mi": 55,
+"name": "Moody Gardens Golf Course",
+"town": "Galveston",
+"n": 82,
+"lat": 29.2627,
+"lon": -94.8675
+},
+{
+"mi": 55,
+"name": "Pine Forest Country Club",
+"town": "",
+"n": 83,
+"lat": 29.8271,
+"lon": -95.6775
+},
+{
+"mi": 55,
+"name": "The Golf Club at La Torretta",
+"town": "",
+"n": 84,
+"lat": 30.3995,
+"lon": -95.6371
+},
+{
+"mi": 55,
+"name": "Walden on Lake Conroe",
+"town": "",
+"n": 85,
+"lat": 30.3946,
+"lon": -95.6262
+},
+{
+"mi": 55,
+"name": "Weiskopf Course",
+"town": "Montgomery",
+"n": 86,
+"lat": 30.4248,
+"lon": -95.6205
+},
+{
+"mi": 56,
+"name": "Bentwater",
+"town": "Montgomery",
+"n": 87,
+"lat": 30.4214,
+"lon": -95.628
+},
+{
+"mi": 56,
+"name": "Grand Pines Golf Club",
+"town": "",
+"n": 88,
+"lat": 30.443,
+"lon": -95.6234
+},
+{
+"mi": 56,
+"name": "Miller Course",
+"town": "Montgomery",
+"n": 89,
+"lat": 30.4233,
+"lon": -95.6408
+},
+{
+"mi": 56,
+"name": "Quail Valley El Dorado Course",
+"town": "Missouri City",
+"n": 90,
+"lat": 29.573,
+"lon": -95.5524
+},
+{
+"mi": 56,
+"name": "Quail Valley Golf Course",
+"town": "",
+"n": 91,
+"lat": 29.5774,
+"lon": -95.5477
+},
+{
+"mi": 56,
+"name": "Quail Valley La Quinta Course",
+"town": "Missouri City",
+"n": 92,
+"lat": 29.5719,
+"lon": -95.5419
+},
+{
+"mi": 57,
+"name": "High Meadow Ranch Golf Club",
+"town": "Magnolia",
+"n": 93,
+"lat": 30.1615,
+"lon": -95.7352
+},
+{
+"mi": 57,
+"name": "Riverbend Country Club",
+"town": "Sugar Land",
+"n": 94,
+"lat": 29.6113,
+"lon": -95.5892
+},
+{
+"mi": 57,
+"name": "Sugar Creek Country Club",
+"town": "Sugar Land",
+"n": 95,
+"lat": 29.6152,
+"lon": -95.5984
+},
+{
+"mi": 59,
+"name": "Sienna Golf Club",
+"town": "Missouri City",
+"n": 96,
+"lat": 29.4938,
+"lon": -95.5266
+},
+{
+"mi": 59,
+"name": "Sweetwater Country Club",
+"town": "Sugar Land",
+"n": 97,
+"lat": 29.5709,
+"lon": -95.6132
+},
+{
+"mi": 61,
+"name": "Shadow Hawk Golf Club and Black Hawk Country Club",
+"town": "",
+"n": 98,
+"lat": 29.637,
+"lon": -95.6895
+},
+{
+"mi": 61,
+"name": "Willow Fork Country Club",
+"town": "Katy",
+"n": 99,
+"lat": 29.7337,
+"lon": -95.7452
+},
+{
+"mi": 62,
+"name": "Bluejack National Golf Club",
+"town": "",
+"n": 100,
+"lat": 30.3138,
+"lon": -95.7903
+},
+{
+"mi": 62,
+"name": "Houston Oaks Country Club - Oaks Course",
+"town": "",
+"n": 101,
+"lat": 30.1008,
+"lon": -95.8355
+},
+{
+"mi": 62,
+"name": "Sunset Grove Country Club",
+"town": "Orange",
+"n": 102,
+"lat": 30.1152,
+"lon": -93.7604
+},
+{
+"mi": 62,
+"name": "The Golf Club at Cinco Ranch",
+"town": "Katy",
+"n": 103,
+"lat": 29.7478,
+"lon": -95.7616
+},
+{
+"mi": 63,
+"name": "Austin Bayou Golf Course",
+"town": "Danbury",
+"n": 104,
+"lat": 29.2927,
+"lon": -95.3604
+},
+{
+"mi": 63,
+"name": "Greatwood Golf Club",
+"town": "Sugar Land",
+"n": 105,
+"lat": 29.5543,
+"lon": -95.6775
+},
+{
+"mi": 63,
+"name": "The Club at Falcon Point",
+"town": "Katy",
+"n": 106,
+"lat": 29.7663,
+"lon": -95.7954
+},
+{
+"mi": 64,
+"name": "Meadowbrook Farms Golf Club",
+"town": "Katy",
+"n": 107,
+"lat": 29.711,
+"lon": -95.7911
+},
+{
+"mi": 64,
+"name": "Raven Nest Golf Club",
+"town": "Huntsville",
+"n": 108,
+"lat": 30.6996,
+"lon": -95.5648
+},
+{
+"mi": 68,
+"name": "Waller Country Club",
+"town": "",
+"n": 109,
+"lat": 30.0006,
+"lon": -95.9329
+},
+{
+"mi": 72,
+"name": "Bluebonnet Country Golf Course",
+"town": "Navasota",
+"n": 110,
+"lat": 30.4155,
+"lon": -95.9324
+},
+{
+"mi": 73,
+"name": "Weston Lakes Country Club",
+"town": "",
+"n": 111,
+"lat": 29.6691,
+"lon": -95.9344
+},
+{
+"mi": 77,
+"name": "River Ridge Golf Club",
+"town": "",
+"n": 112,
+"lat": 29.7556,
+"lon": -96.0362
+},
+{
+"mi": 81,
+"name": "The Wilderness Golf Course",
+"town": "",
+"n": 113,
+"lat": 29.0437,
+"lon": -95.4839
+},
+{
+"mi": 82,
+"name": "Pecan Lakes Golf Course",
+"town": "",
+"n": 114,
+"lat": 30.3644,
+"lon": -96.1176
+},
+{
+"mi": 83,
+"name": "Freeport Municipal Golf Course",
+"town": "Freeport",
+"n": 115,
+"lat": 28.9736,
+"lon": -95.3953
+},
+{
+"mi": 85,
+"name": "Frasch Golf Course",
+"town": "Sulphur",
+"n": 116,
+"lat": 30.231,
+"lon": -93.3893
+},
+{
+"n": 117,
+"mi": 90,
+"name": "Gray Plantation Golf Course",
+"town": "Lake Charles",
+"lat": 30.1442,
+"lon": -93.3
+},
+{
+"n": 118,
+"mi": 92,
+"name": "The Country Club at Golden Nugget",
+"town": "Lake Charles, LA",
+"lat": 30.2009,
+"lon": -93.2667
+},
+{
+"n": 119,
+"mi": 92,
+"name": "The National Golf Club",
+"town": "Westlake",
+"lat": 30.2743,
+"lon": -93.2667
+},
+{
+"n": 120,
+"mi": 93,
+"name": "Contraband Bayou Golf Club at L'Auberge Du Lac",
+"town": "Lake Charles",
+"lat": 30.2036,
+"lon": -93.255
+},
+{
+"n": 121,
+"mi": 98,
+"name": "Mallard Cove Golf Course",
+"town": "Lake Charles",
+"lat": 30.2073,
+"lon": -93.156
+},
+{
+"n": 122,
+"mi": 90,
+"name": "Lufkin Golf Club",
+"town": "Lufkin",
+"lat": 31.3641,
+"lon": -94.7293
+}
+]

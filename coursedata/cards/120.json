@@ -1,0 +1,135 @@
+{
+ "n": 120,
+ "listed_name": "Contraband Bayou Golf Club at L'Auberge Du Lac",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": null,
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Championship",
+     "gender": "M",
+     "yards": 7077,
+     "rating": 74.0,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "Middle Back",
+     "gender": "M",
+     "yards": 6531,
+     "rating": 71.2,
+     "slope": 120,
+     "yds": [
+      589,
+      416,
+      431,
+      159,
+      339,
+      372,
+      398,
+      171,
+      511,
+      337,
+      174,
+      414,
+      156,
+      314,
+      518,
+      411,
+      406,
+      415
+     ]
+    },
+    {
+     "name": "Middle Front",
+     "gender": "M",
+     "yards": 6015,
+     "rating": 69.0,
+     "slope": 116,
+     "yds": [
+      543,
+      368,
+      404,
+      143,
+      307,
+      345,
+      359,
+      127,
+      498,
+      316,
+      154,
+      394,
+      132,
+      279,
+      487,
+      396,
+      383,
+      380
+     ]
+    },
+    {
+     "name": "Forward",
+     "gender": "F",
+     "yards": 5091,
+     "rating": 69.2,
+     "slope": 114,
+     "yds": [
+      500,
+      274,
+      366,
+      120,
+      246,
+      305,
+      298,
+      103,
+      417,
+      289,
+      121,
+      337,
+      109,
+      227,
+      416,
+      325,
+      353,
+      285
+     ]
+    }
+   ],
+   "name": "Contraband Bayou Golf Club at L'Auberge du Lac",
+   "place": "Lake Charles, LA",
+   "access": "resort",
+   "holes": 18,
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/travel-advisor/courses/16346-contraband-bayou-golf-club-at-lauberge-du-lac/scorecard-and-layout",
+    "https://cdn-www.golflink.com/golf-courses/la/lake-charles/contraband-bayou-golf-club-at-l-auberge-du-lac"
+   ],
+   "par_check": "GolfPass and GolfLink hole pars identical; 36+35=71 = listed par 71",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Tom Fazio/Beau Welling design, 2005 (Louisiana). Par 71 (front 36, back 35). Black/Championship yardages omitted: GolfLink total 7,036 vs GolfPass 7,077. Other tee yards match published totals. GolfLink names those tees Gold/Green/Silver."
+}

@@ -1,0 +1,93 @@
+{
+ "n": 45,
+ "listed_name": "Heron Lakes Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Heron Lakes Golf Course",
+   "place": "Houston, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 5006,
+     "rating": 69.0,
+     "slope": 113,
+     "yds": [
+      242,
+      350,
+      202,
+      375,
+      120,
+      279,
+      185,
+      360,
+      348,
+      298,
+      313,
+      370,
+      305,
+      210,
+      207,
+      140,
+      292,
+      410
+     ]
+    }
+   ],
+   "hcp_men": [
+    1,
+    11,
+    13,
+    9,
+    17,
+    7,
+    3,
+    15,
+    5,
+    14,
+    12,
+    2,
+    10,
+    6,
+    4,
+    18,
+    16,
+    8
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://18birdies.com/golf-courses/club/8b9ac370-86ac-11e4-8c28-020000005b00/heron-lakes-golf-course",
+    "https://www.golfpass.com/courses/22714-heron-lakes-golf-course/scorecard-and-layout",
+    "https://www.greenskeeper.org/texas/Houston/heron_lakes_golf_course_houston/scorecard.cfm"
+   ],
+   "par_check": "Executive course, par 65 on GolfPass and 18Birdies (32+33). The nine ORDER is disputed: 18Birdies puts the 32-par nine (hole 1 = 242 yd par 3) first and has standard odd-front handicaps; GolfPass has the two nines swapped. 18Birdies order matches the older Greenskeeper/OffCourse cards (hole 1 = 245 yd, hole 18 = 420 yd). Greenskeeper/OffCourse show an older par 68 layout with par 5s on 4 and 18",
+   "confidence": "low"
+  }
+ ],
+ "notes": "VERIFY: total par 65 is agreed but hole order is not. If GolfPass order is right, pars are 4,4,4,4,3,3,3,4,4,3,4,3,4,3,4,3,4,4. Older par-68 card (Greenskeeper): 4,4,3,5,3,4,3,4,4,4,4,4,4,3,3,3,4,5. Reviews suggest the course was rebuilt and par 5s removed. Call the course (281-807-0207)."
+}

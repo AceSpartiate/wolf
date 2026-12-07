@@ -1,0 +1,111 @@
+{
+ "n": 86,
+ "listed_name": "Weiskopf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Bentwater Yacht & Country Club - Weiskopf",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6992,
+     "rating": 73.6,
+     "slope": 141,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6469,
+     "rating": 71.2,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6138,
+     "rating": 70.0,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 6138,
+     "rating": 75.8,
+     "slope": 141,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5759,
+     "rating": 68.3,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5759,
+     "rating": 73.7,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "Silver",
+     "gender": "M",
+     "yards": 5383,
+     "rating": 66.3,
+     "slope": 123,
+     "yds": null
+    },
+    {
+     "name": "Silver",
+     "gender": "F",
+     "yards": 5383,
+     "rating": 71.7,
+     "slope": 123,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3183-bentwater-yacht-country-club-weiskopf-course/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/montgomery/bentwater-country-club-12957",
+    "https://foretee.com/courses/texas/montgomery/usa/bentwater-yacht-and-country-club,-weiskopf-course/13658"
+   ],
+   "par_check": "GolfPass and GolfLink agree hole by hole; 36+36=72; Foretee confirms #12 par 4, #14 par 3",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Part of Bentwater (see 87, 88, 89)."
+}

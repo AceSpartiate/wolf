@@ -1,0 +1,152 @@
+{
+ "n": 92,
+ "listed_name": "Quail Valley La Quinta Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Quail Valley - La Quinta Course",
+   "place": "Missouri City, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    4,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 6920,
+     "rating": 73.8,
+     "slope": 140,
+     "yds": [
+      484,
+      437,
+      408,
+      370,
+      147,
+      411,
+      563,
+      180,
+      414,
+      406,
+      533,
+      432,
+      176,
+      491,
+      470,
+      410,
+      145,
+      435
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6645,
+     "rating": 72.7,
+     "slope": 137,
+     "yds": [
+      467,
+      427,
+      400,
+      358,
+      135,
+      398,
+      550,
+      175,
+      407,
+      391,
+      521,
+      414,
+      155,
+      434,
+      461,
+      385,
+      145,
+      385
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6239,
+     "rating": 70.5,
+     "slope": 133,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 5682,
+     "rating": 68.5,
+     "slope": 121,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 5682,
+     "rating": 73.9,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5486,
+     "rating": 72.5,
+     "slope": 130,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    13,
+    7,
+    3,
+    11,
+    17,
+    1,
+    9,
+    15,
+    5,
+    10,
+    16,
+    12,
+    18,
+    4,
+    2,
+    8,
+    14,
+    6
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/travel-advisor/courses/3176-la-quinta-at-quail-valley-golf-course/scorecard-and-layout",
+    "https://www.greenskeeper.org/texas/Houston/quail_valley_golf_course_la_quinta_houston/scorecard.cfm",
+    "https://www.hole19golf.com/courses/quail-valley-la-quinta-golf-course"
+   ],
+   "par_check": "Men's par from greenskeeper.org and Hole19 agree hole by hole (36+35=71) and match GolfPass except hole 14; GolfPass/greenskeeper show hole 14 as par 5 for WOMEN only (women's par 72). Men's par 71 also matches GolfPass tee table and Golf Frontier.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Women's card: hole 14 is par 5 (all other holes same), women's par 72. hcp_men taken from greenskeeper.org/Hole19 (they agree); GolfPass lists different hole handicaps. OpenGolfAPI par data for this course is junk (all 5s) and was ignored."
+}

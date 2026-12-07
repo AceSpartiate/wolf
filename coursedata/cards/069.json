@@ -1,0 +1,179 @@
+{
+ "n": 69,
+ "listed_name": "Southwyck Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Southwyck Golf Club",
+   "place": "Pearland, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 6914,
+     "rating": 73.2,
+     "slope": 127,
+     "yds": [
+      411,
+      538,
+      470,
+      405,
+      249,
+      306,
+      157,
+      509,
+      465,
+      423,
+      209,
+      493,
+      434,
+      510,
+      329,
+      379,
+      195,
+      432
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6394,
+     "rating": 70.6,
+     "slope": 118,
+     "yds": [
+      400,
+      501,
+      453,
+      387,
+      225,
+      295,
+      149,
+      485,
+      395,
+      372,
+      181,
+      474,
+      401,
+      474,
+      288,
+      350,
+      165,
+      399
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 6394,
+     "rating": 76.7,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 5867,
+     "rating": 68.4,
+     "slope": 115,
+     "yds": [
+      375,
+      457,
+      425,
+      336,
+      193,
+      276,
+      145,
+      464,
+      374,
+      339,
+      162,
+      425,
+      347,
+      457,
+      254,
+      329,
+      135,
+      374
+     ]
+    },
+    {
+     "name": "Black",
+     "gender": "F",
+     "yards": 5867,
+     "rating": 75.1,
+     "slope": 125,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5145,
+     "rating": 66.2,
+     "slope": 112,
+     "yds": [
+      333,
+      422,
+      369,
+      284,
+      171,
+      225,
+      119,
+      444,
+      311,
+      306,
+      103,
+      371,
+      336,
+      430,
+      206,
+      280,
+      111,
+      324
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5145,
+     "rating": 70.5,
+     "slope": 120,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3229-southwyck-golf-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/southwyck-golf-club",
+    "https://www.golfingrecord.com/golf-scorecard/0020b1f0-6ddf-24f9-6f41-bd57d726f55f"
+   ],
+   "par_check": "Hole19 and Golfingrecord pars identical on all 18 holes (36+36=72 = listed par 72); par-3 5th (250 yd) and 11th, par-4 3rd match GolfPass description",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Greenskeeper.org's par row for this course is garbled (shows 34 out / 70, hole 2 a par 3 at 538 yd) and was NOT used; its yardages and the rating table match the Golfingrecord yardages, so yds were kept. Hole handicaps not confirmed, left null. Called 'Grey' tee on greenskeeper = White here."
+}

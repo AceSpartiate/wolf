@@ -1,0 +1,150 @@
+{
+ "n": 25,
+ "listed_name": "South Shore Harbour",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "South Shore Harbour - Shore nine",
+   "place": "League City, TX",
+   "access": "resort",
+   "holes": 9,
+   "nines_club": "South Shore Harbour Country Club",
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    3,
+    5,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3522,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      431,
+      388,
+      384,
+      523,
+      209,
+      547,
+      427,
+      196,
+      417
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3093-shore-harbour-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3095-south-shore-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfify.io/courses/south-shore-harbour-country-club-shore"
+   ],
+   "par_check": "Same nine on GolfPass (2 pages) and Golfify; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "South Shore Harbour - Harbour nine",
+   "place": "League City, TX",
+   "access": "resort",
+   "holes": 9,
+   "nines_club": "South Shore Harbour Country Club",
+   "par": [
+    4,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3364,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      428,
+      182,
+      367,
+      163,
+      326,
+      574,
+      415,
+      408,
+      501
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3093-shore-harbour-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3094-harbour-south-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfify.io/courses/south-shore-harbour-country-club-harbour"
+   ],
+   "par_check": "Same nine on GolfPass (2 pages) and Golfify; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "South Shore Harbour - South nine",
+   "place": "League City, TX",
+   "access": "resort",
+   "holes": 9,
+   "nines_club": "South Shore Harbour Country Club",
+   "par": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3386,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      355,
+      190,
+      397,
+      510,
+      412,
+      415,
+      203,
+      500,
+      404
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3094-harbour-south-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3095-south-shore-at-south-shore-harbour-country-club/scorecard-and-layout",
+    "https://www.golfify.io/courses/south-shore-harbour-country-club-south"
+   ],
+   "par_check": "Same nine on GolfPass (2 pages) and Golfify; 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27-hole resort/private club (4300 S Shore Blvd). GolfPass lists three 18-hole pairings: Shore/Harbour (par 72, 6886 Black, 72.9/123), Harbour/South (par 72, 6724, 72.2/124), South/Shore (par 72, 6882, 73.0/128). Per-nine ratings not stored; hole handicap ranks differ per pairing so omitted."
+}

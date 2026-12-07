@@ -1,0 +1,93 @@
+{
+ "n": 95,
+ "listed_name": "Sugar Creek Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Sugar Creek CC - Robert nine",
+   "place": "Sugar Land, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Sugar Creek Country Club",
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3347-robert-trent-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3342-trent-jones-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3344-jones-robert-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/sugar-creek-country-club"
+   ],
+   "par_check": "Robert nine (Robert/Trent front, Robert/Jones back on GolfPass); Hole19 Jones/Robert card shows same pars; sums to 36.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sugar Creek CC - Trent nine",
+   "place": "Sugar Land, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Sugar Creek Country Club",
+   "par": [
+    5,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3347-robert-trent-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3342-trent-jones-at-sugar-creek-country-club/scorecard-and-layout"
+   ],
+   "par_check": "Trent nine appears identically as back of Robert/Trent and front of Trent/Jones on GolfPass (2 pages) and matches OpenGolfAPI's 18-hole card; no non-GolfPass source for this nine. Sums to 36.",
+   "confidence": "medium"
+  },
+  {
+   "name": "Sugar Creek CC - Jones nine",
+   "place": "Sugar Land, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Sugar Creek Country Club",
+   "par": [
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3342-trent-jones-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/3344-jones-robert-at-sugar-creek-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/sugar-creek-country-club"
+   ],
+   "par_check": "Jones nine (back of Trent/Jones, front of Jones/Robert) matches Hole19; sums to 36.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27-hole club (Robert, Trent, Jones nines). Normal 18-hole pairings per GolfPass: Robert/Trent (champ 6925 yds, 74.1/130), Trent/Jones (7015, 73.9/135), Jones/Robert (6885, 74.0/133); all par 72. Hole handicaps and ratings are per pairing so are left null here; Trent/Jones men hcp: [3,15,11,13,9,1,7,17,5,18,8,4,2,16,14,12,6,10]; Robert/Trent men hcp [5,15,3,17,11,7,1,9,13,4,16,12,14,10,2,8,18,6]."
+}

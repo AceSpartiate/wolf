@@ -3,6 +3,7 @@
 import { scoreRound, PAY } from './wolf.js';
 import { LIBERTY, CREDIT, allCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
+import { NEARBY, NEARBY_CLUBS } from './nearby.js';
 
 const KEY = 'wolf.round.v1';
 const $app = document.getElementById('app');
@@ -60,6 +61,7 @@ function render() {
   if (S.view === 'card') return cardView();
   if (S.view === 'rules') return rulesView();
   if (S.view === 'course') return courseView();
+  if (S.view === 'club') return NC ? clubView() : courseView();
   if (S.view === 'editcourse') return editCourseView();
   if (S.view === 'atasc') return atascView();
   return holeView();
@@ -257,15 +259,22 @@ let CV = { q: '', st: 'TX', results: null, busy: false, err: '' };   // search s
 let ED = null;                                                       // course being checked: { course, warn, isNew }
 
 function courseView() {
-  const cur = course().id;
+  const cur = course().id, saved = allCourses().filter(c => c.id !== LIBERTY.id);
   $app.innerHTML = `
   <div class="top"><div><h1>Course</h1><div class="sub">Pick one, find one, or type one in</div></div>
     <button class="iconbtn" data-act="view" data-v="setup">Back</button></div>
-  <div class="card"><h2>On this phone</h2>
-    ${allCourses().map(c => `<div class="crow ${c.id === cur ? 'on' : ''}"><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(c.place || '')}${c.place ? ' · ' : ''}Par ${parTot(c.par)}${c.id === cur ? ' · in use' : ''}</span></button>
-      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`
-      + (c.id === LIBERTY.id ? atascRow() : '')).join('')}</div>
+  <div class="card"><h2>Home courses</h2>
+    ${crow(LIBERTY, cur)}${atascRow()}</div>
+  ${saved.length ? `<div class="card"><h2>On this phone</h2>${saved.map(c => crow(c, cur)).join('')}</div>` : ''}
+  <div class="card"><h2>Nearby courses</h2>
+    <input data-nq value="${esc(NQ)}" placeholder="Filter by name or town" autocomplete="off" enterkeyhint="search">
+    ${BANDS.map(([lo, hi, label]) => { const rows = nearbyRows().filter(x => x.mins >= lo && x.mins < hi); return rows.length ? `<div class="nband"><h3>${label}</h3>${rows.map(x => x.nines
+      ? `<div class="crow nrow ${cur.startsWith(x.id + '~') ? 'on' : ''}" data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"><button class="cpick" data-act="nclub" data-id="${esc(x.id)}">
+        <b>${esc(x.name)}</b><span class="hint" style="margin:0">${esc(nhint(x))} · ${x.nines.length} nines: pick front and back</span></button><span class="chev">›</span></div>`
+      : `<div class="crow nrow ${x.id === cur ? 'on' : ''}" data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"><button class="cpick" data-act="cpick" data-id="${esc(x.id)}">
+        <b>${esc(x.name)}</b><span class="hint" style="margin:0">${esc(nhint(x))} · Par ${parTot(x.par)}${x.id === cur ? ' · in use' : ''}</span></button></div>`).join('')}</div>` : ''; }).join('')}
+    <p class="hint nnone" ${nearbyShown() ? 'hidden' : ''}>No nearby course matches. Try the search below.</p>
+    <p class="hint">Pars checked against each club's scorecard. Drive times are rough. Private clubs need a member.</p></div>
   <div class="card"><h2>Find a course</h2>
     <div class="srch"><input data-q value="${esc(CV.q)}" placeholder="Course name or city" autocomplete="off" enterkeyhint="search">
       <select data-st><option value="">Any</option>${STATES.map(x => `<option ${x === CV.st ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -294,6 +303,55 @@ function editCourseView() {
     : 'None. Not needed: the money only uses par.'}</p></div>
   <button class="primary" data-act="csave">Save and use this course</button>
   ${ED.isNew ? '' : '<button class="ghost" data-act="cdel">Remove from this phone</button>'}`;
+}
+
+/* Nearby (nearby.js): 18-hole courses + clubs whose nines can be paired. NQ = filter text (not saved). */
+let NQ = '';
+const BANDS = [[0, 45, 'Under 45 min'], [45, 75, 'About 45–75 min'], [75, 105, 'About 75 min–1¾ h'], [105, 999, 'About 2 h']];
+const nearbyRows = () => [...NEARBY, ...NEARBY_CLUBS].sort((a, b) => a.mins - b.mins || a.name.localeCompare(b.name));
+const nhint = (x) => [x.place, x.access && x.access !== 'public' ? x.access : '', '~' + x.mins + ' min', x.conf === 'low' ? 'pars not confirmed: check the card' : ''].filter(Boolean).join(' · ');
+const nearbyShown = () => !NQ.trim() || nearbyRows().some(x => (x.name + ' ' + x.place).toLowerCase().includes(NQ.trim().toLowerCase()));
+function filterNearby() {   // hide rows in place: re-rendering would close the phone keyboard
+  const q = NQ.trim().toLowerCase();
+  document.querySelectorAll('.nrow').forEach(r => { r.hidden = !!q && !r.dataset.k.includes(q); });
+  document.querySelectorAll('.nband').forEach(b => { b.hidden = ![...b.querySelectorAll('.nrow')].some(r => !r.hidden); });
+  const none = document.querySelector('.nnone'); if (none) none.hidden = nearbyShown();
+}
+function crow(c, cur) {
+  return `<div class="crow ${c.id === cur ? 'on' : ''}"><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(c.place || '')}${c.place ? ' · ' : ''}Par ${parTot(c.par)}${c.id === cur ? ' · in use' : ''}</span></button>
+      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`;
+}
+/* Any front nine + any back nine of a nearby club (same rules as atascocita.js). NC = { club id, f, b }. */
+let NC = null;
+function clubCourse(cl, f, b) {
+  const F = cl.nines.find(n => n.name === f), B = cl.nines.find(n => n.name === b);
+  const tees = F.tees.filter(t => B.tees.some(u => u.name === t.name)).map(t => {
+    const u = B.tees.find(x => x.name === t.name), w = /women/i.test(t.name);
+    const hf = (w && F.hw) || F.hm, hb = (w && B.hw) || B.hm, hcp = hf && hb ? Array(18).fill(0) : null;
+    if (hcp) { hf.forEach((i, r) => { hcp[i] = 2 * r + 1; }); hb.forEach((i, r) => { hcp[9 + i] = 2 * r + 2; }); }
+    const yds = t.yds && u.yds ? [...t.yds, ...u.yds] : null;
+    return { name: t.name, yards: yds ? yds.reduce((a, c) => a + c, 0) : (t.yards && u.yards ? t.yards + u.yards : 0),
+             rating: t.rating && u.rating && t.rating < 50 ? Math.round((t.rating + u.rating) * 10) / 10 : null,
+             slope: t.slope && u.slope ? Math.round((t.slope + u.slope) / 2) : null, yds, hcp };
+  });
+  return { id: `${cl.id}~${slugN(f)}-${slugN(b)}`, group: cl.id, front: f, back: b, name: `${cl.name} – ${f}/${b}`,
+           place: cl.place, par: [...F.par, ...B.par], tees, src: 'built-in' };
+}
+const slugN = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+function clubView() {
+  const cl = NEARBY_CLUBS.find(x => x.id === NC.id), c = clubCourse(cl, NC.f, NC.b);
+  const row = (side, pick) => `<div class="nines">${cl.nines.map(n =>
+    `<button class="nine ${n.name === pick ? 'on' : ''}" data-act="${side}" data-n="${esc(n.name)}"><b>${esc(n.name)}</b><small>Par ${parTot(n.par)}</small></button>`).join('')}</div>`;
+  $app.innerHTML = `
+  <div class="top"><div><h1>${esc(cl.name)}</h1><div class="sub">Pick the nine you start on and the nine you finish on</div></div>
+    <button class="iconbtn" data-act="view" data-v="course">Back</button></div>
+  <div class="card"><h2>Front nine · holes 1–9</h2>${row('nfront', NC.f)}</div>
+  <div class="card"><h2>Back nine · holes 10–18</h2>${row('nback', NC.b)}</div>
+  <div class="card"><div class="cname">${esc(NC.f)} / ${esc(NC.b)}</div>
+    <p class="hint">Par ${parTot(c.par)} · Out ${parTot(c.par, 0, 9)} · In ${parTot(c.par, 9, 18)}${NC.f === NC.b ? ` · ${esc(NC.f)} played twice` : ''}</p>
+    ${c.tees.some(t => t.yards) ? `<p class="hint" style="margin-top:4px">${c.tees.filter(t => t.yards && !/women/i.test(t.name)).map(t => `${esc(t.name)} ${t.yards.toLocaleString()}`).join(' · ')} yds</p>` : ''}</div>
+  <button class="primary" data-act="nuse">Play ${esc(NC.f)} / ${esc(NC.b)}</button>`;
 }
 
 /* Atascocita: 3 nines, any front + any back (atascocita.js). AT = the picker's choice (not saved). */
@@ -397,7 +455,12 @@ document.addEventListener('click', (e) => {
   else if (a === 'afront') AT.f = b.dataset.n;
   else if (a === 'aback') AT.b = b.dataset.n;
   else if (a === 'ause') useCourse(atascocita(AT.f, AT.b));
-  else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) useCourse(c); }
+  else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id) || NEARBY.find(x => x.id === b.dataset.id); if (c) useCourse(c); }
+  else if (a === 'nclub') { const cl = NEARBY_CLUBS.find(x => x.id === b.dataset.id), c = course();
+    NC = c.group === cl.id ? { id: cl.id, f: c.front, b: c.back } : { id: cl.id, f: cl.nines[0].name, b: cl.nines[1].name }; S.view = 'club'; window.scrollTo(0, 0); }
+  else if (a === 'nfront') NC.f = b.dataset.n;
+  else if (a === 'nback') NC.b = b.dataset.n;
+  else if (a === 'nuse') useCourse(clubCourse(NEARBY_CLUBS.find(x => x.id === NC.id), NC.f, NC.b));
   else if (a === 'cedit') { const c = allCourses().find(x => x.id === b.dataset.id); if (c) { ED = { course: JSON.parse(JSON.stringify(c)), warn: [], isNew: false }; S.view = 'editcourse'; window.scrollTo(0, 0); } }
   else if (a === 'cnew') { ED = { course: blankCourse(), warn: [], isNew: true }; S.view = 'editcourse'; window.scrollTo(0, 0); }
   else if (a === 'cpar') { const i = +b.dataset.i; ED.course.par[i] = ED.course.par[i] === 5 ? 3 : ED.course.par[i] + 1; }
@@ -421,6 +484,7 @@ function renamePicks(oldP, newP) {
 document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.matches('[data-q]')) CV.q = t.value;
+  if (t.matches('[data-nq]')) { NQ = t.value; filterNearby(); }
   if (t.matches('[data-cname]')) ED.course.name = t.value;
   if (t.matches('[data-cplace]')) ED.course.place = t.value;
   if (t.dataset.name !== undefined) {

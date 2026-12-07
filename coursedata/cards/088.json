@@ -1,0 +1,149 @@
+{
+ "n": 88,
+ "listed_name": "Grand Pines Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Bentwater Yacht & Country Club - Grand Pines",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 7100,
+     "rating": 74.1,
+     "slope": 146,
+     "yds": null
+    },
+    {
+     "name": "Grand",
+     "gender": "M",
+     "yards": 6877,
+     "rating": 73.1,
+     "slope": 143,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6712,
+     "rating": 72.3,
+     "slope": 141,
+     "yds": null
+    },
+    {
+     "name": "Pines",
+     "gender": "M",
+     "yards": 6383,
+     "rating": 71.2,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6181,
+     "rating": 70.5,
+     "slope": 125,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 6147,
+     "rating": 77.1,
+     "slope": 140,
+     "yds": null
+    },
+    {
+     "name": "Osprey",
+     "gender": "F",
+     "yards": 5741,
+     "rating": 74.8,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5321,
+     "rating": 72.2,
+     "slope": 128,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    15,
+    1,
+    3,
+    13,
+    7,
+    17,
+    9,
+    5,
+    4,
+    8,
+    12,
+    2,
+    16,
+    10,
+    14,
+    18,
+    6
+   ],
+   "hcp_women": [
+    7,
+    15,
+    3,
+    9,
+    13,
+    11,
+    17,
+    5,
+    1,
+    2,
+    6,
+    12,
+    8,
+    16,
+    10,
+    18,
+    14,
+    4
+   ],
+   "sources": [
+    "https://golflink.com/golf-courses/tx/montgomery/bentwater-country-club",
+    "https://api.opengolfapi.org/v1/courses/c2843fd4-d2eb-4f19-9c01-de7856bbeafa/holes",
+    "https://www.golfpass.com/courses/22746-bentwater-yacht-country-club-grand-pines-course/scorecard-and-layout"
+   ],
+   "par_check": "GolfLink and OpenGolfAPI agree hole by hole, 36+36=72 = published par 72",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "ONE DISPUTED HOLE: GolfPass shows #15 as par 5, which makes its card total 73 vs its own stated par 72; GolfLink and OpenGolfAPI have #15 par 4. Used par 4 (total 72). Confirm #15 at the club if possible. Hole handicaps from GolfPass."
+}

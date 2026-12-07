@@ -1,0 +1,65 @@
+{
+ "n": 116,
+ "listed_name": "Frasch Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": [
+    12,
+    10,
+    4,
+    6,
+    16,
+    2,
+    18,
+    8,
+    14,
+    13,
+    11,
+    9,
+    15,
+    7,
+    5,
+    17,
+    3,
+    1
+   ],
+   "hcp_women": null,
+   "tees": [],
+   "name": "Frasch Park Golf Course",
+   "place": "Sulphur, LA",
+   "access": "public",
+   "holes": 18,
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5,
+    5,
+    3,
+    4,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/14365-frasch-park-golf-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/frasch-park-golf-course",
+    "https://golflink.com/golf-courses/la/sulphur/frasch-park-golf-course"
+   ],
+   "par_check": "GolfPass and Hole19 hole pars identical (35+36=71, matches both pages' 18-hole par 71). GolfLink shows the same holes with the two nines in a different order, so it was outvoted.",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "Municipal course, 400 Picard Rd, Sulphur, LA (Louisiana). Par is 71 on the hole cards although tee tables on GolfPass/Golf Advisor say 72. GolfLink lists the nines swapped (front 4,4,4,3,5,4,3,5,3; back 4,4,4,5,3,5,3,4,4). Hole 1-3 are par 4 either way but the order matters from hole 4 on; confirm with a printed card if possible. Tee yardages/ratings are inconsistent across pages so omitted."
+}

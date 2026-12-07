@@ -1,0 +1,143 @@
+{
+ "n": 96,
+ "listed_name": "Sienna Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Sienna Golf Club",
+   "place": "Missouri City, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 7151,
+     "rating": 73.7,
+     "slope": 132,
+     "yds": [
+      415,
+      589,
+      172,
+      349,
+      451,
+      239,
+      435,
+      526,
+      390,
+      410,
+      419,
+      422,
+      409,
+      201,
+      503,
+      320,
+      197,
+      555
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6624,
+     "rating": 71.2,
+     "slope": 125,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6024,
+     "rating": 68.4,
+     "slope": 118,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 6024,
+     "rating": 76.4,
+     "slope": 112,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "F",
+     "yards": 5234,
+     "rating": 65.8,
+     "slope": 112,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    9,
+    1,
+    17,
+    11,
+    7,
+    15,
+    3,
+    13,
+    5,
+    10,
+    2,
+    12,
+    4,
+    14,
+    8,
+    18,
+    16,
+    6
+   ],
+   "hcp_women": [
+    13,
+    1,
+    17,
+    9,
+    5,
+    11,
+    7,
+    3,
+    15,
+    10,
+    6,
+    8,
+    2,
+    12,
+    14,
+    16,
+    18,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/travel-advisor/courses/22745-sienna-plantation-golf-club/scorecard-and-layout",
+    "https://www.greenskeeper.org/texas/Houston/sienna_plantation_golf_club_houston/scorecard.cfm"
+   ],
+   "par_check": "GolfPass and greenskeeper.org agree on all 18 pars; 72 = published par.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Black yds are GolfPass hole values (sum 7002) vs. rated length 7151; treat yds as approximate. Women's White rating (76.4/112) looks odd on the source."
+}

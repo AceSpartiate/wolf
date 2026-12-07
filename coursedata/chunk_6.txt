@@ -1,0 +1,15 @@
+76. Westwood Country Club | Houston | 52 mi from Liberty | lat 29.6843, lon -95.5429
+77. Grand Lake Estates | Montgomery | 53 mi from Liberty | lat 30.2761, lon -95.6409
+78. Houston National Golf Club | Houston | 53 mi from Liberty | lat 29.9332, lon -95.6662
+79. Lakeview Course | Montgomery | 53 mi from Liberty | lat 30.3675, lon -95.6127
+80. BlackHorse Golf Club | Cypress | 55 mi from Liberty | lat 29.9561, lon -95.7081
+81. Cypress Lakes Golf Club | Cypress | 55 mi from Liberty | lat 29.9897, lon -95.711
+82. Moody Gardens Golf Course | Galveston | 55 mi from Liberty | lat 29.2627, lon -94.8675
+83. Pine Forest Country Club |  | 55 mi from Liberty | lat 29.8271, lon -95.6775
+84. The Golf Club at La Torretta |  | 55 mi from Liberty | lat 30.3995, lon -95.6371
+85. Walden on Lake Conroe |  | 55 mi from Liberty | lat 30.3946, lon -95.6262
+86. Weiskopf Course | Montgomery | 55 mi from Liberty | lat 30.4248, lon -95.6205
+87. Bentwater | Montgomery | 56 mi from Liberty | lat 30.4214, lon -95.628
+88. Grand Pines Golf Club |  | 56 mi from Liberty | lat 30.443, lon -95.6234
+89. Miller Course | Montgomery | 56 mi from Liberty | lat 30.4233, lon -95.6408
+90. Quail Valley El Dorado Course | Missouri City | 56 mi from Liberty | lat 29.573, lon -95.5524

@@ -1,0 +1,45 @@
+{
+ "n": 39,
+ "listed_name": "River Oaks Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "River Oaks Country Club",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3040-river-oaks-country-club/scorecard-and-layout",
+    "https://hole19golf.com/courses/river-oaks-country-club"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars; 36+36=72 = published par 72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Private. GolfPass and Hole19 disagree on hole yardages and handicaps, and GolfPass tee-table lengths differ from its own card, so tees and handicaps left out. GolfPass tee table: Blue 6927 73.3/138, White 6483 71.3/133, Red 6075 69.4/129, Ladies 5662 72.9/127."
+}

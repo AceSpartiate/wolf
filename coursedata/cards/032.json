@@ -1,0 +1,45 @@
+{
+ "n": 32,
+ "listed_name": "The Oaks",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Golf Trails of The Woodlands - The Oaks Course (now called the West Course)",
+   "place": "The Woodlands, TX",
+   "access": "semi-private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    4,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    5,
+    4,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12751-the-golf-trails-of-the-woodlands-the-oaks-course/scorecard-and-layout",
+    "https://hole19golf.com/texas/the-golf-trails-of-the-woodlands-oaks"
+   ],
+   "par_check": "GolfPass West Course scorecard and Hole19 Woodlands CC (West) black card agree on all 18 pars; 36+36=72 = published par 72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "OSM point is in Grogan's Mill, The Woodlands (Golf Trails/Woodlands Resort property). Course now marketed by the club as The West Course at the Trails (formerly Oaks). Per-tee yardages and hole handicaps differ between GolfPass and Hole19, so left out. GolfPass tee table (may not match scorecard): Gold 7044 73.3/131, Blue 6628 71.4/128, White 6127 69.2/123, Red (W) 5318 70.6/120. Access not verified."
+}

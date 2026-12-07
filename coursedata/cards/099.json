@@ -1,0 +1,159 @@
+{
+ "n": 99,
+ "listed_name": "Willow Fork Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Willow Fork Country Club",
+   "place": "Katy, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Championship",
+     "gender": "M",
+     "yards": 6949,
+     "rating": 74.1,
+     "slope": 137,
+     "yds": null
+    },
+    {
+     "name": "Players",
+     "gender": "M",
+     "yards": 6729,
+     "rating": 72.1,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Back",
+     "gender": "M",
+     "yards": 6546,
+     "rating": 71.8,
+     "slope": 134,
+     "yds": [
+      366,
+      382,
+      363,
+      478,
+      168,
+      332,
+      158,
+      551,
+      427,
+      385,
+      163,
+      373,
+      156,
+      380,
+      512,
+      412,
+      414,
+      526
+     ]
+    },
+    {
+     "name": "Middle",
+     "gender": "M",
+     "yards": 6232,
+     "rating": 70.9,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "Middle",
+     "gender": "F",
+     "yards": 6232,
+     "rating": 75.6,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "M",
+     "yards": 5666,
+     "rating": 67.1,
+     "slope": 123,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "F",
+     "yards": 5666,
+     "rating": 73.1,
+     "slope": 130,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    7,
+    15,
+    3,
+    13,
+    5,
+    17,
+    9,
+    1,
+    10,
+    16,
+    14,
+    18,
+    12,
+    8,
+    6,
+    2,
+    4
+   ],
+   "hcp_women": [
+    14,
+    10,
+    12,
+    2,
+    18,
+    6,
+    16,
+    8,
+    4,
+    9,
+    17,
+    11,
+    15,
+    13,
+    3,
+    5,
+    7,
+    1
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3066-willow-fork-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/willow-fork-country-club"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars and men's handicaps; 72 = published par.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "GolfPass lists women's par 73 on the Middle/Forward women's tees with no hole detail; app uses men's par 72. Access conflicts (private vs. daily fee)."
+}

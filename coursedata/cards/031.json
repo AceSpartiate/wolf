@@ -1,0 +1,150 @@
+{
+ "n": 31,
+ "listed_name": "River Plantation Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "River Plantation Country Club - Augusta",
+   "place": "Conroe, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "River Plantation Country Club",
+   "par": [
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3450,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      403,
+      200,
+      440,
+      394,
+      399,
+      521,
+      183,
+      527,
+      383
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2831-augusta-biloxi-at-river-plantation-country-club/scorecard-and-layout",
+    "https://hole19golf.com/texas/river-plantation-country-club",
+    "https://18birdies.com/golf-courses/club/8b26cbf0-86ac-11e4-8c28-020000005b00/river-plantation-golf-club"
+   ],
+   "par_check": "Augusta nine = front of GolfPass Augusta/Biloxi (36), also first nine of Charleston/Augusta; pars match Hole19 and 18Birdies Augusta-Biloxi front nine hole by hole",
+   "confidence": "high"
+  },
+  {
+   "name": "River Plantation Country Club - Biloxi",
+   "place": "Conroe, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "River Plantation Country Club",
+   "par": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3432,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      392,
+      199,
+      374,
+      549,
+      445,
+      414,
+      370,
+      216,
+      473
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2828-biloxi-charleston-at-river-plantation-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/2831-augusta-biloxi-at-river-plantation-country-club/scorecard-and-layout",
+    "https://hole19golf.com/texas/river-plantation-country-club",
+    "https://18birdies.com/golf-courses/club/8b26cbf0-86ac-11e4-8c28-020000005b00/river-plantation-golf-club"
+   ],
+   "par_check": "Biloxi nine = back of GolfPass Augusta/Biloxi (36), front of Biloxi/Charleston; pars match Hole19 and 18Birdies back nine hole by hole",
+   "confidence": "high"
+  },
+  {
+   "name": "River Plantation Country Club - Charleston",
+   "place": "Conroe, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "River Plantation Country Club",
+   "par": [
+    4,
+    4,
+    5,
+    3,
+    5,
+    4,
+    3,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3083,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      331,
+      366,
+      475,
+      197,
+      523,
+      434,
+      182,
+      190,
+      385
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2829-charleston-augusta-at-river-plantation-country-club/scorecard-and-layout",
+    "https://www.golfpass.com/courses/2828-biloxi-charleston-at-river-plantation-country-club/scorecard-and-layout"
+   ],
+   "par_check": "Charleston nine par 35 appears identically on two GolfPass combo pages (Charleston/Augusta par 71, Biloxi/Charleston par 71); only one site family found, no independent second source",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "27-hole club, nines Augusta, Biloxi, Charleston. Three 18-hole pairings: Augusta/Biloxi par 72 (Black 6882, 72.2/126 per GolfPass), Charleston/Augusta par 71, Biloxi/Charleston par 71 (GolfPass tee tables say 70 for the last two but their hole-by-hole cards add to 71). Rating/slope are per pairing, not per nine, so left null. Hole handicaps depend on pairing, left out. Access (public vs semi-private) not verified."
+}

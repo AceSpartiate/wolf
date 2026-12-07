@@ -1,0 +1,124 @@
+{
+ "n": 100,
+ "listed_name": "Bluejack National Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Bluejack National Golf Club",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    3,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Tiger",
+     "gender": "M",
+     "yards": 7552,
+     "rating": 75.5,
+     "slope": 137,
+     "yds": [
+      458,
+      563,
+      230,
+      474,
+      634,
+      454,
+      158,
+      352,
+      497,
+      462,
+      623,
+      200,
+      530,
+      390,
+      206,
+      492,
+      337,
+      492
+     ]
+    },
+    {
+     "name": "Tee I",
+     "gender": "M",
+     "yards": 6959,
+     "rating": 73.1,
+     "slope": 123,
+     "yds": null
+    },
+    {
+     "name": "Tee II",
+     "gender": "M",
+     "yards": 6688,
+     "rating": 72.2,
+     "slope": 122,
+     "yds": null
+    },
+    {
+     "name": "Tee III",
+     "gender": "M",
+     "yards": 6178,
+     "rating": 70.7,
+     "slope": 121,
+     "yds": null
+    },
+    {
+     "name": "Tee IV",
+     "gender": "M",
+     "yards": 5224,
+     "rating": 66.1,
+     "slope": 111,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    9,
+    11,
+    15,
+    5,
+    7,
+    3,
+    17,
+    13,
+    1,
+    10,
+    6,
+    16,
+    8,
+    12,
+    18,
+    4,
+    14,
+    2
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/35308-bluejack-national/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/1875b820-cc8a-11e6-b63c-0680a328ea36/bluejack-national"
+   ],
+   "par_check": "GolfPass card and 18Birdies Tiger-tee card (as reported in search summary: 4,5,3,4,5,4,3,4,4 / 4,5,3,5,4,3,4,4,4) agree; 72 = published par.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "A GolfingRecord page shows a different par-71 card (different tee names, likely old or a different layout); ignored. OpenGolfAPI has 20 holes (includes extras) - ignored beyond the first 18, which match. Access (private/limited public) not verified. Separate 10-hole par-30 The PlayGrounds short course exists."
+}

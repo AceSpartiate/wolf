@@ -1,0 +1,122 @@
+{
+ "n": 73,
+ "listed_name": "Lakeside Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Lakeside Country Club",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 7254,
+     "rating": 75.3,
+     "slope": 141,
+     "yds": null
+    },
+    {
+     "name": "Champion",
+     "gender": "M",
+     "yards": 7125,
+     "rating": 74.5,
+     "slope": 138,
+     "yds": [
+      405,
+      465,
+      575,
+      165,
+      460,
+      330,
+      465,
+      210,
+      500,
+      515,
+      180,
+      550,
+      500,
+      340,
+      455,
+      135,
+      530,
+      345
+     ]
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 6902,
+     "rating": 73.7,
+     "slope": 138,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6572,
+     "rating": 72.7,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 5954,
+     "rating": 69.4,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "F",
+     "yards": 5954,
+     "rating": 75.0,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5373,
+     "rating": 71.8,
+     "slope": 136,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3035-lakeside-country-club/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b9dd0b0-86ac-11e4-8c28-020000005b00/lakeside-country-club",
+    "https://hole19golf.com/courses/lakeside-country-club"
+   ],
+   "par_check": "GolfPass, 18Birdies and Hole19 pars identical on all 18 holes (36+36=72)",
+   "confidence": "high"
+  }
+ ],
+ "notes": "100 Wilcrest Dr, Houston. GolfLink's hole pars differ (par 5 on 6/18, par 3 on 10/14) and one GolfAdvisor snippet differed on 6/9; three sources agree on the version used. Hole handicaps conflict between GolfPass and 18Birdies, so left null. 'Champion' tee yardages come from the 18Birdies/GolfPass card and are not the same as the Black rating row."
+}

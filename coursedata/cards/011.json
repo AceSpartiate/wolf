@@ -1,0 +1,163 @@
+{
+ "n": 11,
+ "listed_name": "Tour 18 | Humble",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Tour 18 Houston",
+   "place": "Humble, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    5,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6782,
+     "rating": 72.7,
+     "slope": 129,
+     "yds": [
+      440,
+      543,
+      335,
+      354,
+      455,
+      155,
+      465,
+      386,
+      140,
+      518,
+      190,
+      470,
+      565,
+      425,
+      361,
+      370,
+      170,
+      440
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6302,
+     "rating": 70.4,
+     "slope": 124,
+     "yds": [
+      420,
+      500,
+      317,
+      306,
+      380,
+      145,
+      440,
+      373,
+      121,
+      503,
+      175,
+      450,
+      553,
+      388,
+      319,
+      350,
+      159,
+      403
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "F",
+     "yards": 6302,
+     "rating": 77.0,
+     "slope": 137,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5380,
+     "rating": 65.9,
+     "slope": 117,
+     "yds": [
+      315,
+      388,
+      302,
+      283,
+      370,
+      118,
+      389,
+      364,
+      97,
+      470,
+      114,
+      365,
+      420,
+      305,
+      281,
+      330,
+      99,
+      370
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5380,
+     "rating": 71.3,
+     "slope": 125,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    3,
+    5,
+    17,
+    9,
+    1,
+    13,
+    7,
+    11,
+    15,
+    18,
+    6,
+    2,
+    16,
+    8,
+    12,
+    10,
+    14,
+    4
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/15072-tour-18-houston/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/humble/tour-18-golf-course-houston",
+    "https://hole19golf.com/courses/tour-18-houston"
+   ],
+   "par_check": "GolfPass, GolfLink and Hole19 pars agree hole by hole (total 72).",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Replica-hole course. Hole19 shows different (shorter) yardages and stroke indexes; ignored. GolfLink women's slope for White 125 vs 129 listed for forward (L) - GolfPass used."
+}

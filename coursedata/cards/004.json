@@ -1,0 +1,26 @@
+{
+ "n": 4,
+ "listed_name": "Indian Shores Golf Course | Crosby",
+ "status": "closed",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Indian Shores Golf Course",
+   "place": "Crosby, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": null,
+   "par": null,
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2848-indian-shores-golf-course/scorecard-and-layout",
+    "https://www.golfadvisor.com/courses/2848-indian-shores-golf-course"
+   ],
+   "par_check": "Closed; scorecard not needed. (Single-source GolfPass pars were 4,4,4,3,5,4,3,4,5 = 36, not verified.)",
+   "confidence": "low"
+  }
+ ],
+ "notes": "GolfPass and GolfAdvisor editor's note: 'Course closed for business in 05/2023'; GolfPass reviewer and UDisc also report it no longer operating. 9-hole public course at 2141 White Feather Trl. No news article found; single editor's-note source."
+}

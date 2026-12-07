@@ -1,0 +1,118 @@
+{
+ "n": 75,
+ "listed_name": "Royal Oaks Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Royal Oaks Country Club",
+   "place": "Houston, TX",
+   "access": "semi-private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Medal",
+     "gender": "M",
+     "yards": 7007,
+     "rating": 74.8,
+     "slope": 137,
+     "yds": null
+    },
+    {
+     "name": "Championship",
+     "gender": "M",
+     "yards": 6733,
+     "rating": 73.5,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "MGA",
+     "gender": "M",
+     "yards": 6584,
+     "rating": 72.3,
+     "slope": 133,
+     "yds": null
+    },
+    {
+     "name": "Tournament",
+     "gender": "M",
+     "yards": 6384,
+     "rating": 71.4,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "MGA Senior",
+     "gender": "M",
+     "yards": 6239,
+     "rating": 70.9,
+     "slope": 127,
+     "yds": null
+    },
+    {
+     "name": "Regular",
+     "gender": "M",
+     "yards": 6027,
+     "rating": 69.8,
+     "slope": 126,
+     "yds": null
+    },
+    {
+     "name": "Ladies Championship",
+     "gender": "F",
+     "yards": 5368,
+     "rating": 72.5,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "WGA",
+     "gender": "F",
+     "yards": 5067,
+     "rating": 70.5,
+     "slope": 127,
+     "yds": null
+    },
+    {
+     "name": "Ladies",
+     "gender": "F",
+     "yards": 4729,
+     "rating": 68.2,
+     "slope": 120,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22712-royal-oaks-country-club/scorecard-and-layout",
+    "https://hole19golf.com/courses/royal-oaks-country-club-houston"
+   ],
+   "par_check": "GolfPass scorecard (36+36=72) and Hole19 give identical pars on all 18 holes; GolfAdvisor snippet matches",
+   "confidence": "high"
+  }
+ ],
+ "notes": "2910 Royal Oaks Club Dr, Houston 77082; Couples/Curley design, 2000. GolfPass says public access, other listings say private club, so access is uncertain. GolfPass also has an unrelated 1947 'Royal Oaks Country Club' page (do not use)."
+}

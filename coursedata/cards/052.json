@@ -1,0 +1,177 @@
+{
+ "n": 52,
+ "listed_name": "Gleannloch Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Gleannloch Golf Club - Gleann nine",
+   "place": "Spring, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Gleannloch Golf Club",
+   "par": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Professional",
+     "gender": "M",
+     "yards": 3355,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      176,
+      394,
+      435,
+      388,
+      448,
+      189,
+      532,
+      195,
+      598
+     ]
+    }
+   ],
+   "hcp_men": [
+    5,
+    9,
+    3,
+    17,
+    1,
+    13,
+    15,
+    11,
+    7
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/14924-gleannloch-golf-club-gleann-course/scorecard-and-layout",
+    "https://hole19golf.com/courses/gleannloch-pines-golf-club"
+   ],
+   "par_check": "GolfPass Gleann nine and Hole19 Gleann-Loch card first nine identical pars; also in 18Birdies; total 35",
+   "confidence": "high"
+  },
+  {
+   "name": "Gleannloch Golf Club - Loch nine",
+   "place": "Spring, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Gleannloch Golf Club",
+   "par": [
+    4,
+    5,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Professional",
+     "gender": "M",
+     "yards": 3604,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      459,
+      538,
+      420,
+      443,
+      502,
+      171,
+      440,
+      178,
+      453
+     ]
+    }
+   ],
+   "hcp_men": [
+    7,
+    15,
+    5,
+    9,
+    17,
+    13,
+    3,
+    11,
+    1
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/14925-gleannloch-golf-club-loch-course/scorecard-and-layout",
+    "https://hole19golf.com/courses/gleannloch-pines-golf-club"
+   ],
+   "par_check": "GolfPass Loch par row equals Hole19 Gleann-Loch card holes 10-18; total 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Gleannloch Golf Club - Pines nine",
+   "place": "Spring, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Gleannloch Golf Club",
+   "par": [
+    5,
+    4,
+    3,
+    5,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Professional",
+     "gender": "M",
+     "yards": 3697,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      580,
+      444,
+      188,
+      547,
+      172,
+      467,
+      404,
+      468,
+      427
+     ]
+    }
+   ],
+   "hcp_men": [
+    5,
+    3,
+    13,
+    17,
+    15,
+    1,
+    11,
+    7,
+    9
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22789-gleannloch-golf-club-pines-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8c2ec610-86ac-11e4-8c28-020000005b00/gleannloch-pines-golf-club"
+   ],
+   "par_check": "GolfPass Pines par row equals 18Birdies Pines card (and yardages total 3,697); 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27 holes: Gleann (par 35), Loch (par 36), Pines (par 36). Listing sites show pairings Gleann/Loch (par 71) and Pines/Gleann (par 71); club's normal pairings not confirmed. 19393 Champion Forest Dr. Ratings/slope not published per nine (18Birdies lists Pines/Gleann Pro 7,052 yds)."
+}

@@ -1,0 +1,120 @@
+{
+ "n": 53,
+ "listed_name": "Houston Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Houston Country Club",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "One Star",
+     "gender": "M",
+     "yards": 6996,
+     "rating": 74.1,
+     "slope": 131,
+     "yds": [
+      435,
+      457,
+      513,
+      179,
+      391,
+      370,
+      300,
+      512,
+      204,
+      421,
+      399,
+      561,
+      444,
+      230,
+      415,
+      190,
+      556,
+      419
+     ]
+    },
+    {
+     "name": "Two Star",
+     "gender": "M",
+     "yards": 6597,
+     "rating": 72.2,
+     "slope": 129,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    5,
+    1,
+    11,
+    17,
+    7,
+    9,
+    15,
+    3,
+    13,
+    6,
+    8,
+    10,
+    2,
+    14,
+    4,
+    18,
+    16,
+    12
+   ],
+   "hcp_women": [
+    3,
+    1,
+    7,
+    17,
+    5,
+    11,
+    13,
+    9,
+    15,
+    4,
+    6,
+    2,
+    10,
+    18,
+    14,
+    16,
+    8,
+    12
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3032-houston-country-club/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b9c2300-86ac-11e4-8c28-020000005b00/houston-country-club",
+    "https://golflink.com/golf-courses/tx/houston/houston-country-club"
+   ],
+   "par_check": "GolfPass and 18Birdies pars identical, 35+36=71. GolfLink shows par 72 (hole 8 as par 5) so one source disagrees on hole 8",
+   "confidence": "high"
+  }
+ ],
+ "notes": "1 Potomac Dr. Par 71 on two sources; GolfLink and some tee tables say 72 (GolfLink hole 8 = par 5). Verify hole 8 (512 yds from the One Star tees) with the club if it matters. Beware GolfPass course 14423, which is Houston CC in Mississippi. Private. Ratings vary by site (18Birdies 74.0/128)."
+}

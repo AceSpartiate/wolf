@@ -1,0 +1,127 @@
+{
+ "n": 122,
+ "listed_name": "Lufkin Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": null,
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6347,
+     "rating": 70.4,
+     "slope": 128,
+     "yds": [
+      402,
+      511,
+      432,
+      183,
+      365,
+      448,
+      186,
+      486,
+      334,
+      388,
+      373,
+      440,
+      498,
+      169,
+      349,
+      313,
+      174,
+      296
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6131,
+     "rating": 69.5,
+     "slope": 126,
+     "yds": [
+      388,
+      502,
+      416,
+      176,
+      357,
+      435,
+      177,
+      476,
+      322,
+      375,
+      366,
+      423,
+      482,
+      141,
+      334,
+      305,
+      167,
+      289
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5042,
+     "rating": 68.0,
+     "slope": 115,
+     "yds": [
+      316,
+      424,
+      283,
+      135,
+      267,
+      349,
+      142,
+      418,
+      304,
+      333,
+      346,
+      324,
+      403,
+      123,
+      264,
+      292,
+      105,
+      214
+     ]
+    }
+   ],
+   "name": "Lufkin Country Club (listed as Lufkin Golf Club)",
+   "place": "Lufkin, TX",
+   "access": "semi-private",
+   "holes": 18,
+   "par": [
+    4,
+    5,
+    4,
+    3,
+    4,
+    5,
+    3,
+    5,
+    4,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/travel-advisor/courses/3128-lufkin-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/lufkin-golf-club"
+   ],
+   "par_check": "GolfPass (Lufkin Country Club) and Hole19 (Lufkin Golf Club, same 1624 Sayers St address) hole pars identical; 37+35=72 = listed par 72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Same facility listed under both names (1624 Sayers St, built 1920/1926). Access conflicts across sources: private (HAR), semi-private (GolfPass), public daily-fee (Stymie, 1golf); call 936-632-2848 before relying on it. Hole handicaps on GolfPass look like a placeholder pattern (odd on front, even on back) so omitted."
+}

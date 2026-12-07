@@ -1,0 +1,71 @@
+{
+ "n": 104,
+ "listed_name": "Austin Bayou Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Austin Bayou Golf Course",
+   "place": "Danbury, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    3,
+    5,
+    3,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3166,
+     "rating": 35.2,
+     "slope": 124,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 2886,
+     "rating": 33.8,
+     "slope": 114,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2609,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    3,
+    9,
+    17,
+    1,
+    15,
+    7,
+    13,
+    11,
+    5
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/31795-austin-bayou-golf-course-rv-park/scorecard-and-layout",
+    "https://hole19golf.com/courses/austin-bayou-golf-course-rv-park"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 9 pars; par 36. Hole19 stroke indexes differ from GolfPass.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "True 9-hole course (Austin Bayou Golf Course & RV Park). One site (Stymie) claims 18 holes par 74; not supported by others."
+}

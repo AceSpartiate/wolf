@@ -1,0 +1,184 @@
+{
+ "n": 46,
+ "listed_name": "Magnolia Creek Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Magnolia Creek Golf Club - England nine",
+   "place": "League City, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Magnolia Creek Golf Club",
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Vardon",
+     "gender": "M",
+     "yards": 3582,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      453,
+      417,
+      331,
+      600,
+      468,
+      176,
+      401,
+      192,
+      544
+     ]
+    },
+    {
+     "name": "Old Tom",
+     "gender": "M",
+     "yards": 3262,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      412,
+      381,
+      294,
+      561,
+      430,
+      153,
+      364,
+      152,
+      515
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22718-magnolia-creek-england-ireland-course/",
+    "https://www.golfingrecord.com/golf-scorecard/1b854d20-bdeb-6306-b55d-61c0d2e98703"
+   ],
+   "par_check": "GolfPass England/Ireland card front nine = GolfingRecord England/Ireland card, holes 1-9 identical, total 36; also front of England/Scotland and Scotland/England cards",
+   "confidence": "high"
+  },
+  {
+   "name": "Magnolia Creek Golf Club - Ireland nine",
+   "place": "League City, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Magnolia Creek Golf Club",
+   "par": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Vardon",
+     "gender": "M",
+     "yards": 3680,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      436,
+      411,
+      462,
+      188,
+      429,
+      585,
+      210,
+      333,
+      626
+     ]
+    },
+    {
+     "name": "Old Tom",
+     "gender": "M",
+     "yards": 3408,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      403,
+      373,
+      446,
+      160,
+      399,
+      554,
+      189,
+      303,
+      581
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22718-magnolia-creek-england-ireland-course/",
+    "https://www.golfingrecord.com/golf-scorecard/1b854d20-bdeb-6306-b55d-61c0d2e98703"
+   ],
+   "par_check": "GolfPass England/Ireland back nine = GolfingRecord England/Ireland holes 10-18 (same pars), also matches back of Scotland/Ireland card; total 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Magnolia Creek Golf Club - Scotland nine",
+   "place": "League City, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Magnolia Creek Golf Club",
+   "par": [
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Old Tom",
+     "gender": "M",
+     "yards": 3385,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      359,
+      304,
+      165,
+      447,
+      497,
+      430,
+      585,
+      144,
+      454
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfingrecord.com/golf-scorecard/257da025-0a45-c2e0-af90-2532a95494cb",
+    "https://www.golfingrecord.com/golf-scorecard/03cf1c28-d6c1-2658-3b76-b64561a6d916",
+    "https://www.golfpass.com/courses/22720-magnolia-creek-scotland-ireland-course/"
+   ],
+   "par_check": "Two GolfingRecord cards (Scotland/Ireland and Scotland/England) agree on the Scotland nine, total 36; GolfPass Scotland/Ireland lists par 72 (36 + Ireland 36). Only GolfingRecord gives per-hole pars for this nine",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "27 holes, three par-36 nines (England, Scotland, Ireland). GolfPass lists all three 18-hole pairings: England/Scotland, England/Ireland, Scotland/Ireland (all par 72); club's usual pairing not stated. Course ratings are per 18-hole pairing, so nine entries carry no rating/slope (e.g. England/Ireland Vardon 74.7/135, Old Tom 71.6/123; England/Scotland Vardon 74.5/128; Scotland/Ireland Vardon 75.7/126). Hole handicaps depend on the pairing, so left null. Private."
+}

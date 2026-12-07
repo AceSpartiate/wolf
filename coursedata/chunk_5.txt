@@ -1,0 +1,15 @@
+61. Wildcat Golf Club - The Lakes Course | Houston | 47 mi from Liberty | lat 29.6445, lon -95.4171
+62. Jersey Meadow Golf Course | Jersey Village | 48 mi from Liberty | lat 29.892, lon -95.5782
+63. Pearland Golf Club | Pearland | 48 mi from Liberty | lat 29.5823, lon -95.3731
+64. Wedgewood Golf Course |  | 48 mi from Liberty | lat 30.3454, lon -95.5217
+65. Woodforest Golf Club |  | 48 mi from Liberty | lat 30.2727, lon -95.5631
+66. Babe Zaharias Golf Course | Port Arthur | 50 mi from Liberty | lat 29.9425, lon -93.975
+67. Lake Windcrest Golf Club | Magnolia | 50 mi from Liberty | lat 30.2158, lon -95.6099
+68. Sharpstown Country Club | Houston | 50 mi from Liberty | lat 29.7102, lon -95.5296
+69. Southwyck Golf Club | Pearland | 50 mi from Liberty | lat 29.5426, lon -95.3712
+70. Tom Lehman Golf Course |  | 50 mi from Liberty | lat 30.4508, lon -95.5086
+71. BraeBurn Country Club | Houston | 51 mi from Liberty | lat 29.677, lon -95.5217
+72. Hearthstone Country Club |  | 51 mi from Liberty | lat 29.8871, lon -95.6302
+73. Lakeside Country Club | Houston | 51 mi from Liberty | lat 29.7618, lon -95.5821
+74. Longwood Golf Club |  | 51 mi from Liberty | lat 29.9853, lon -95.6428
+75. Royal Oaks Country Club |  | 52 mi from Liberty | lat 29.7237, lon -95.5812

@@ -1,0 +1,304 @@
+{
+ "n": 59,
+ "listed_name": "Panorama Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Panorama Golf Club - Winged Foot nine",
+   "place": "Conroe, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Panorama Golf Club",
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3443,
+     "rating": 36.7,
+     "slope": 143,
+     "yds": [
+      574,
+      167,
+      387,
+      383,
+      392,
+      438,
+      179,
+      511,
+      412
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3324,
+     "rating": 36.0,
+     "slope": 140,
+     "yds": [
+      567,
+      160,
+      370,
+      364,
+      371,
+      417,
+      170,
+      503,
+      402
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3200,
+     "rating": 35.3,
+     "slope": 138,
+     "yds": [
+      558,
+      152,
+      350,
+      359,
+      361,
+      380,
+      162,
+      492,
+      386
+     ]
+    },
+    {
+     "name": "Black",
+     "gender": "F",
+     "yards": 2934,
+     "rating": 34.0,
+     "slope": 126,
+     "yds": [
+      515,
+      146,
+      299,
+      352,
+      332,
+      342,
+      153,
+      439,
+      356
+     ]
+    }
+   ],
+   "hcp_men": [
+    1,
+    17,
+    5,
+    13,
+    11,
+    7,
+    15,
+    9,
+    3
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12737-panorama-golf-club-winged-foot-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b28c7c0-86ac-11e4-8c28-020000005b00/panorama-golf-club"
+   ],
+   "par_check": "GolfPass and 18Birdies Gold card agree hole by hole; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Panorama Golf Club - Thunderbird nine",
+   "place": "Conroe, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Panorama Golf Club",
+   "par": [
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3306,
+     "rating": 36.7,
+     "slope": 139,
+     "yds": [
+      327,
+      181,
+      539,
+      383,
+      377,
+      371,
+      214,
+      528,
+      386
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3155,
+     "rating": 35.7,
+     "slope": 136,
+     "yds": [
+      304,
+      173,
+      519,
+      373,
+      371,
+      359,
+      199,
+      487,
+      370
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3046,
+     "rating": 35.0,
+     "slope": 133,
+     "yds": [
+      294,
+      163,
+      510,
+      363,
+      361,
+      347,
+      180,
+      475,
+      353
+     ]
+    }
+   ],
+   "hcp_men": [
+    15,
+    17,
+    1,
+    9,
+    11,
+    7,
+    13,
+    5,
+    3
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12738-panorama-golf-club-thunderbird-course/scorecard-and-layout",
+    "https://www.golfingrecord.com/golf-scorecard/9f429592-a08f-4504-7766-85f2098217c8",
+    "https://18birdies.com/golf-courses/club/8b28c7c0-86ac-11e4-8c28-020000005b00/panorama-golf-club"
+   ],
+   "par_check": "GolfPass, GolfingRecord and 18Birdies pars agree; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Panorama Golf Club - Rolling Hills nine",
+   "place": "Conroe, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Panorama Golf Club",
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3426,
+     "rating": 37.0,
+     "slope": 137,
+     "yds": [
+      398,
+      442,
+      197,
+      544,
+      404,
+      148,
+      391,
+      363,
+      539
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3196,
+     "rating": 36.2,
+     "slope": 135,
+     "yds": [
+      362,
+      421,
+      157,
+      530,
+      348,
+      141,
+      376,
+      347,
+      514
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3026,
+     "rating": 35.4,
+     "slope": 132,
+     "yds": [
+      350,
+      400,
+      144,
+      480,
+      319,
+      130,
+      365,
+      333,
+      505
+     ]
+    }
+   ],
+   "hcp_men": [
+    9,
+    5,
+    13,
+    7,
+    15,
+    17,
+    3,
+    11,
+    1
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12736-panorama-golf-club-rolling-hills-course/scorecard-and-layout",
+    "https://www.golfingrecord.com/golf-scorecard/31a00c6d-d8ca-a711-b8f7-a79f40fa9e7d"
+   ],
+   "par_check": "GolfPass and GolfingRecord (front nine) pars agree; 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27 holes, three par-36 nines (Winged Foot, Thunderbird, Rolling Hills; formerly The Village Golf Club). Listings show pairings Rolling Hills/Thunderbird, Winged Foot/Rolling Hills, Winged Foot/Thunderbird; club's usual pairing not confirmed. Handicaps are for the nine alone as shown on GolfPass (rankings 1-17 odd on one nine); pairing handicaps may differ. Ratings are per-nine from GolfPass."
+}

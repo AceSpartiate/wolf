@@ -1,0 +1,312 @@
+{
+ "n": 34,
+ "listed_name": "Timber Creek Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Timber Creek Golf Club - Creekside",
+   "place": "Friendswood, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Timber Creek Golf Club",
+   "par": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3135,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      397,
+      326,
+      399,
+      200,
+      422,
+      323,
+      153,
+      412,
+      503
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 2878,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      359,
+      312,
+      368,
+      179,
+      395,
+      300,
+      123,
+      379,
+      463
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 2623,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      334,
+      312,
+      309,
+      156,
+      359,
+      273,
+      118,
+      343,
+      419
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2172,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      295,
+      215,
+      261,
+      108,
+      324,
+      214,
+      85,
+      287,
+      383
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.greenskeeper.org/texas/Houston/timber_creek_golf_club_houston/scorecard.cfm",
+    "https://www.golfpass.com/courses/22707-timber-creek-golf-club-creekside-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b5b7080-86ac-11e4-8c28-020000005b00/timber-creek-golf-club",
+    "https://hole19golf.com/courses/timber-creek-golf-club"
+   ],
+   "par_check": "Greenskeeper, GolfPass, 18Birdies and Hole19 (Creekside-Timber Trails front nine) agree on all 9 pars; 35",
+   "confidence": "high"
+  },
+  {
+   "name": "Timber Creek Golf Club - Pines",
+   "place": "Friendswood, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Timber Creek Golf Club",
+   "par": [
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3418,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      399,
+      361,
+      567,
+      378,
+      427,
+      150,
+      407,
+      179,
+      550
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3075,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      357,
+      294,
+      526,
+      339,
+      399,
+      131,
+      361,
+      155,
+      513
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 2865,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      323,
+      266,
+      498,
+      314,
+      375,
+      116,
+      343,
+      130,
+      500
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2601,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      305,
+      249,
+      466,
+      294,
+      351,
+      92,
+      302,
+      100,
+      442
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.greenskeeper.org/texas/Houston/timber_creek_golf_club_houston/scorecard.cfm",
+    "https://18birdies.com/golf-courses/club/8b5b7080-86ac-11e4-8c28-020000005b00/timber-creek-golf-club"
+   ],
+   "par_check": "Greenskeeper and 18Birdies (back nine of its Creekside+Pines card, yards 399...550) agree on all 9 pars; 36 = published 3418 yd par 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Timber Creek Golf Club - Timber Trails",
+   "place": "Friendswood, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Timber Creek Golf Club",
+   "par": [
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3575,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      482,
+      165,
+      412,
+      209,
+      441,
+      427,
+      512,
+      428,
+      499
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3275,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      415,
+      152,
+      382,
+      189,
+      397,
+      388,
+      472,
+      415,
+      465
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 3040,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      394,
+      139,
+      358,
+      184,
+      368,
+      345,
+      445,
+      378,
+      429
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2479,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      356,
+      90,
+      329,
+      94,
+      297,
+      265,
+      374,
+      290,
+      384
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.greenskeeper.org/texas/Houston/timber_creek_golf_club_houston/scorecard.cfm",
+    "https://hole19golf.com/courses/timber-creek-golf-club",
+    "https://www.golfpass.com/courses/22709-timber-creek-golf-club-timber-trails-course/scorecard-and-layout"
+   ],
+   "par_check": "Greenskeeper and Hole19 (back nine of Creekside-Timber Trails) agree on all 9 pars; 36 = published par 36. GolfLink lists hole 1 as par 5 (sum 37) which contradicts its own par 36, treated as an error",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27-hole club (Creekside, Pines, Timber Trails). Pairings played: Creekside+Timber Trails par 71 (Blue 72.2/135, White 69.8/123), Creekside+Pines par 71 (Blue 72.5/129, White 68.3/121), Timber Trails+Pines par 72 (Blue 73.4/135, White 70.3/125) per Greenskeeper; ratings are per pairing so left null. Hole handicaps are per-nine ranks, left out. Gold/Red gender assumed ladies per Greenskeeper."
+}

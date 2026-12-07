@@ -151,7 +151,7 @@ table.card18 tr.tot td { font-weight: 800; background: rgba(0,0,0,.04); }
 .pars button { border-radius: 10px; border: 2px solid var(--line); background: #fff; font-size: 20px; font-weight: 800; padding: 4px 0 6px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
 .pars button small { font-size: 11px; font-weight: 700; color: var(--muted); }
 .pars button.p3 { background: #eef6f0; } .pars button.p5 { background: #fdf3dc; }
-input[data-q], input[data-cname], input[data-cplace] { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
 .srch select { flex: 0 0 84px; }
 
 /* Atascocita nine picker */
@@ -177,3 +177,7 @@ input[data-q], input[data-cname], input[data-cplace] { width: 100%; box-sizing: 
 .sw.on::after { left: 27px; }
 .dlgh { margin: 0 0 8px; font-size: 19px; }
 .dlgtext p { margin: 0 0 8px; font-size: 16px; line-height: 1.4; }
+/* Nearby courses (nearby.js) */
+[hidden] { display: none !important; }
+.nband h3 { font-size: 13px; color: var(--muted); margin: 14px 0 2px; font-weight: 700; }
+.nband .crow:first-of-type { border-top: 0; }

@@ -1,0 +1,78 @@
+{
+ "n": 40,
+ "listed_name": "Willow Creek Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Willow Creek Golf Club",
+   "place": "Spring, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    5,
+    3,
+    5,
+    3,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6844,
+     "rating": 72.7,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6405,
+     "rating": 71.3,
+     "slope": 126,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 5907,
+     "rating": 68.8,
+     "slope": 122,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 4994,
+     "rating": 71.1,
+     "slope": 123,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3335-willow-creek-golf-club/scorecard-and-layout",
+    "https://hole19golf.com/texas/willow-creek-golf-club"
+   ],
+   "par_check": "GolfPass (card and course page) and Hole19 agree on all 18 pars; 36+36=72 = published par 72; Invited Clubs site confirms holes 1-5, 11, 12, 14",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Private (Invited Clubs). Hole yardages/handicaps differ between GolfPass (Blue 6802) and Hole19 (Blue 6258), so per-hole data left out; tee totals/ratings are from the GolfPass tee table."
+}

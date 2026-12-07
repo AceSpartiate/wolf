@@ -1,0 +1,130 @@
+{
+ "n": 72,
+ "listed_name": "Hearthstone Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Hearthstone Country Club - Jackrabbit",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Hearthstone Country Club",
+   "par": [
+    4,
+    4,
+    5,
+    3,
+    5,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": null,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      435,
+      358,
+      481,
+      220,
+      476,
+      390,
+      354,
+      202,
+      427
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3012-jackrabbit-wolf-corner-at-hearthstone-country-club/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/houston/hearthstone-country-club",
+    "https://www.hole19golf.com/courses/hearthstone-country-club"
+   ],
+   "par_check": "GolfPass Jackrabbit/Wolf Corner card, GolfLink Jackrabbit card, and Hole19 Horsepen/Jackrabbit back nine all agree; total 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Hearthstone Country Club - Wolf Corner",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Hearthstone Country Club",
+   "par": [
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": null,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      428,
+      414,
+      424,
+      183,
+      507,
+      106,
+      423,
+      415,
+      388
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3012-jackrabbit-wolf-corner-at-hearthstone-country-club/scorecard-and-layout",
+    "https://www.golfingrecord.com/golf-scorecard/09a6678c-b41a-678e-e979-58b286f162ca",
+    "https://www.golfpass.com/courses/3030-wolf-corner-horsepen-at-hearthstone-country-club/scorecard-and-layout"
+   ],
+   "par_check": "GolfPass and Golfingrecord Jack/Wolf cards agree; total 35; GolfPass Wolf/Horsepen page puts par 3s on 4 and 6 and par 5 on 5, same",
+   "confidence": "high"
+  },
+  {
+   "name": "Hearthstone Country Club - Horsepen",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": "Hearthstone Country Club",
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    3,
+    4,
+    5
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3030-wolf-corner-horsepen-at-hearthstone-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/hearthstone-country-club"
+   ],
+   "par_check": "Hole19 Horsepen/Jackrabbit front nine gives these pars (total 35); GolfPass Wolf Corner/Horsepen page lists back-nine par 3s on 12,14,16 and par 5s on 13,18, consistent",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27 holes, three nines. Pairings: Jackrabbit+Wolf Corner = par 71 (GolfPass, ratings Gold 6631 71.3/125, Blue 6293 70.1/124, White F 5863 74.5/129); Wolf Corner+Horsepen = par 70 (GolfPass, Gold 6527 70.5/121, Blue 6156 69.2/119, White 5694 66.9/118, White F 73.3/128, Red F 5044 69.7/116); Horsepen+Jackrabbit = par 71 (Hole19). Which two nines the club normally plays is not stated. Nine-level hole handicaps not recorded (published ranks are for 18-hole pairings). Hole19 spells it 'Horsepin'."
+}

@@ -1,0 +1,15 @@
+31. River Plantation Country Club | Conroe | 41 mi from Liberty | lat 30.2503, lon -95.4437
+32. The Oaks |  | 41 mi from Liberty | lat 30.1305, lon -95.4793
+33. Panther Trail | The Woodlands | 42 mi from Liberty | lat 30.1499, lon -95.4821
+34. Timber Creek Golf Club | Friendswood | 42 mi from Liberty | lat 29.5581, lon -95.1936
+35. Beacon Lakes Golf Club | Dickinson | 43 mi from Liberty | lat 29.4783, lon -95.079
+36. Golfcrest Country Club | Pearland | 43 mi from Liberty | lat 29.5637, lon -95.2418
+37. Hermann Park Golf Course | Houston | 43 mi from Liberty | lat 29.7145, lon -95.3865
+38. Memorial Park Golf Course | Houston | 43 mi from Liberty | lat 29.7714, lon -95.4372
+39. River Oaks Country Club | Houston | 43 mi from Liberty | lat 29.7562, lon -95.4281
+40. Willow Creek Golf Club | Spring | 43 mi from Liberty | lat 30.1205, lon -95.5197
+41. Windrose Golf Club | Spring | 43 mi from Liberty | lat 30.0606, lon -95.5121
+42. Augusta Pines Golf Course | Spring | 44 mi from Liberty | lat 30.1247, lon -95.535
+43. Champions Golf Club | Houston | 44 mi from Liberty | lat 29.9844, lon -95.5282
+44. Woodlands Country Club - Palmer Course |  | 44 mi from Liberty | lat 30.1903, lon -95.5198
+45. Heron Lakes Golf Course |  | 45 mi from Liberty | lat 29.9348, lon -95.5405

@@ -1,0 +1,95 @@
+{
+ "n": 119,
+ "listed_name": "The National Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": null,
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6946,
+     "rating": 73.5,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6604,
+     "rating": 71.9,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6177,
+     "rating": 69.8,
+     "slope": 124,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5663,
+     "rating": 67.3,
+     "slope": 116,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5663,
+     "rating": 72.8,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Yellow",
+     "gender": "F",
+     "yards": 5267,
+     "rating": 70.7,
+     "slope": 122,
+     "yds": null
+    }
+   ],
+   "name": "The National Golf Club of Louisiana",
+   "place": "Westlake, LA",
+   "access": "semi-private",
+   "holes": 18,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/25907-the-national-golf-club-of-louisiana/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/b166d1c0-86ac-11e4-8c28-020000005b00/the-national-golf-club-of-louisiana",
+    "https://www.hole19golf.com/courses/national-golf-club-of-louisiana"
+   ],
+   "par_check": "GolfPass, 18Birdies and Hole19 hole pars identical (36+36=72); GolfLink has the same 18 pars with front/back nines swapped, so it was outvoted 3 to 1",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Dave Bennett design, 2009, 1400 National Dr, Westlake, LA (Louisiana). Yardages omitted because GolfLink's hole yardages sit in the opposite nine order from the other three sources. Hole 1 is par 4 (404 yds black per Hole19)."
+}

@@ -1,0 +1,171 @@
+{
+ "n": 93,
+ "listed_name": "High Meadow Ranch Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "High Meadow Ranch Golf Club",
+   "place": "Magnolia, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Medal",
+     "gender": "M",
+     "yards": 7370,
+     "rating": 75.1,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6839,
+     "rating": 72.9,
+     "slope": 130,
+     "yds": [
+      356,
+      522,
+      401,
+      544,
+      189,
+      350,
+      401,
+      455,
+      212,
+      499,
+      165,
+      370,
+      496,
+      420,
+      438,
+      182,
+      424,
+      415
+     ]
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 6258,
+     "rating": 70.0,
+     "slope": 121,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5614,
+     "rating": 67.4,
+     "slope": 113,
+     "yds": [
+      289,
+      467,
+      329,
+      464,
+      135,
+      277,
+      322,
+      355,
+      162,
+      403,
+      128,
+      298,
+      450,
+      354,
+      339,
+      143,
+      360,
+      339
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5614,
+     "rating": 73.0,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "Maroon",
+     "gender": "F",
+     "yards": 4965,
+     "rating": 64.5,
+     "slope": 108,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    13,
+    9,
+    3,
+    7,
+    17,
+    15,
+    5,
+    1,
+    11,
+    8,
+    18,
+    12,
+    14,
+    10,
+    2,
+    16,
+    4,
+    6
+   ],
+   "hcp_women": [
+    11,
+    7,
+    1,
+    9,
+    15,
+    13,
+    5,
+    3,
+    17,
+    10,
+    16,
+    12,
+    6,
+    4,
+    14,
+    18,
+    8,
+    2
+   ],
+   "sources": [
+    "https://www.golfpass.com/travel-advisor/courses/16188-high-meadow-ranch-golf-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/high-meadow-ranch-golf-club",
+    "https://api.opengolfapi.org/v1/courses/a12c0524-916a-496c-93c4-7ec34206e487/holes"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars (and men's hole handicaps); total 72 = published par 72.",
+   "confidence": "high"
+  }
+ ],
+ "notes": ""
+}

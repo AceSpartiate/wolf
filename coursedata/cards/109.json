@@ -1,0 +1,101 @@
+{
+ "n": 109,
+ "listed_name": "Waller Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": [
+    11,
+    1,
+    5,
+    15,
+    7,
+    3,
+    9,
+    17,
+    13
+   ],
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3114,
+     "rating": 68.2,
+     "slope": 113,
+     "yds": [
+      535,
+      397,
+      394,
+      114,
+      370,
+      223,
+      389,
+      163,
+      529
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 2995,
+     "rating": 66.6,
+     "slope": 108,
+     "yds": [
+      513,
+      379,
+      381,
+      107,
+      353,
+      207,
+      378,
+      148,
+      529
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2349,
+     "rating": 66.7,
+     "slope": 107,
+     "yds": [
+      384,
+      280,
+      297,
+      88,
+      298,
+      152,
+      293,
+      134,
+      423
+     ]
+    }
+   ],
+   "name": "Waller Country Club (Estates)",
+   "place": "Waller, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    5
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3382-waller-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/waller-country-club"
+   ],
+   "par_check": "GolfPass 9-hole card par 35; Hole19 lists the same nine twice (18 holes par 70) with identical pars",
+   "confidence": "high"
+  }
+ ],
+ "notes": "True 9-hole course (15357 Penick Rd), par 35; play it twice for 18 (par 70). GolfPass scorecard tee labels (Blue/White/Red) differ from its tee table (Black/Blue/Red); names above follow the tee table by matching yardage totals. Rating/slope figures are as listed for the 9 holes; operating status for 2026 not confirmed (call 936-931-3335)."
+}

@@ -1,0 +1,15 @@
+91. Quail Valley Golf Course |  | 56 mi from Liberty | lat 29.5774, lon -95.5477
+92. Quail Valley La Quinta Course | Missouri City | 56 mi from Liberty | lat 29.5719, lon -95.5419
+93. High Meadow Ranch Golf Club | Magnolia | 57 mi from Liberty | lat 30.1615, lon -95.7352
+94. Riverbend Country Club | Sugar Land | 57 mi from Liberty | lat 29.6113, lon -95.5892
+95. Sugar Creek Country Club | Sugar Land | 57 mi from Liberty | lat 29.6152, lon -95.5984
+96. Sienna Golf Club | Missouri City | 59 mi from Liberty | lat 29.4938, lon -95.5266
+97. Sweetwater Country Club | Sugar Land | 59 mi from Liberty | lat 29.5709, lon -95.6132
+98. Shadow Hawk Golf Club and Black Hawk Country Club |  | 61 mi from Liberty | lat 29.637, lon -95.6895
+99. Willow Fork Country Club | Katy | 61 mi from Liberty | lat 29.7337, lon -95.7452
+100. Bluejack National Golf Club |  | 62 mi from Liberty | lat 30.3138, lon -95.7903
+101. Houston Oaks Country Club - Oaks Course |  | 62 mi from Liberty | lat 30.1008, lon -95.8355
+102. Sunset Grove Country Club | Orange | 62 mi from Liberty | lat 30.1152, lon -93.7604
+103. The Golf Club at Cinco Ranch | Katy | 62 mi from Liberty | lat 29.7478, lon -95.7616
+104. Austin Bayou Golf Course | Danbury | 63 mi from Liberty | lat 29.2927, lon -95.3604
+105. Greatwood Golf Club | Sugar Land | 63 mi from Liberty | lat 29.5543, lon -95.6775

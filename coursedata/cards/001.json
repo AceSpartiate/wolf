@@ -1,0 +1,53 @@
+{
+ "n": 1,
+ "listed_name": "Magnolia Ridge Country Club (private, 9) | Liberty",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Liberty Municipal Golf Course (formerly Magnolia Ridge Country Club)",
+   "place": "Liberty, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": null,
+   "par": null,
+   "tees": [
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3245,
+     "rating": 36.0,
+     "slope": 108,
+     "yds": null
+    },
+    {
+     "name": "Senior",
+     "gender": "M",
+     "yards": 2742,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2675,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3102-liberty-golf-course/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/liberty/magnolia-ridge-country-club",
+    "https://hole19golf.com/texas/liberty-municipal-golf-course",
+    "https://bluebonnetnews.com/2023/05/15/liberty-golf-course-celebrates-grand-opening/"
+   ],
+   "par_check": "NOT VERIFIED: GolfPass hole pars 4,4,3,4,4,5,3,4,5 (=36) conflict with GolfLink 4,4,3,5,3,4,5,4,5 (=37, though GolfLink's own header says par 36); Hole19 front 9 matches GolfLink (37). Yardages also differ between the two cards (GolfPass 3314 vs GolfLink 3273 blue). City-owned, $2.88M renovation reopened May 2023 (USGA rating 72.4 reported, suggesting a different layout than the old 9). Left null rather than guess.",
+   "confidence": "low"
+  }
+ ],
+ "notes": "Same facility as the OSM 'Magnolia Ridge Country Club' (city of Liberty bought it 2018, reopened 2023 as Liberty Municipal, 100 Country Club Rd). Candidate par sets: A (GolfPass) [4,4,3,4,4,5,3,4,5]; B (GolfLink+Hole19) [4,4,3,5,3,4,5,4,5]. Needs a call to the pro shop (936-336-3551) or the physical card."
+}

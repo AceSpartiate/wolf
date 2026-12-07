@@ -1,0 +1,74 @@
+{
+ "n": 81,
+ "listed_name": "Cypress Lakes Golf Club",
+ "status": "closed",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Cypress Lakes Golf Club",
+   "place": "Cypress, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4,
+    5,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 7024,
+     "rating": 72.6,
+     "slope": 126,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    17,
+    5,
+    1,
+    9,
+    3,
+    15,
+    13,
+    7,
+    11,
+    6,
+    16,
+    12,
+    14,
+    8,
+    4,
+    10,
+    18,
+    2
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/15474-cypress-lakes-golf-club/scorecard-and-layout",
+    "https://houstongolfreport.blogspot.com/2025/07/cypress-lakes-golf-club-officially.html",
+    "https://greenskeeper.org/texas/Houston/cypress_lakes_golf_course_houston/scorecard.cfm"
+   ],
+   "par_check": "GolfPass, Greenskeeper and OpenGolfAPI pars agree; 36+36=72 (kept for the record only)",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Closed: GolfPass editor's note 'closed for business 06/2025'; Houston Golf Report blog says final rounds July 6, 2025 and land sold to developers. Snippet-level evidence only (blog page not opened)."
+}

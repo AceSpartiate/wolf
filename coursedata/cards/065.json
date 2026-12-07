@@ -1,0 +1,238 @@
+{
+ "n": 65,
+ "listed_name": "Woodforest Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Woodforest Golf Club - Front",
+   "place": "Montgomery, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Woodforest Golf Club",
+   "par": [
+    4,
+    3,
+    5,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3283,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3136,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 2987,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2561,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    17,
+    9,
+    5,
+    3,
+    7,
+    1,
+    13,
+    15
+   ],
+   "hcp_women": [
+    12,
+    18,
+    10,
+    6,
+    4,
+    8,
+    2,
+    14,
+    16
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/22757-woodforest-golf-club-front-course/scorecard-and-layout"
+   ],
+   "par_check": "GolfPass single scorecard; nine holes total 36 = listed par 36. No second source found for Front nine (Hole19 gives only Back and West).",
+   "confidence": "medium"
+  },
+  {
+   "name": "Woodforest Golf Club - Back",
+   "place": "Montgomery, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Woodforest Golf Club",
+   "par": [
+    5,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3551,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3380,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3210,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2732,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    9,
+    11,
+    5,
+    3,
+    15,
+    13,
+    17,
+    1,
+    7
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22758-woodforest-golf-club-back-course/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/woodforest-golf-club"
+   ],
+   "par_check": "GolfPass Back nine and Hole19 Back-West card agree hole by hole; total 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Woodforest Golf Club - West",
+   "place": "Montgomery, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": "Woodforest Golf Club",
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3402,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 3252,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3098,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2517,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    1,
+    13,
+    17,
+    5,
+    15,
+    7,
+    9,
+    11,
+    3
+   ],
+   "hcp_women": [
+    2,
+    14,
+    18,
+    6,
+    16,
+    8,
+    10,
+    12,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/22759-woodforest-golf-club-west-course/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/woodforest-golf-club"
+   ],
+   "par_check": "GolfPass West nine and Hole19 Back-West card (holes 10-18) agree hole by hole; total 35",
+   "confidence": "high"
+  }
+ ],
+ "notes": "27 holes, three nines (Front 36, Back 36, West 35). Hole19 describes it as open for daily-fee play since 2001 (Back-West combo = par 71); GolfPass labels it private, so access is uncertain. Pairings seen: Back/West listed by Hole19; others by combination are possible. Course ratings/slopes are N/A on GolfPass; scorecard yardages use different tee names so per-hole yds left null. Elkington design, Fish Creek (Montgomery)."
+}

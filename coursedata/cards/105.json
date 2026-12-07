@@ -1,0 +1,135 @@
+{
+ "n": 105,
+ "listed_name": "Greatwood Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Greatwood Golf Club",
+   "place": "Sugar Land, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 6836,
+     "rating": 72.3,
+     "slope": 138,
+     "yds": [
+      360,
+      362,
+      401,
+      197,
+      434,
+      533,
+      214,
+      396,
+      564,
+      418,
+      362,
+      206,
+      389,
+      487,
+      153,
+      390,
+      387,
+      576
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6388,
+     "rating": 70.4,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6009,
+     "rating": 68.8,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5220,
+     "rating": 70.0,
+     "slope": 125,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    15,
+    17,
+    5,
+    3,
+    1,
+    13,
+    7,
+    11,
+    9,
+    2,
+    10,
+    4,
+    12,
+    14,
+    18,
+    8,
+    16,
+    6
+   ],
+   "hcp_women": [
+    11,
+    13,
+    5,
+    15,
+    1,
+    7,
+    17,
+    9,
+    3,
+    2,
+    14,
+    16,
+    12,
+    4,
+    18,
+    10,
+    8,
+    6
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3345-greatwood-golf-club/scorecard-and-layout",
+    "https://www.greenskeeper.org/texas/Houston/greatwood_golf_club_houston/scorecard.cfm"
+   ],
+   "par_check": "GolfPass and greenskeeper.org agree on all 18 pars; 72 = published par.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Black slope shown as 1308 on GolfPass (typo); 138 per greenskeeper.org. Hole handicaps per GolfPass (greenskeeper lists a single set that differs)."
+}

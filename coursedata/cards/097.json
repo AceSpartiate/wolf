@@ -1,0 +1,256 @@
+{
+ "n": 97,
+ "listed_name": "Sweetwater Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Sweetwater CC - Cypress Course",
+   "place": "Sugar Land, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    5,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6728,
+     "rating": 73.9,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6288,
+     "rating": 72.0,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 5834,
+     "rating": 69.8,
+     "slope": 125,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 5834,
+     "rating": 74.7,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5323,
+     "rating": 67.2,
+     "slope": 115,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5323,
+     "rating": 72.8,
+     "slope": 130,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    7,
+    13,
+    11,
+    15,
+    1,
+    5,
+    17,
+    3,
+    9,
+    10,
+    12,
+    4,
+    14,
+    18,
+    2,
+    16,
+    8,
+    6
+   ],
+   "hcp_women": [
+    9,
+    13,
+    3,
+    17,
+    1,
+    5,
+    15,
+    7,
+    11,
+    12,
+    8,
+    10,
+    14,
+    18,
+    6,
+    16,
+    2,
+    4
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3343-cypress-at-sweetwater-country-club/scorecard-and-layout",
+    "https://golflink.com/golf-courses/tx/sugar-land/sweetwater-country-club",
+    "https://www.hole19golf.com/courses/sweetwater-country-club-cypress"
+   ],
+   "par_check": "GolfPass and GolfLink agree hole by hole, total 71 (36+35) = published par 71. Hole19 differs only on hole 15 (par 5, total 72); GolfPass shows 437 yds from the blue tee for hole 15, consistent with a par 4.",
+   "confidence": "high"
+  },
+  {
+   "name": "Sweetwater CC - Pecan Course",
+   "place": "Sugar Land, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 7154,
+     "rating": 74.3,
+     "slope": 139,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6723,
+     "rating": 72.6,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6050,
+     "rating": 69.9,
+     "slope": 127,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 6050,
+     "rating": 75.3,
+     "slope": 133,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5545,
+     "rating": 67.7,
+     "slope": 117,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5545,
+     "rating": 72.5,
+     "slope": 121,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    7,
+    17,
+    11,
+    15,
+    5,
+    1,
+    13,
+    9,
+    3,
+    8,
+    6,
+    14,
+    16,
+    10,
+    18,
+    12,
+    4,
+    2
+   ],
+   "hcp_women": [
+    15,
+    9,
+    3,
+    13,
+    5,
+    1,
+    17,
+    7,
+    11,
+    8,
+    2,
+    12,
+    16,
+    14,
+    4,
+    18,
+    10,
+    6
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3348-pecan-at-sweetwater-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/sweetwater-country-club-pecan"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars and men's handicaps; 72 = published par.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Two 18-hole courses. OpenGolfAPI data for Sweetwater is inconsistent (one record all 5s, one a different 71) and was ignored."
+}

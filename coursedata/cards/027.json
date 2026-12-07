@@ -1,0 +1,141 @@
+{
+ "n": 27,
+ "listed_name": "Bayou Din Golf Club (27 holes)",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Bayou Din Golf Club - Front nine",
+   "place": "Beaumont, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Bayou Din Golf Club",
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3405,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      510,
+      167,
+      378,
+      440,
+      371,
+      448,
+      176,
+      500,
+      415
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3131,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      484,
+      156,
+      358,
+      420,
+      351,
+      373,
+      153,
+      495,
+      341
+     ]
+    }
+   ],
+   "hcp_men": [
+    15,
+    13,
+    11,
+    3,
+    9,
+    5,
+    7,
+    1,
+    17
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2771-bayou-din-golf-club-front-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8af0c7d0-86ac-11e4-8c28-020000005b00/bayou-din-golf-club",
+    "https://www.hole19golf.com/courses/bayou-din-golf-club-front-back"
+   ],
+   "par_check": "GolfPass, 18Birdies, Hole19 agree; 36",
+   "confidence": "high"
+  },
+  {
+   "name": "Bayou Din Golf Club - Back nine",
+   "place": "Beaumont, TX",
+   "access": "public",
+   "holes": 9,
+   "nines_club": "Bayou Din Golf Club",
+   "par": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 2880,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      400,
+      150,
+      322,
+      454,
+      420,
+      374,
+      287,
+      175,
+      298
+     ]
+    }
+   ],
+   "hcp_men": [
+    4,
+    14,
+    6,
+    16,
+    2,
+    8,
+    12,
+    10,
+    18
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2771-bayou-din-golf-club-front-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8af0c7d0-86ac-11e4-8c28-020000005b00/bayou-din-golf-club",
+    "https://www.hole19golf.com/courses/bayou-din-golf-club-front-back"
+   ],
+   "par_check": "GolfPass, 18Birdies, Hole19 agree; 35",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Normal 18 = Front + Back: par 71 (Blue 6285 yds). The Links 9 (third nine) is not listed: owner kept that land for development when the 18 reopened in Nov 2016 (Port Arthur News), so its status is unverified (Hole19 has one gold-tee card 4,4,3,4,5,4,5,3,4 = 36, not used). 8537 Labelle Rd; 18 holes reopened under new owner/Aquila Golf after planned Nov 2016 closure; listings show it operating."
+}

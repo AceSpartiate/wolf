@@ -1,0 +1,153 @@
+{
+ "n": 79,
+ "listed_name": "Lakeview Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "April Sound Country Club - White/Blue (Championship)",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6374,
+     "rating": 69.5,
+     "slope": 112,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5807,
+     "rating": 67.7,
+     "slope": 110,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5333,
+     "rating": 71.6,
+     "slope": 124,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    17,
+    7,
+    13,
+    15,
+    9,
+    3,
+    11,
+    1,
+    5,
+    10,
+    14,
+    6,
+    16,
+    12,
+    4,
+    18,
+    2,
+    8
+   ],
+   "hcp_women": [
+    15,
+    9,
+    13,
+    17,
+    7,
+    11,
+    5,
+    1,
+    3,
+    8,
+    12,
+    2,
+    18,
+    4,
+    14,
+    16,
+    6,
+    10
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3182-white-and-blue-at-april-sound-country-club/scorecard-and-layout",
+    "https://int.invitedclubs.com/clubs/april-sound-country-club/golf/course"
+   ],
+   "par_check": "GolfPass and the club's Invited Clubs page agree hole by hole; 35+36=71; back nine also equals the club's Blue Nine page",
+   "confidence": "high"
+  },
+  {
+   "name": "April Sound Country Club - Executive (Red Nine)",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 9,
+   "nines_club": null,
+   "par": [
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Tee 1",
+     "gender": "M",
+     "yards": 2357,
+     "rating": null,
+     "slope": null,
+     "yds": [
+      383,
+      160,
+      319,
+      159,
+      352,
+      155,
+      360,
+      185,
+      284
+     ]
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.invitedclubs.com/clubs/april-sound-country-club/golf/executive-course"
+   ],
+   "par_check": "Club's own course page lists these pars, sum 32 = its listed par 32",
+   "confidence": "high"
+  }
+ ],
+ "notes": "No source names a 'Lakeview Course' at April Sound; the OSM polygon (aprilsound.com website) is April Sound CC, and a GolfPass blurb calls its main course 'the Lakeview Course'. Treat as the April Sound main 18 (White/Blue) plus the 9-hole executive. Tee yards omitted: tee-table lengths conflict with card sums (6374 vs 6282 Blue)."
+}

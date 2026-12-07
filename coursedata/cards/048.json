@@ -1,0 +1,152 @@
+{
+ "n": 48,
+ "listed_name": "Tom Fazio Championship Course at Carlton Woods",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Club at Carlton Woods - Fazio Course",
+   "place": "The Woodlands, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Fazio",
+     "gender": "M",
+     "yards": 7358,
+     "rating": 76.4,
+     "slope": 145,
+     "yds": [
+      429,
+      583,
+      380,
+      623,
+      458,
+      168,
+      307,
+      426,
+      229,
+      430,
+      585,
+      366,
+      438,
+      188,
+      506,
+      207,
+      590,
+      445
+     ]
+    },
+    {
+     "name": "Member",
+     "gender": "M",
+     "yards": 6806,
+     "rating": 73.9,
+     "slope": 139,
+     "yds": null
+    },
+    {
+     "name": "Chairman",
+     "gender": "M",
+     "yards": 6562,
+     "rating": 72.6,
+     "slope": 138,
+     "yds": null
+    },
+    {
+     "name": "Middle",
+     "gender": "M",
+     "yards": 6345,
+     "rating": 71.8,
+     "slope": 137,
+     "yds": null
+    },
+    {
+     "name": "Middle",
+     "gender": "F",
+     "yards": 6345,
+     "rating": 77.8,
+     "slope": 150,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "F",
+     "yards": 5078,
+     "rating": 71.1,
+     "slope": 125,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    9,
+    1,
+    13,
+    5,
+    3,
+    17,
+    11,
+    7,
+    15,
+    10,
+    12,
+    14,
+    2,
+    18,
+    4,
+    16,
+    6,
+    8
+   ],
+   "hcp_women": [
+    7,
+    1,
+    11,
+    3,
+    5,
+    15,
+    9,
+    13,
+    17,
+    8,
+    4,
+    10,
+    2,
+    16,
+    12,
+    18,
+    6,
+    14
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/22810-the-club-at-carlton-woods-fazio-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8c3d4500-86ac-11e4-8c28-020000005b00/the-club-at-carlton-woods",
+    "https://www.golfingrecord.com/golf-scorecard/048848c0-16b7-4a7d-a971-d55a6260f753"
+   ],
+   "par_check": "GolfPass, 18Birdies and GolfingRecord agree hole by hole; 36+36=72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Private club. Hole yardages are the 7,358 Fazio tee (GolfingRecord); GolfPass shows a slightly different 7,274 set."
+}

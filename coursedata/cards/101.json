@@ -1,0 +1,159 @@
+{
+ "n": 101,
+ "listed_name": "Houston Oaks Country Club - Oaks Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Houston Oaks Country Club - Oaks Course",
+   "place": "Hockley, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    5,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    5,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Championship",
+     "gender": "M",
+     "yards": 7007,
+     "rating": 74.0,
+     "slope": 135,
+     "yds": [
+      381,
+      443,
+      373,
+      580,
+      145,
+      472,
+      229,
+      537,
+      207,
+      397,
+      521,
+      430,
+      230,
+      451,
+      204,
+      558,
+      420,
+      429
+     ]
+    },
+    {
+     "name": "Oaks",
+     "gender": "M",
+     "yards": 6623,
+     "rating": 72.3,
+     "slope": 131,
+     "yds": null
+    },
+    {
+     "name": "Combo",
+     "gender": "M",
+     "yards": 6437,
+     "rating": 71.3,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "Member",
+     "gender": "M",
+     "yards": 6249,
+     "rating": 70.6,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "M",
+     "yards": 5221,
+     "rating": 66.0,
+     "slope": 114,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "F",
+     "yards": 5221,
+     "rating": 70.5,
+     "slope": 120,
+     "yds": null
+    },
+    {
+     "name": "Wee",
+     "gender": "F",
+     "yards": 4339,
+     "rating": 65.6,
+     "slope": 110,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    9,
+    3,
+    11,
+    5,
+    13,
+    7,
+    17,
+    1,
+    15,
+    8,
+    4,
+    14,
+    16,
+    12,
+    18,
+    2,
+    6,
+    10
+   ],
+   "hcp_women": [
+    17,
+    7,
+    9,
+    1,
+    13,
+    5,
+    11,
+    3,
+    15,
+    16,
+    14,
+    18,
+    10,
+    4,
+    12,
+    2,
+    6,
+    8
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3002-houston-oaks-country-club-family-sports-retreat-oaks-course/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/houston-oaks-country-club-championship"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars and men's handicaps; total 71 (35+36) = published par 71.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "A separate 9-hole Family Nine (par 29) and a First Tee course share the property; not included. Scorecard yardage columns on GolfPass do not map cleanly to the rating-table tee names."
+}

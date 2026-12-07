@@ -1,0 +1,125 @@
+{
+ "n": 58,
+ "listed_name": "Links at West Fork Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Links at West Fork",
+   "place": "Conroe, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6908,
+     "rating": 73.1,
+     "slope": 135,
+     "yds": [
+      403,
+      429,
+      180,
+      342,
+      504,
+      416,
+      364,
+      197,
+      565,
+      387,
+      432,
+      533,
+      394,
+      200,
+      422,
+      408,
+      177,
+      555
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6367,
+     "rating": 70.6,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5650,
+     "rating": 67.4,
+     "slope": 116,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5650,
+     "rating": 72.5,
+     "slope": 126,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 4962,
+     "rating": 68.9,
+     "slope": 114,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    7,
+    17,
+    13,
+    5,
+    1,
+    9,
+    15,
+    3,
+    18,
+    8,
+    6,
+    14,
+    12,
+    2,
+    10,
+    16,
+    4
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/22676-the-links-at-west-fork/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b285290-86ac-11e4-8c28-020000005b00/west-fork-golf-and-country-club",
+    "https://hole19golf.com/courses/west-fork-golf-club"
+   ],
+   "par_check": "GolfPass, 18Birdies and Hole19 pars identical; 36+36=72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "1 Golf Ridge Dr (formerly West Fork G&CC). A GolfingRecord card has different pars on 4 holes but uses sequential fake stroke indexes; disregarded. Tee ratings from GolfPass; women's Blue/Red slopes vary by site."
+}

@@ -1,0 +1,45 @@
+{
+ "n": 33,
+ "listed_name": "Panther Trail",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Golf Trails of The Woodlands - Panther Trail Course (formerly the North Course)",
+   "place": "The Woodlands, TX",
+   "access": "semi-private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    5,
+    3,
+    4
+   ],
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/12752-the-golf-trails-of-the-woodlands-panther-trail-course/scorecard-and-layout",
+    "https://hole19golf.com/texas/the-golf-trails-of-the-woodlands-panther"
+   ],
+   "par_check": "GolfPass and Hole19 (Woodlands CC North) agree on all 18 pars; 36+36=72 = published par 72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Yardages differ between GolfPass scorecard (Black 7008) and Hole19 (Blue 6018) and the GolfPass tee table lengths do not match its own card, so tees/yards/handicaps left out. GolfPass tee table: Black 7044 73.6/130, Gold 6606 71.5/125, Blue 6201 69.3/118, White 5614 67.0/113, Green (W) 4896 69.1/117 (unreconciled). Identity as former North Course taken from search results (Where2Golf, a review). Access not verified."
+}

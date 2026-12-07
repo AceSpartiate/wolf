@@ -1,0 +1,271 @@
+{
+ "n": 98,
+ "listed_name": "Shadow Hawk Golf Club and Black Hawk Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Shadow Hawk Golf Club",
+   "place": "Richmond, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Hawk",
+     "gender": "M",
+     "yards": 7207,
+     "rating": 74.8,
+     "slope": 141,
+     "yds": [
+      560,
+      348,
+      488,
+      225,
+      441,
+      371,
+      170,
+      459,
+      565,
+      429,
+      216,
+      425,
+      369,
+      562,
+      410,
+      460,
+      169,
+      540
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6803,
+     "rating": 72.9,
+     "slope": 138,
+     "yds": null
+    },
+    {
+     "name": "Silver",
+     "gender": "M",
+     "yards": 6472,
+     "rating": 71.4,
+     "slope": 136,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6073,
+     "rating": 69.9,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 6073,
+     "rating": 75.8,
+     "slope": 137,
+     "yds": null
+    },
+    {
+     "name": "Bronze",
+     "gender": "M",
+     "yards": 5544,
+     "rating": 67.5,
+     "slope": 124,
+     "yds": null
+    },
+    {
+     "name": "Bronze",
+     "gender": "F",
+     "yards": 5544,
+     "rating": 72.6,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "F",
+     "yards": 5182,
+     "rating": 70.4,
+     "slope": 122,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    7,
+    17,
+    1,
+    9,
+    5,
+    15,
+    13,
+    3,
+    11,
+    6,
+    16,
+    10,
+    14,
+    4,
+    12,
+    2,
+    18,
+    8
+   ],
+   "hcp_women": [
+    7,
+    11,
+    1,
+    17,
+    5,
+    13,
+    15,
+    3,
+    9,
+    4,
+    18,
+    12,
+    14,
+    8,
+    10,
+    2,
+    16,
+    6
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3263-shadow-hawk-golf-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/shadow-hawk-golf-club"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars and men's handicaps; 72 = published par.",
+   "confidence": "high"
+  },
+  {
+   "name": "Black Hawk Country Club",
+   "place": "Richmond, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 7110,
+     "rating": 74.3,
+     "slope": 133,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6846,
+     "rating": 73.1,
+     "slope": 131,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6401,
+     "rating": 71.0,
+     "slope": 127,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6038,
+     "rating": 69.4,
+     "slope": 120,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 6038,
+     "rating": 75.3,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "F",
+     "yards": 5375,
+     "rating": 71.5,
+     "slope": 123,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    13,
+    3,
+    5,
+    17,
+    1,
+    15,
+    9,
+    11,
+    7,
+    16,
+    4,
+    2,
+    8,
+    14,
+    18,
+    10,
+    12,
+    6
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.hole19golf.com/courses/black-hawk-country-club",
+    "https://www.golfpass.com/courses/22798-black-hawk-country-club/scorecard-and-layout"
+   ],
+   "par_check": "Hole19 gives all 18 pars (36+36=72); GolfPass confirms par 3s are holes 4,8,15,17 and par 5s are holes 2,5,12,16 and each nine is 36, which fully determines the card. Handicaps are Hole19 only.",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Two separate Rees Jones clubs lumped into one OSM entry (Shadow Hawk, 4100 Shadow Hawk Dr; Black Hawk CC, 12610 FM 1464; both Richmond). Both private per most sources (GolfPass calls Black Hawk public; unverified)."
+}

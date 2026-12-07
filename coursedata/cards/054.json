@@ -1,0 +1,152 @@
+{
+ "n": 54,
+ "listed_name": "Jack Nicklaus Signature Golf Course at Carlton Woods",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "The Club at Carlton Woods - Nicklaus Course",
+   "place": "The Woodlands, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Nicklaus",
+     "gender": "M",
+     "yards": 7402,
+     "rating": 76.6,
+     "slope": 143,
+     "yds": [
+      412,
+      468,
+      186,
+      538,
+      436,
+      378,
+      214,
+      578,
+      455,
+      427,
+      459,
+      192,
+      578,
+      440,
+      455,
+      416,
+      222,
+      548
+     ]
+    },
+    {
+     "name": "Member",
+     "gender": "M",
+     "yards": 6959,
+     "rating": 74.5,
+     "slope": 139,
+     "yds": null
+    },
+    {
+     "name": "Chairman",
+     "gender": "M",
+     "yards": 6558,
+     "rating": 73.2,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "Middle",
+     "gender": "M",
+     "yards": 6273,
+     "rating": 71.6,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Middle",
+     "gender": "F",
+     "yards": 6273,
+     "rating": 78.0,
+     "slope": 142,
+     "yds": null
+    },
+    {
+     "name": "Forward",
+     "gender": "F",
+     "yards": 5496,
+     "rating": 73.1,
+     "slope": 131,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    7,
+    1,
+    17,
+    11,
+    3,
+    15,
+    13,
+    9,
+    5,
+    2,
+    4,
+    18,
+    16,
+    8,
+    6,
+    12,
+    10,
+    14
+   ],
+   "hcp_women": [
+    13,
+    3,
+    17,
+    5,
+    9,
+    15,
+    11,
+    1,
+    7,
+    6,
+    12,
+    18,
+    4,
+    10,
+    8,
+    14,
+    16,
+    2
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/22812-the-club-at-carlton-woods-nicklaus-course/scorecard-and-layout",
+    "https://www.golfingrecord.com/golf-scorecard/f93da54e-84e5-4d74-97fa-98202c4d7521",
+    "https://www.golfingrecord.com/golf-scorecard/25fd48d0-2259-416b-9fca-53cd926da403"
+   ],
+   "par_check": "GolfPass par/handicap table equals GolfingRecord Nicklaus card; 36+36=72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Private. GolfingRecord also has a card titled 'Fazio Course - Nicklaus' (0f28d9a4...) which is actually this Nicklaus course, not the Fazio."
+}

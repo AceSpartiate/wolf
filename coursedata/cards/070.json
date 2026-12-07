@@ -1,0 +1,151 @@
+{
+ "n": 70,
+ "listed_name": "Tom Lehman Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Chambers Creek Golf Course (Lehman Park)",
+   "place": "Willis, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": null,
+   "par": [
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3439,
+     "rating": 36.05,
+     "slope": 130,
+     "yds": [
+      516,
+      175,
+      334,
+      447,
+      167,
+      398,
+      494,
+      338,
+      570
+     ]
+    },
+    {
+     "name": "Black",
+     "gender": "F",
+     "yards": 3439,
+     "rating": 38.85,
+     "slope": 135,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3082,
+     "rating": 34.35,
+     "slope": 125,
+     "yds": [
+      450,
+      155,
+      302,
+      419,
+      131,
+      354,
+      462,
+      314,
+      495
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "F",
+     "yards": 3082,
+     "rating": 36.1,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 2745,
+     "rating": 33.5,
+     "slope": 109,
+     "yds": [
+      388,
+      133,
+      284,
+      379,
+      113,
+      306,
+      410,
+      280,
+      452
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 2745,
+     "rating": 37.1,
+     "slope": 128,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 2294,
+     "rating": 31.4,
+     "slope": 101,
+     "yds": [
+      306,
+      117,
+      241,
+      324,
+      101,
+      260,
+      325,
+      228,
+      392
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2294,
+     "rating": 33.05,
+     "slope": 105,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/43770-chambers-creek-golf-course/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/lehman-park-golf-course-at-chambers-creek"
+   ],
+   "par_check": "GolfPass scorecard (36) and Hole19 card give identical pars on all 9 holes",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Identity inferred, not confirmed: 'Tom Lehman Golf Course' = Chambers Creek Lehman Park, Willis (Tom Lehman design, opened 2023; GolfLink says designed by Lehman). Coordinates fit Willis. Access disagrees: GolfPass semi-private, GolfLink private. GolfLink says par 27, which conflicts with both hole cards (36 = holes add up), so it was ignored. Stymie.golf lists an 18-hole 'Tom Lehman Golf Course' in Panorama Village that I could not verify. Hole handicap list (odd numbers) is as published."
+}

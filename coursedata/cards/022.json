@@ -1,0 +1,27 @@
+{
+ "n": 22,
+ "listed_name": "Belle Oaks Golf Club",
+ "status": "closed",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Belle Oaks Golf Club",
+   "place": "Beaumont, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": null,
+   "tees": [],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://panews.com/?p=30082",
+    "https://www.golfpass.com/travel-advisor/courses/2770-belle-oaks-golf-club/scorecard-and-layout",
+    "https://www.localgreenfees.com/beaumont/belle-oaks-golf-club/"
+   ],
+   "par_check": "closed - no scorecard taken (hole pars of listed cards conflict: GolfPass/GolfLink sum 71, Hole19 differs on hole 2)",
+   "confidence": "low"
+  }
+ ],
+ "notes": "Closed. Port Arthur News (Oct 2016) lists Belle Oaks (formerly Port Arthur Country Club) among courses closed since Hurricane Ike; GolfPass says closed for business 2016; MapQuest/LocalGreenFees say permanently closed. Some aggregators still list it as open (stale)."
+}

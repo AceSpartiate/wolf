@@ -1,0 +1,17 @@
+106. The Club at Falcon Point | Katy | 63 mi from Liberty | lat 29.7663, lon -95.7954
+107. Meadowbrook Farms Golf Club | Katy | 64 mi from Liberty | lat 29.711, lon -95.7911
+108. Raven Nest Golf Club | Huntsville | 64 mi from Liberty | lat 30.6996, lon -95.5648
+109. Waller Country Club |  | 68 mi from Liberty | lat 30.0006, lon -95.9329
+110. Bluebonnet Country Golf Course | Navasota | 72 mi from Liberty | lat 30.4155, lon -95.9324
+111. Weston Lakes Country Club |  | 73 mi from Liberty | lat 29.6691, lon -95.9344
+112. River Ridge Golf Club |  | 77 mi from Liberty | lat 29.7556, lon -96.0362
+113. The Wilderness Golf Course |  | 81 mi from Liberty | lat 29.0437, lon -95.4839
+114. Pecan Lakes Golf Course |  | 82 mi from Liberty | lat 30.3644, lon -96.1176
+115. Freeport Municipal Golf Course | Freeport | 83 mi from Liberty | lat 28.9736, lon -95.3953
+116. Frasch Golf Course | Sulphur | 85 mi from Liberty | lat 30.231, lon -93.3893
+117. Gray Plantation Golf Course | Lake Charles | 90 mi from Liberty | lat 30.1442, lon -93.3
+118. The Country Club at Golden Nugget | Lake Charles, LA | 92 mi from Liberty | lat 30.2009, lon -93.2667
+119. The National Golf Club | Westlake | 92 mi from Liberty | lat 30.2743, lon -93.2667
+120. Contraband Bayou Golf Club at L'Auberge Du Lac | Lake Charles | 93 mi from Liberty | lat 30.2036, lon -93.255
+121. Mallard Cove Golf Course | Lake Charles | 98 mi from Liberty | lat 30.2073, lon -93.156
+122. Lufkin Golf Club | Lufkin | 90 mi from Liberty | lat 31.3641, lon -94.7293

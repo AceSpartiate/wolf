@@ -1,0 +1,138 @@
+{
+ "n": 51,
+ "listed_name": "Conroe Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Conroe Country Club",
+   "place": "Conroe, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": null,
+   "par": [
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 3286,
+     "rating": 35.9,
+     "slope": 132,
+     "yds": [
+      485,
+      418,
+      182,
+      381,
+      380,
+      359,
+      369,
+      203,
+      509
+     ]
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3142,
+     "rating": 35.4,
+     "slope": 130,
+     "yds": [
+      475,
+      402,
+      164,
+      358,
+      364,
+      343,
+      357,
+      185,
+      494
+     ]
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 2970,
+     "rating": 34.7,
+     "slope": 120,
+     "yds": [
+      458,
+      386,
+      150,
+      338,
+      347,
+      317,
+      347,
+      157,
+      470
+     ]
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 2789,
+     "rating": 34.1,
+     "slope": 117,
+     "yds": [
+      442,
+      371,
+      135,
+      306,
+      338,
+      285,
+      312,
+      143,
+      457
+     ]
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2555,
+     "rating": 35.1,
+     "slope": 120,
+     "yds": [
+      435,
+      360,
+      123,
+      250,
+      294,
+      278,
+      305,
+      113,
+      397
+     ]
+    }
+   ],
+   "hcp_men": [
+    15,
+    3,
+    7,
+    5,
+    13,
+    9,
+    1,
+    11,
+    17
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/2830-conroe-country-club/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8b280470-86ac-11e4-8c28-020000005b00/conroe-country-club",
+    "https://hole19golf.com/courses/conroe-country-club"
+   ],
+   "par_check": "GolfPass, 18Birdies and Hole19 all show 5,4,3,4,4,4,4,3,5 = 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "True 9-hole course, 3051 N Loop 336 W. Some sites show an 18-hole card (par 72, 6,572 Black) that just repeats the same nine twice. Access type not verified."
+}

@@ -1,0 +1,121 @@
+{
+ "n": 62,
+ "listed_name": "Jersey Meadow Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Jersey Meadow Golf Course",
+   "place": "Houston, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    4,
+    3,
+    4,
+    3,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 6671,
+     "rating": 72.4,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6277,
+     "rating": 70.3,
+     "slope": 122,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "F",
+     "yards": 6277,
+     "rating": 75.6,
+     "slope": 123,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5640,
+     "rating": 67.5,
+     "slope": 118,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5640,
+     "rating": 72.2,
+     "slope": 118,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 4931,
+     "rating": 64.4,
+     "slope": 111,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "F",
+     "yards": 4931,
+     "rating": 68.3,
+     "slope": 116,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    11,
+    9,
+    7,
+    15,
+    3,
+    17,
+    5,
+    13,
+    1,
+    4,
+    18,
+    14,
+    8,
+    6,
+    12,
+    16,
+    2,
+    10
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3013-jersey-meadow-golf-course/scorecard-and-layout",
+    "https://www.golfadvisor.com/courses/3013-jersey-meadow-golf-course"
+   ],
+   "par_check": "GolfPass scorecard (34+36=70, listed par 70) and GolfAdvisor (hole 1 par 4, par 70, out 34 / in 36); a GolfPass review explains the change (renovation made hole 1 a par 4 and swapped original 8/9 with 17/18). GolfAdvisor and GolfPass share a data source, so not fully independent.",
+   "confidence": "medium"
+  }
+ ],
+ "notes": "OLDER cards (greenskeeper.org, golfingrecord.com, golflink) show par 71 with hole 1 a par 5 (473 yd), hole 8 a par 4 (415) and hole 17 a par 3 (186). The current GolfPass card (par 70) matches the post-renovation description. If the owner can confirm with the pro shop (713-896-0900), do so. Yardages on the GolfPass card disagree with its own tee table, so tee yds left null."
+}

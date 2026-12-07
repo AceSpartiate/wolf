@@ -1,0 +1,80 @@
+{
+ "n": 85,
+ "listed_name": "Walden on Lake Conroe",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Walden on Lake Conroe Golf & Country Club",
+   "place": "Montgomery, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    3,
+    4,
+    3,
+    4,
+    5,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6756,
+     "rating": 73.1,
+     "slope": 140,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6248,
+     "rating": 70.7,
+     "slope": 133,
+     "yds": null
+    },
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 5665,
+     "rating": 68.2,
+     "slope": 121,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 4993,
+     "rating": 70.6,
+     "slope": 124,
+     "yds": null
+    }
+   ],
+   "hcp_men": null,
+   "hcp_women": null,
+   "sources": [
+    "https://golflink.com/golf-courses/tx/montgomery/walden-golf-country-club",
+    "https://api.opengolfapi.org/v1/courses/8bf09563-bf54-40bd-9032-33769c55b74a/holes",
+    "https://18birdies.com/golf-courses/club/ce856200-6e5a-11e8-b410-0680a328ea36/walden-on-lake-conroe-golf-country-club",
+    "https://www.golfpass.com/courses/3185-walden-on-lake-conroe-golf-country-club/scorecard-and-layout"
+   ],
+   "par_check": "GolfLink and OpenGolfAPI agree on all 18; 18Birdies (search snippet) agrees on front nine; 36+36=72; holes 9-11 three straight par 5s matches descriptions",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Tee ratings from GolfPass; GolfLink shows slightly different values (Blue 73.4/143, White 70.7/131, Gold 68.4/122). Red tee is par 73 per GolfPass (not used by the app)."
+}

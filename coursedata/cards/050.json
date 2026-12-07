@@ -1,0 +1,72 @@
+{
+ "n": 50,
+ "listed_name": "Chaparral Golf Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Chaparral Golf Club",
+   "place": "Dickinson, TX",
+   "access": "semi-private",
+   "holes": 9,
+   "nines_club": null,
+   "par": [
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    5,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 3215,
+     "rating": null,
+     "slope": null,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 3072,
+     "rating": 35.2,
+     "slope": 120,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 2805,
+     "rating": 34.9,
+     "slope": 111,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    2,
+    12,
+    16,
+    7,
+    4,
+    8,
+    18,
+    10,
+    14
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://18birdies.com/golf-courses/club/8b3fab20-86ac-11e4-8c28-020000005b00/chaparral-golf-club",
+    "https://hole19golf.com/courses/chaparral-golf-club-dickinson",
+    "https://www.golfpass.com/courses/2883-chaparral-golf-club/scorecard-and-layout"
+   ],
+   "par_check": "18Birdies and Hole19 pars identical, 36; GolfPass confirms 9 holes par 36",
+   "confidence": "high"
+  }
+ ],
+ "notes": "302 Avenue J, Dickinson (nearest match to coordinates). 9 holes. Hole yardages conflict between sources (Blue 3,215 vs 2,947), so per-hole yds left null. Handicaps from Hole19 only."
+}

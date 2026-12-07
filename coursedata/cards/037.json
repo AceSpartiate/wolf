@@ -1,0 +1,92 @@
+{
+ "n": 37,
+ "listed_name": "Hermann Park Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Hermann Park Golf Course",
+   "place": "Houston, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    4,
+    3,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    4,
+    3,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Gold",
+     "gender": "M",
+     "yards": 6015,
+     "rating": 69.1,
+     "slope": 124,
+     "yds": [
+      330,
+      394,
+      152,
+      352,
+      379,
+      478,
+      163,
+      369,
+      337,
+      352,
+      411,
+      364,
+      458,
+      208,
+      376,
+      367,
+      171,
+      354
+     ]
+    }
+   ],
+   "hcp_men": [
+    3,
+    9,
+    17,
+    11,
+    5,
+    1,
+    15,
+    7,
+    13,
+    8,
+    6,
+    4,
+    2,
+    18,
+    10,
+    14,
+    16,
+    12
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3031-hermann-park-golf-course/scorecard-and-layout",
+    "https://hole19golf.com/texas/hermann-park-golf-course"
+   ],
+   "par_check": "GolfPass and Hole19 agree on all 18 pars; 35+35=70 = published par 70",
+   "confidence": "high"
+  }
+ ],
+ "notes": "STATUS WATCH: a $30M redesign (Jon Schmenk; new layout reported as 9 regular holes plus 9 par 3s) was announced Aug 2025 with closure planned Sept 2025, then paused after community pushback (KPRC, Sept 2025; KHOU/HBJ). I found no report that construction began, so marked open, but call the course before use; the pars above are the OLD layout and will change after any rebuild. Sources: https://www.click2houston.com/news/local/2025/09/01/plans-to-renovate-hermann-park-golf-course-delayed-after-community-pushback and https://hermannpark.org/golf"
+}

@@ -1,0 +1,94 @@
+{
+ "n": 117,
+ "listed_name": "Gray Plantation Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": null,
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 7191,
+     "rating": 74.6,
+     "slope": 140,
+     "yds": null
+    },
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 6703,
+     "rating": 72.6,
+     "slope": 132,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 6309,
+     "rating": 70.7,
+     "slope": 129,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 5554,
+     "rating": 66.9,
+     "slope": 118,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "F",
+     "yards": 5554,
+     "rating": 73.0,
+     "slope": 131,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 4814,
+     "rating": 68.1,
+     "slope": 119,
+     "yds": null
+    }
+   ],
+   "name": "Gray Plantation Golf Course",
+   "place": "Lake Charles, LA",
+   "access": "public",
+   "holes": 18,
+   "par": [
+    5,
+    4,
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    3,
+    4
+   ],
+   "sources": [
+    "https://golflink.com/golf-courses/la/lake-charles/gray-plantation-golf-course",
+    "https://www.golfpass.com/travel-advisor/courses/15230-gray-plantation/scorecard-and-layout"
+   ],
+   "par_check": "GolfLink hole-by-hole pars (36+36=72); GolfPass independently states par 5s are holes 1,7,10,15 and par 3s are 6,8,13,17, which matches exactly",
+   "confidence": "high"
+  }
+ ],
+ "notes": "6150 Graywood Pkwy, Lake Charles, LA (Louisiana). Rocky Roquemore design, 1999. Hole yardages not given because GolfLink and GolfPass black-tee nine totals disagree. Hole19 listed hole 1 as par 5 (494 yds)."
+}

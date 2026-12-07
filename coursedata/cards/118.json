@@ -1,0 +1,98 @@
+{
+ "n": 118,
+ "listed_name": "The Country Club at Golden Nugget",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "nines_club": null,
+   "hcp_men": [
+    17,
+    5,
+    13,
+    9,
+    1,
+    3,
+    11,
+    7,
+    15,
+    18,
+    4,
+    6,
+    16,
+    10,
+    12,
+    14,
+    8,
+    2
+   ],
+   "hcp_women": null,
+   "tees": [
+    {
+     "name": "Tee 1",
+     "gender": "M",
+     "yards": 6909,
+     "rating": 73.4,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "Tee 2",
+     "gender": "M",
+     "yards": 6459,
+     "rating": 71.6,
+     "slope": 126,
+     "yds": null
+    },
+    {
+     "name": "Tee 3",
+     "gender": "M",
+     "yards": 6105,
+     "rating": 70.8,
+     "slope": 123,
+     "yds": null
+    },
+    {
+     "name": "Tee 4",
+     "gender": "F",
+     "yards": 5316,
+     "rating": 70.6,
+     "slope": 120,
+     "yds": null
+    }
+   ],
+   "name": "The Country Club at the Golden Nugget",
+   "place": "Lake Charles, LA",
+   "access": "resort",
+   "holes": 18,
+   "par": [
+    5,
+    4,
+    4,
+    3,
+    5,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    4,
+    5
+   ],
+   "sources": [
+    "https://golflink.com/golf-courses/la/lake-charles/the-country-club-at-golden-nugget",
+    "https://www.hole19golf.com/courses/the-country-club-at-golden-nugget",
+    "https://www.golfpass.com/courses/35099-the-country-club-at-the-golden-nugget/scorecard-and-layout"
+   ],
+   "par_check": "GolfLink and Hole19 hole pars identical; 36+36=72 = GolfPass par 72",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Resort course (Todd Eckenrode, 2015), 2550 Ameristar Blvd, Lake Charles, LA (Louisiana). Hole handicaps came from a search snippet of the GolfPass card (not cross-checked). Official Golden Nugget scorecard PDF is an image only, could not be read."
+}

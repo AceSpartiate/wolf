@@ -1,0 +1,93 @@
+{
+ "n": 38,
+ "listed_name": "Memorial Park Golf Course",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "Memorial Park Golf Course",
+   "place": "Houston, TX",
+   "access": "public",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    5,
+    3,
+    5,
+    4,
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5,
+    3,
+    5,
+    4,
+    4
+   ],
+   "tees": [
+    {
+     "name": "Blue",
+     "gender": "M",
+     "yards": 7464,
+     "rating": 74.2,
+     "slope": 128,
+     "yds": [
+      522,
+      167,
+      587,
+      490,
+      440,
+      443,
+      216,
+      625,
+      202,
+      456,
+      237,
+      496,
+      406,
+      529,
+      155,
+      576,
+      414,
+      503
+     ]
+    }
+   ],
+   "hcp_men": [
+    15,
+    13,
+    5,
+    1,
+    11,
+    9,
+    7,
+    3,
+    17,
+    8,
+    10,
+    2,
+    14,
+    18,
+    16,
+    4,
+    12,
+    6
+   ],
+   "hcp_women": null,
+   "sources": [
+    "https://www.golfpass.com/courses/3037-memorial-park-golf-course/scorecard-and-layout",
+    "https://18birdies.com/golf-courses/club/8ca5cad0-86ac-11e4-8c28-020000005b00/memorial-park-golf-course",
+    "https://thegolfnewsnet.com/golfnewsnetteam/2026/03/25/memorial-park-golf-course-scorecard-and-course-breakdown-for-2026-texas-childrens-houston-open-host-141580/"
+   ],
+   "par_check": "GolfPass and 18Birdies agree on all 18 pars (everyday card, par 72); the Houston Open tournament card is par 70 because holes 1 and 14 play as par 4s (Houston Chronicle: hole 1 plays par 5 in non-tournament play)",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Everyday par 72 used. Tournament (PGA Tour Houston Open) setup is par 70: 4,3,5,4,4,4,3,5,3 / 4,3,4,4,4,3,5,4,4. GolfPass tee-table length for Blue is 7292 (card sums 7464)."
+}

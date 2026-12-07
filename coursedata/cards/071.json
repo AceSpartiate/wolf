@@ -1,0 +1,132 @@
+{
+ "n": 71,
+ "listed_name": "BraeBurn Country Club",
+ "status": "open",
+ "dup_of": null,
+ "courses": [
+  {
+   "name": "BraeBurn Country Club",
+   "place": "Houston, TX",
+   "access": "private",
+   "holes": 18,
+   "nines_club": null,
+   "par": [
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    3,
+    4,
+    5,
+    4,
+    4,
+    4,
+    5,
+    3,
+    4,
+    3,
+    4,
+    5
+   ],
+   "tees": [
+    {
+     "name": "Black",
+     "gender": "M",
+     "yards": 6837,
+     "rating": 72.9,
+     "slope": 130,
+     "yds": null
+    },
+    {
+     "name": "Green",
+     "gender": "M",
+     "yards": 6340,
+     "rating": 70.8,
+     "slope": 126,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "M",
+     "yards": 5677,
+     "rating": 67.7,
+     "slope": 116,
+     "yds": null
+    },
+    {
+     "name": "White",
+     "gender": "F",
+     "yards": 5677,
+     "rating": 73.2,
+     "slope": 134,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "M",
+     "yards": 5045,
+     "rating": 64.7,
+     "slope": 110,
+     "yds": null
+    },
+    {
+     "name": "Red",
+     "gender": "F",
+     "yards": 5045,
+     "rating": 69.2,
+     "slope": 123,
+     "yds": null
+    }
+   ],
+   "hcp_men": [
+    3,
+    13,
+    7,
+    9,
+    1,
+    5,
+    11,
+    17,
+    15,
+    4,
+    8,
+    12,
+    16,
+    18,
+    2,
+    10,
+    6,
+    14
+   ],
+   "hcp_women": [
+    3,
+    17,
+    9,
+    7,
+    1,
+    11,
+    13,
+    15,
+    5,
+    10,
+    12,
+    6,
+    14,
+    18,
+    2,
+    16,
+    4,
+    8
+   ],
+   "sources": [
+    "https://www.golfpass.com/courses/3024-braeburn-country-club/scorecard-and-layout",
+    "https://www.hole19golf.com/courses/braeburn-country-club"
+   ],
+   "par_check": "GolfPass scorecard (36+36=72) and Hole19 give identical pars on all 18 holes",
+   "confidence": "high"
+  }
+ ],
+ "notes": "Hole yardages on the GolfPass card (Black 7107) disagree with its tee table (6837) and Hole19 (6330), so per-hole yds left null. Not the same as Brae Burn CC elsewhere."
+}
