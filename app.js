@@ -1,7 +1,7 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
 import { scoreRound, PAY } from './wolf.js';
-import { LIBERTY, CREDIT, allCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
+import { LIBERTY, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
 
@@ -259,22 +259,21 @@ let CV = { q: '', st: 'TX', results: null, busy: false, err: '' };   // search s
 let ED = null;                                                       // course being checked: { course, warn, isNew }
 
 function courseView() {
-  const cur = course().id, saved = allCourses().filter(c => c.id !== LIBERTY.id);
+  const cur = course().id, all = courseItems(), H = homeIds();
+  const home = H.map(id => all.find(x => x.id === id)).filter(Boolean);
+  const saved = all.filter(x => x.kind === 'saved' && !H.includes(x.id));
+  const rest = all.filter(x => x.kind !== 'saved' && !H.includes(x.id)).sort((a, b) => abc(a.name).localeCompare(abc(b.name)));
   $app.innerHTML = `
   <div class="top"><div><h1>Course</h1><div class="sub">Pick one, find one, or type one in</div></div>
     <button class="iconbtn" data-act="view" data-v="setup">Back</button></div>
   <div class="card"><h2>Home courses</h2>
-    ${crow(LIBERTY, cur)}${atascRow()}</div>
-  ${saved.length ? `<div class="card"><h2>On this phone</h2>${saved.map(c => crow(c, cur)).join('')}</div>` : ''}
-  <div class="card"><h2>Nearby courses</h2>
+    ${home.length ? home.map(x => row(x, cur)).join('') : '<p class="hint" style="margin:0">None yet. Tap ☆ on any course below to keep it up here.</p>'}</div>
+  ${saved.length ? `<div class="card"><h2>On this phone</h2>${saved.map(x => row(x, cur)).join('')}</div>` : ''}
+  <div class="card"><h2>All courses A–Z</h2>
     <input data-nq value="${esc(NQ)}" placeholder="Filter by name or town" autocomplete="off" enterkeyhint="search">
-    ${BANDS.map(([lo, hi, label]) => { const rows = nearbyRows().filter(x => x.mins >= lo && x.mins < hi); return rows.length ? `<div class="nband"><h3>${label}</h3>${rows.map(x => x.nines
-      ? `<div class="crow nrow ${cur.startsWith(x.id + '~') ? 'on' : ''}" data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"><button class="cpick" data-act="nclub" data-id="${esc(x.id)}">
-        <b>${esc(x.name)}</b><span class="hint" style="margin:0">${esc(nhint(x))} · ${x.nines.length} nines: pick front and back</span></button><span class="chev">›</span></div>`
-      : `<div class="crow nrow ${x.id === cur ? 'on' : ''}" data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"><button class="cpick" data-act="cpick" data-id="${esc(x.id)}">
-        <b>${esc(x.name)}</b><span class="hint" style="margin:0">${esc(nhint(x))} · Par ${parTot(x.par)}${x.id === cur ? ' · in use' : ''}</span></button></div>`).join('')}</div>` : ''; }).join('')}
-    <p class="hint nnone" ${nearbyShown() ? 'hidden' : ''}>No nearby course matches. Try the search below.</p>
-    <p class="hint">Pars checked against each club's scorecard. Drive times are rough. Private clubs need a member.</p></div>
+    ${rest.map(x => row(x, cur, true)).join('')}
+    <p class="hint nnone" ${nearbyShown() ? 'hidden' : ''}>No course matches. Try the search below.</p>
+    <p class="hint">Tap ☆ to make a course a home course (★ = home; tap again to remove). Pars checked against each club's scorecard. Drive times are rough. Private clubs need a member.</p></div>
   <div class="card"><h2>Find a course</h2>
     <div class="srch"><input data-q value="${esc(CV.q)}" placeholder="Course name or city" autocomplete="off" enterkeyhint="search">
       <select data-st><option value="">Any</option>${STATES.map(x => `<option ${x === CV.st ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -307,20 +306,44 @@ function editCourseView() {
 
 /* Nearby (nearby.js): 18-hole courses + clubs whose nines can be paired. NQ = filter text (not saved). */
 let NQ = '';
-const BANDS = [[0, 45, 'Under 45 min'], [45, 75, 'About 45–75 min'], [75, 105, 'About 75 min–1¾ h'], [105, 999, 'About 2 h']];
-const nearbyRows = () => [...NEARBY, ...NEARBY_CLUBS].sort((a, b) => a.mins - b.mins || a.name.localeCompare(b.name));
+/* Home courses: the user's own pick, kept on this phone (localStorage 'wolf.home.v1') across rounds and app updates.
+   Default = Liberty + Atascocita. Every course row has a star; ★ rows show first, in the order they were starred. */
+const HKEY = 'wolf.home.v1';
+function homeIds() { try { const h = JSON.parse(localStorage.getItem(HKEY)); return Array.isArray(h) ? h : [LIBERTY.id, 'atascocita']; } catch (e) { return [LIBERTY.id, 'atascocita']; } }
+function toggleHome(id) {
+  const h = homeIds(); localStorage.setItem(HKEY, JSON.stringify(h.includes(id) ? h.filter(x => x !== id) : [...h, id]));
+  try { navigator.storage?.persist?.(); } catch (e) {}   // ask the browser not to clear this site's storage
+}
+const abc = (s) => s.replace(/^the\s+/i, '').toLowerCase();   // "The Woodlands CC" sorts under W
+/* Every course the list can show: Liberty, Atascocita, courses saved on this phone, nearby courses and nines clubs. */
+function courseItems() {
+  return [{ id: LIBERTY.id, kind: 'liberty', name: LIBERTY.name, place: LIBERTY.place, c: LIBERTY },
+          { id: 'atascocita', kind: 'atasc', name: ATASC_NAME, place: ATASC_PLACE },
+          ...savedCourses().map(c => ({ id: c.id, kind: 'saved', name: c.name, place: c.place || '', c })),
+          ...NEARBY.map(c => ({ id: c.id, kind: 'near', name: c.name, place: c.place, c })),
+          ...NEARBY_CLUBS.map(c => ({ id: c.id, kind: 'club', name: c.name, place: c.place, c }))];
+}
+const star = (x) => { const on = homeIds().includes(x.id);
+  return `<button class="star ${on ? 'on' : ''}" data-act="home" data-id="${esc(x.id)}" aria-label="${on ? 'Remove from' : 'Add to'} home courses">${on ? '★' : '☆'}</button>`; };
+function row(x, cur, filt) {
+  const k = filt ? ` data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"` : '', q = NQ.trim().toLowerCase();
+  const hid = filt && q && !(x.name + ' ' + x.place).toLowerCase().includes(q) ? ' hidden' : '', cls = filt ? ' nrow' : '';
+  if (x.kind === 'atasc') return atascRow(cls, k + hid, star(x));
+  if (x.kind === 'club') { const c = x.c;
+    return `<div class="crow${cls} ${cur.startsWith(c.id + '~') ? 'on' : ''}"${k}${hid}><button class="cpick" data-act="nclub" data-id="${esc(c.id)}">
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(nhint(c))} · ${c.nines.length} nines: pick front and back</span></button>${star(x)}<span class="chev">›</span></div>`; }
+  const c = x.c, on = c.id === cur;
+  return `<div class="crow${cls} ${on ? 'on' : ''}"${k}${hid}><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(x.kind === 'near' ? nhint(c) : c.place || '')}${x.kind === 'near' || c.place ? ' · ' : ''}Par ${parTot(c.par)}${on ? ' · in use' : ''}</span></button>
+      ${x.kind === 'saved' ? `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>` : ''}${star(x)}</div>`;
+}
+const nearbyRows = () => courseItems().filter(x => x.kind !== 'saved' && !homeIds().includes(x.id));
 const nhint = (x) => [x.place, x.access && x.access !== 'public' ? x.access : '', '~' + x.mins + ' min', x.conf === 'low' ? 'pars not confirmed: check the card' : ''].filter(Boolean).join(' · ');
 const nearbyShown = () => !NQ.trim() || nearbyRows().some(x => (x.name + ' ' + x.place).toLowerCase().includes(NQ.trim().toLowerCase()));
 function filterNearby() {   // hide rows in place: re-rendering would close the phone keyboard
   const q = NQ.trim().toLowerCase();
   document.querySelectorAll('.nrow').forEach(r => { r.hidden = !!q && !r.dataset.k.includes(q); });
-  document.querySelectorAll('.nband').forEach(b => { b.hidden = ![...b.querySelectorAll('.nrow')].some(r => !r.hidden); });
   const none = document.querySelector('.nnone'); if (none) none.hidden = nearbyShown();
-}
-function crow(c, cur) {
-  return `<div class="crow ${c.id === cur ? 'on' : ''}"><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(c.place || '')}${c.place ? ' · ' : ''}Par ${parTot(c.par)}${c.id === cur ? ' · in use' : ''}</span></button>
-      ${c.src === 'built-in' ? '' : `<button class="mini" data-act="cedit" data-id="${esc(c.id)}">Edit</button>`}</div>`;
 }
 /* Any front nine + any back nine of a nearby club (same rules as atascocita.js). NC = { club id, f, b }. */
 let NC = null;
@@ -356,11 +379,11 @@ function clubView() {
 
 /* Atascocita: 3 nines, any front + any back (atascocita.js). AT = the picker's choice (not saved). */
 let AT = { f: 'Pinehurst', b: 'Point' };
-function atascRow() {
+function atascRow(cls = '', attrs = '', starBtn = '') {
   const c = course(), on = c.group === 'atascocita';
-  return `<div class="crow ${on ? 'on' : ''}"><button class="cpick" data-act="atasc">
+  return `<div class="crow${cls} ${on ? 'on' : ''}"${attrs}><button class="cpick" data-act="atasc">
     <b>${ATASC_NAME}</b><span class="hint" style="margin:0">${ATASC_PLACE} · 3 nines: pick front and back${on ? ` · in use: ${esc(c.front)}/${esc(c.back)}` : ''}</span></button>
-    <span class="chev">›</span></div>`;
+    ${starBtn}<span class="chev">›</span></div>`;
 }
 function atascView() {
   const c = atascocita(AT.f, AT.b), row = (side, pick) => `<div class="nines">${NINE_NAMES.map(n =>
@@ -458,6 +481,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'cpick') { const c = allCourses().find(x => x.id === b.dataset.id) || NEARBY.find(x => x.id === b.dataset.id); if (c) useCourse(c); }
   else if (a === 'nclub') { const cl = NEARBY_CLUBS.find(x => x.id === b.dataset.id), c = course();
     NC = c.group === cl.id ? { id: cl.id, f: c.front, b: c.back } : { id: cl.id, f: cl.nines[0].name, b: cl.nines[1].name }; S.view = 'club'; window.scrollTo(0, 0); }
+  else if (a === 'home') toggleHome(b.dataset.id);
   else if (a === 'nfront') NC.f = b.dataset.n;
   else if (a === 'nback') NC.b = b.dataset.n;
   else if (a === 'nuse') useCourse(clubCourse(NEARBY_CLUBS.find(x => x.id === NC.id), NC.f, NC.b));

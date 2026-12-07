@@ -181,3 +181,5 @@ input[data-q], input[data-nq], input[data-cname], input[data-cplace] { width: 10
 [hidden] { display: none !important; }
 .nband h3 { font-size: 13px; color: var(--muted); margin: 14px 0 2px; font-weight: 700; }
 .nband .crow:first-of-type { border-top: 0; }
+.star { background: none; border: 0; font-size: 26px; line-height: 1; padding: 6px 4px; color: var(--muted); }
+.star.on { color: #d4a72c; }
