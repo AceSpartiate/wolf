@@ -414,7 +414,7 @@ function courseView() {
   <div class="top"><div><h1>Course</h1><div class="sub">Pick one, find one, or type one in</div></div>
     <button class="iconbtn" data-act="view" data-v="setup">Back</button></div>
   <div class="card"><h2>Home courses</h2>
-    ${home.length ? home.map(x => row(x, cur)).join('') : '<p class="hint" style="margin:0">None yet. Tap ☆ on any course below to keep it up here.</p>'}</div>
+    ${home.length ? home.map((x, i) => row(x, cur, false, i > 0)).join('') + `<p class="hint">The top course is picked for every new round${home.length > 1 ? '. Tap ↑ to move one to the top' : ''}.</p>` : '<p class="hint" style="margin:0">None yet. Tap ☆ on any course below to keep it up here.</p>'}</div>
   ${saved.length ? `<div class="card"><h2>Added by you</h2>${saved.map(x => row(x, cur)).join('')}</div>` : ''}
   <div class="card"><h2>All courses A–Z</h2>
     <input data-nq value="${esc(NQ)}" placeholder="Filter by name or town" autocomplete="off" enterkeyhint="search">
@@ -482,19 +482,19 @@ const NB = () => NEARBY.map(c => SH[c.id] || c);
 const CL = () => NEARBY_CLUBS.map(c => SH[c.id] || c);
 const BUILT = new Set([...NEARBY, ...NEARBY_CLUBS].map(c => c.id));
 const ADDED = () => Object.values(SH).filter(c => !BUILT.has(c.id) && !c.nines && Array.isArray(c.par));
-const star = (x) => { const on = homeIds().includes(x.id);
-  return `<button class="star ${on ? 'on' : ''}" data-act="home" data-id="${esc(x.id)}" aria-label="${on ? 'Remove from' : 'Add to'} home courses">${on ? '★' : '☆'}</button>`; };
-function row(x, cur, filt) {
+const star = (x, top) => { const on = homeIds().includes(x.id);
+  return (top ? `<button class="star" data-act="htop" data-id="${esc(x.id)}" aria-label="Move to the top: the default course">↑</button>` : '') + `<button class="star ${on ? 'on' : ''}" data-act="home" data-id="${esc(x.id)}" aria-label="${on ? 'Remove from' : 'Add to'} home courses">${on ? '★' : '☆'}</button>`; };
+function row(x, cur, filt, top) {
   const k = filt ? ` data-k="${esc((x.name + ' ' + x.place).toLowerCase())}"` : '', q = NQ.trim().toLowerCase();
   const hid = filt && q && !(x.name + ' ' + x.place).toLowerCase().includes(q) ? ' hidden' : '', cls = filt ? ' nrow' : '';
-  if (x.kind === 'atasc') return atascRow(cls, k + hid, star(x));
+  if (x.kind === 'atasc') return atascRow(cls, k + hid, star(x, top));
   if (x.kind === 'club') { const c = x.c;
     return `<div class="crow${cls} ${cur.startsWith(c.id + '~') ? 'on' : ''}"${k}${hid}><button class="cpick" data-act="nclub" data-id="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(nhint(c))} · ${c.nines.length} nines: pick front and back</span></button>${star(x)}<span class="chev">›</span></div>`; }
+      <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(nhint(c))} · ${c.nines.length} nines: pick front and back</span></button>${star(x, top)}<span class="chev">›</span></div>`; }
   const c = x.c, on = c.id === cur;
   return `<div class="crow${cls} ${on ? 'on' : ''}"${k}${hid}><button class="cpick" data-act="cpick" data-id="${esc(c.id)}">
       <b>${esc(c.name)}</b><span class="hint" style="margin:0">${esc(x.kind === 'near' ? nhint(c) : [c.place, x.kind === 'added' ? 'added by a player' : ''].filter(Boolean).join(' · '))}${x.kind === 'near' || c.place || x.kind === 'added' ? ' · ' : ''}Par ${parTot(c.par)}${on ? ' · in use' : ''}</span></button>
-      <button class="mini" data-act="scard" data-id="${esc(c.id)}">Card</button>${star(x)}</div>`;
+      <button class="mini" data-act="scard" data-id="${esc(c.id)}">Card</button>${star(x, top)}</div>`;
 }
 const nearbyRows = () => courseItems().filter(x => x.kind !== 'saved' && !homeIds().includes(x.id));
 const nhint = (x) => [x.place, x.access && x.access !== 'public' ? x.access : '', '~' + x.mins + ' min', x.conf === 'low' ? 'pars not confirmed: tap Card to check' : x.conf === 'player' ? 'card checked by a player' : ''].filter(Boolean).join(' · ');
@@ -573,12 +573,36 @@ async function openResult(i) {
   catch (e) { CV.err = e.message; }
   CV.busy = false; save(); render();
 }
-function useCourse(c) {
-  if (scored()) return alert('Scores are already in. Start a new round to change course.');
+function setCourse(c) {
   S.course = c.id === LIBERTY.id ? null : c;
   S.tee = (c.tees.find(t => t.name === S.tee) || (c.id === LIBERTY.id ? { name: 'White/Blue' } : null)   // keep the tee when switching nines
     || c.tees.find(t => /white/i.test(t.name) && !/women/i.test(t.name)) || c.tees[0] || NOTEE).name;
+}
+function useCourse(c) {
+  if (scored()) return alert('Scores are already in. Start a new round to change course.');
+  setCourse(c); S.picked = true;   // picked by hand for this round: home-list changes no longer move it
   S.view = 'setup'; window.scrollTo(0, 0);
+}
+/* Default course (owner 2026-12-06): "The course that shows up as the default chosen course should be the course that's at the
+   top of the list for each player in their home courses list." A round with no scores that the player has not picked a course
+   for by hand follows the top home course (new round, first start, a change to the home list). Atascocita and nines clubs keep
+   the pairing already in use, else their first pairing. */
+function homeCourse() {
+  const all = courseItems(), c = course();
+  for (const id of homeIds()) {
+    const x = all.find(y => y.id === id);
+    if (!x) continue;
+    if (x.kind === 'liberty') return LIBERTY;
+    if (x.kind === 'atasc') return c.group === 'atascocita' ? c : atascocita('Pinehurst', 'Point');
+    if (x.kind === 'club') return c.group === x.c.id ? c : clubCourse(x.c, x.c.nines[0].name, x.c.nines[1].name);
+    return x.c;
+  }
+  return LIBERTY;
+}
+function followHome() {
+  if (S.picked || scored()) return;
+  const h = homeCourse();
+  if (h !== course() && h.id !== course().id) setCourse(h);
 }
 
 /* ---------------- actions ---------------- */
@@ -643,7 +667,8 @@ document.addEventListener('click', (e) => {
   else if (a === 'cpick') { const c = courseItems().find(x => x.id === b.dataset.id && x.c)?.c; if (c) useCourse(c); }
   else if (a === 'nclub') { const cl = CL().find(x => x.id === b.dataset.id), c = course();
     NC = c.group === cl.id ? { id: cl.id, f: c.front, b: c.back } : { id: cl.id, f: cl.nines[0].name, b: cl.nines[1].name }; S.view = 'club'; window.scrollTo(0, 0); }
-  else if (a === 'home') toggleHome(b.dataset.id);
+  else if (a === 'home') { toggleHome(b.dataset.id); followHome(); }
+  else if (a === 'htop') { localStorage.setItem(HKEY, JSON.stringify([b.dataset.id, ...homeIds().filter(x => x !== b.dataset.id)])); followHome(); }
   else if (a === 'lbdays') { LBV.days = +b.dataset.d; }
   else if (a === 'lbkind') { LBV.kind = b.dataset.k; }
   else if (a === 'scard') openCard(b.dataset);
@@ -667,7 +692,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: true, course: S.course, holes: blank(), cur: 0 }; save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: true, course: null, holes: blank(), cur: 0 }; followHome(); save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -709,5 +734,6 @@ if (S.acePar === undefined) S.acePar = true;   // default on (owner 2026-12-05 "
 if (S.pay.length < PAY.length) S.pay = [...S.pay, ...PAY.slice(S.pay.length)];   // wolf-v8 had par/birdie/eagle only
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
 if (!S.draft || S.draft.length < 6) S.draft = [...(S.draft || S.players), '', '', '', '', '', ''].slice(0, 6);
+followHome();   // no scores and no course picked by hand: the top home course
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
