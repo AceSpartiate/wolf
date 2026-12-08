@@ -1,7 +1,7 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
 import { scoreRound, PAY } from './wolf.js';
-import { LIBERTY, HOLE_VIDEOS, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
+import { LIBERTY, holeVideo, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
 import { track, flush, fetchBoard, boardKey, sharedCourses, shareCourse, refreshShared } from './leaderboard.js';
@@ -117,7 +117,7 @@ function holeView() {
   <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
     <div class="facts">${T.yds ? `<span><b>${T.yds[S.cur]}</b>yds</span>` : ''}${T.hcp ? `<span><b>${T.hcp[S.cur]}</b>hcp</span>` : ''}</div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
-    ${(HOLE_VIDEOS[course().id] || [])[S.cur] ? `<a class="vid" href="https://youtu.be/${HOLE_VIDEOS[course().id][S.cur]}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">How to play it<small>Hole guide video</small></span></a>` : ''}
+    ${holeVideo(course(), S.cur) ? `<a class="vid" href="https://youtu.be/${holeVideo(course(), S.cur)}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">How to play it<small>Hole guide video</small></span></a>` : ''}
     ${h.last3 ? `<span class="tag">Last ${S.noDie} · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
 
   if (!h.last3) {
