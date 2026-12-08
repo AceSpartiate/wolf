@@ -10,7 +10,7 @@ import { PAR } from './wolf.js';
 export const LIBERTY = { id: 'liberty', name: COURSE, place: 'Liberty, TX', par: PAR, tees: TEES, src: 'built-in' };
 // Hole guide videos (YouTube, golf channel), by course id then hole index. Liberty 2026-12-07 from
 // Liberty Hole Guides/work/yt_ledger.json (current keys only, not the NN_old_v1 replacements).
-export const HOLE_VIDEOS = { liberty: ["xeh-nfGYVXA", "5xzF7HNNzJ8", "ajcZdFEFcTQ", "_98Nr6V9FhU", "6Moe-30XLdw", "pNZrq7zM1KM", "3dOm5AKgCfo", "i7KT_aufHp4", "Y48DXxHqzYo", "6DayLi6k_rk", "ZkGbH5iYh00", "FoCeXOFZIxQ", "dLYt6IP8JzQ", "RXj2EesRtF8", "8h8n6vaKEts", "_MUnBclnQfY", "QKkVcB9eoyc", "8u__SgYs19c"] };
+export const HOLE_VIDEOS = { liberty: ["zaTxq-YjDzg", "5xzF7HNNzJ8", "ajcZdFEFcTQ", "_98Nr6V9FhU", "6Moe-30XLdw", "pNZrq7zM1KM", "3dOm5AKgCfo", "i7KT_aufHp4", "Y48DXxHqzYo", "Oj6ZHoMAij0", "ZkGbH5iYh00", "FoCeXOFZIxQ", "dLYt6IP8JzQ", "RXj2EesRtF8", "8h8n6vaKEts", "_MUnBclnQfY", "QKkVcB9eoyc", "8u__SgYs19c"] };
 // Atascocita 2026-12-08, per nine (Blue-tee videos), from Atascocita Hole Guides/work/yt_ledger.json. A round's course
 // is a front/back pair (atascocita.js), so hole i < 9 is the front nine's hole i+1, else the back nine's.
 export const NINE_VIDEOS = {"Pinehurst": ["TGmKr2OPVZU", "Egp8Fi1bAys", "wRTox52A3ys", "rkm5qseZTFk", "fb50hVpeXoM", "mjfGn7towZI", "1GP5iXc-snU", "I6Ayw0nTm34", "KSQfn3NReCs"], "Point": ["TcSndQgU4bA", "-jBuUuovyts", "Rp5ro-OGJOA", "52fWeEC366c", "57alINMeMu4", "_itiIaK0BZo", "C_UnfScGnwE", "PAuTgUhyWoY", "qYe_mSCJIb0"], "Shores": ["ruHt6Yfvk2g", "QQ8CvU1-ASk", "S41jHhCONzw", "a10D2N5R6rs", "Y4Xh5CJODRo", "ibDhH6pmvBU", "5_BfHn3P1-U", "YIAz84xVm54", "gzKAXsc05xQ"]};
