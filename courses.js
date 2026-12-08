@@ -8,6 +8,9 @@ import { TEES, COURSE } from './tees.js';
 import { PAR } from './wolf.js';
 
 export const LIBERTY = { id: 'liberty', name: COURSE, place: 'Liberty, TX', par: PAR, tees: TEES, src: 'built-in' };
+// Hole guide videos (YouTube, golf channel), by course id then hole index. Liberty 2026-12-07 from
+// Liberty Hole Guides/work/yt_ledger.json (current keys only, not the NN_old_v1 replacements).
+export const HOLE_VIDEOS = { liberty: ["xeh-nfGYVXA", "5xzF7HNNzJ8", "ajcZdFEFcTQ", "_98Nr6V9FhU", "6Moe-30XLdw", "pNZrq7zM1KM", "3dOm5AKgCfo", "i7KT_aufHp4", "Y48DXxHqzYo", "6DayLi6k_rk", "ZkGbH5iYh00", "FoCeXOFZIxQ", "dLYt6IP8JzQ", "RXj2EesRtF8", "8h8n6vaKEts", "_MUnBclnQfY", "QKkVcB9eoyc", "8u__SgYs19c"] };
 const KEY = 'wolf.courses.v1';
 const API = 'https://api.opengolfapi.org/v1/courses';
 export const CREDIT = 'Course search: OpenGolfAPI · data © OpenStreetMap contributors (ODbL)';
