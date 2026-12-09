@@ -11,6 +11,12 @@ const $app = document.getElementById('app');
 const blank = () => Array.from({ length: 18 }, () => ({ die: null, pick: null, bet: null, scores: [] }));
 let S = load() || { view: 'setup', players: [], draft: ['', '', '', '', '', ''], tee: 'White/Blue', noDie: 3, pay: [...PAY], acePar: true, holes: blank(), cur: 0 };
 let rolling = false;
+// Easy-read mode (2026-12-09, owner: "easier for seniors and people with vision issues to read"): bigger everything + stronger
+// contrast. A per-phone setting (not part of the round), so it survives new rounds and releases.
+const EKEY = 'wolf.easy.v1';
+const easyOn = () => localStorage.getItem(EKEY) === '1';
+const applyEasy = () => document.documentElement.classList.toggle('easy', easyOn());
+applyEasy();
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 function save() { track(S, course(), () => scoreRound(round()).totals); localStorage.setItem(KEY, JSON.stringify(S)); }   // track: finished rounds post to the course leaderboards
@@ -56,7 +62,16 @@ function die(n) {
 }
 
 /* ---------------- views ---------------- */
-function render() {
+function render() { renderView(); easyButton(); }
+// Easy-read on/off from every screen (owner 12-09: "make it a toggle"): an Aa button in each header, next to its own buttons.
+function easyButton() {
+  const t = $app.querySelector('.top'); if (!t) return;
+  const g = document.createElement('div'); g.className = 'topbtns';
+  [...t.children].slice(1).forEach(c => g.appendChild(c));
+  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn aa ${easyOn() ? 'on' : ''}" data-act="easy" role="switch" aria-checked="${easyOn()}" aria-label="Easy to read">Aa</button>`);
+  t.appendChild(g);
+}
+function renderView() {
   if (S.view === 'setup') return setupView();
   if (S.view === 'board') return boardView();
   if (S.view === 'card') return cardView();
@@ -75,6 +90,9 @@ function setupView() {
   $app.innerHTML = `
   <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${esc(course().name)}</div></div>
     ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
+  <div class="card easycard"><div class="togrow first"><div class="nm">Easy to read
+      <small>${easyOn() ? 'Big text and strong contrast are on' : 'Bigger text and stronger contrast, for tired eyes'}</small></div>
+      <button class="sw ${easyOn() ? 'on' : ''}" role="switch" aria-checked="${easyOn()}" aria-label="Easy to read" data-act="easy"></button></div></div>
   <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
     <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
     ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
@@ -173,7 +191,7 @@ function holeView() {
       <div class="money">${P.slice(0, n).map((p, i) => `<div>${esc(p)}<b class="${cls(h.money[i])}">${money(h.money[i])}</b></div>`).join('')}</div></div>`;
   } else {
     const need = !h.valid && (H.die != null || h.last3) && h.picks && !H.pick ? `Waiting on ${name(h.roller)}’s pick.` : !h.mode ? (h.last3 ? '' : 'Waiting on the die.') : !h.allIn ? 'Money shows when every score is in.' : '';
-    if (need) html += `<p class="hint" style="color:#b9c9bf;text-align:center">${need}</p>`;
+    if (need) html += `<p class="hint onbg" style="color:#b9c9bf;text-align:center">${need}</p>`;
   }
   html += `<div class="bar"><div class="in"><button data-act="go" data-i="${S.cur - 1}" ${S.cur === 0 ? 'disabled' : ''}>◀</button>
     <button data-act="view" data-v="board">$ Board</button>
@@ -261,7 +279,7 @@ function lbView() {
     : LBV.rows.length ? LBV.rows.map(([n, g, d], k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(n)}<br>
       <span class="hint" style="margin:0">${lbDate(d)}</span></span><span class="amt">${val(g)}</span></div>`).join('')
     : `<p class="hint" style="margin:0">${LBV.kind === 'gross' ? 'No rounds here yet.' : LBV.kind === 'won' ? 'Nobody has won money here yet.' : 'Nobody has lost money here yet.'}</p>`}</div>
-  <p class="hint" style="color:#b9c9bf">Every finished round in this app posts here on its own: gross when a player has all 18 holes, money once the whole group has. One round per line. Top 500 shown.</p>`;
+  <p class="hint onbg" style="color:#b9c9bf">Every finished round in this app posts here on its own: gross when a player has all 18 holes, money once the whole group has. One round per line. Top 500 shown.</p>`;
 }
 async function loadBoard(key) {
   const [id, days, kind] = key.split('|');
@@ -368,11 +386,11 @@ function cardView18() {
   : names.length ? `<div class="card"><h2>Tees</h2><select data-sctee>${names.map(n => `<option ${n === SC.tee ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
     ${(() => { const ti = T.nines ? null : T.tees.find(x => x.name === SC.tee), bits = ti ? [ti.yards ? ti.yards.toLocaleString() + ' yds' : '', ti.rating ? 'rating ' + ti.rating + ' / slope ' + (ti.slope || '?') : ''].filter(Boolean) : [];
       return bits.length ? `<p class="hint">${bits.join(' · ')}</p>` : ''; })()}</div>` : ''}
-  ${edit ? '<p class="hint" style="color:#b9c9bf">Tap a par to change it (3 → 4 → 5). Leave yards or handicaps blank if you don’t know them.</p>' : ''}
+  ${edit ? '<p class="hint onbg" style="color:#b9c9bf">Tap a par to change it (3 → 4 → 5). Leave yards or handicaps blank if you don’t know them.</p>' : ''}
   ${parts(T).map((p, k) => table(p, 0)).join('')}
   ${edit ? `<button class="primary" data-act="scsave">Save for everyone</button><button class="ghost" data-act="sccancel">Cancel</button>`
-    : canEdit(T) ? `<button class="primary" data-act="scedit">Fix this card</button><p class="hint" style="color:#b9c9bf">A fix is saved for everyone who uses the app.</p>`
-    : `<p class="hint" style="color:#b9c9bf">${SC.pair || T.id === 'atascocita' ? 'Atascocita' : 'Liberty'} comes from the club's own scorecard and can't be changed here.</p>`}`;
+    : canEdit(T) ? `<button class="primary" data-act="scedit">Fix this card</button><p class="hint onbg" style="color:#b9c9bf">A fix is saved for everyone who uses the app.</p>`
+    : `<p class="hint onbg" style="color:#b9c9bf">${SC.pair || T.id === 'atascocita' ? 'Atascocita' : 'Liberty'} comes from the club's own scorecard and can't be changed here.</p>`}`;
 }
 function saveCard() {
   const T = cardTarget(), d = SC.d, out = JSON.parse(JSON.stringify(T)), errs = [];
@@ -693,6 +711,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
   else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = true; }
   else if (a === 'acepar') S.acePar = !S.acePar;
+  else if (a === 'easy') { localStorage.setItem(EKEY, easyOn() ? '0' : '1'); applyEasy(); return render(); }
   else if (a === 'info') return infoBox(b.dataset.id);
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
