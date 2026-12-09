@@ -19,11 +19,17 @@ const EKEY = 'wolf.easy.v1';
 const SIZES = ['Normal', 'Big', 'Bigger', 'Biggest'];
 const easyLvl = () => Math.max(0, Math.min(3, +localStorage.getItem(EKEY) || 0));
 const easyOn = () => easyLvl() > 0;
-// High contrast (12-09, owner: "a color scheme that is better for people who need readers"): black on white, the most
-// legible in sun for tired eyes. Its own per-phone toggle, independent of the size.
-const HKEY2 = 'wolf.hc.v1';
-const hcOn = () => localStorage.getItem(HKEY2) === '1';
-const applyHc = () => document.documentElement.classList.toggle('hc', hcOn());
+// Colour schemes (12-09, owner): the ◐ button cycles Normal > High contrast (black on white) > Red ("one of the seniors
+// said they can read better with red") > Normal. Night (yellow on black, for glare/cataracts and evenings) is picked in
+// Setup. Two switches work with any scheme: colour-blind-safe win/loss colours (blue/orange, not green/red) and bold text.
+const HKEY2 = 'wolf.scheme.v1', SCHEMES = { normal: 'Normal', hc: 'High contrast', red: 'Red', night: 'Night' }, CYCLE = ['normal', 'hc', 'red'];
+if (localStorage.getItem('wolf.hc.v1') === '1' && !localStorage.getItem(HKEY2)) localStorage.setItem(HKEY2, 'hc');
+const scheme = () => SCHEMES[localStorage.getItem(HKEY2)] ? localStorage.getItem(HKEY2) : 'normal';
+const hcOn = () => scheme() !== 'normal';
+const flag = (k) => localStorage.getItem('wolf.' + k + '.v1') === '1';
+const applyHc = () => { const c = document.documentElement.classList, s = scheme();
+  c.toggle('hc', s === 'hc' || s === 'red'); c.toggle('red', s === 'red'); c.toggle('night', s === 'night');
+  c.toggle('cb', flag('cb')); c.toggle('bold', flag('bold')); };
 applyHc();
 const applyEasy = () => { const c = document.documentElement.classList, l = easyLvl(); c.toggle('easy', l > 0); [1, 2, 3].forEach(k => c.toggle('easy' + k, l === k)); };
 applyEasy();
@@ -85,7 +91,7 @@ function easyButton() {
   const t = $app.querySelector('.top'); if (!t) return;
   const g = document.createElement('div'); g.className = 'topbtns';
   [...t.children].slice(1).forEach(c => g.appendChild(c));
-  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn hcb ${hcOn() ? 'on' : ''}" data-act="hc" role="switch" aria-checked="${hcOn()}" aria-label="High contrast colors">◐</button>`);
+  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn hcb ${hcOn() ? 'on' : ''}" data-act="hc" aria-label="Colors: ${SCHEMES[scheme()]}. Tap to change">◐</button>`);
   g.insertAdjacentHTML('afterbegin', `<button class="iconbtn aa ${easyOn() ? 'on' : ''}" data-act="easy" aria-label="Text size: ${SIZES[easyLvl()]}. Tap for ${SIZES[(easyLvl() + 1) % 4]}">Aa${easyLvl() ? `<span class="lv">${'+'.repeat(easyLvl())}</span>` : ''}</button>`);
   t.appendChild(g);
 }
@@ -111,8 +117,13 @@ function setupView() {
   <div class="card easycard"><h2>Easy to read</h2><div class="chips">
     ${SIZES.map((l, k) => `<button class="chip ${easyLvl() === k ? 'on' : ''}" data-act="easyset" data-v="${k}">${l}</button>`).join('')}</div>
     <p class="hint">Bigger text and stronger contrast. The Aa button at the top of every screen steps through these.</p>
-    <div class="togrow"><div class="nm">High contrast colors<small>Black on white, easiest to read in sun. The ◐ button at the top turns it on and off.</small></div>
-      <button class="sw ${hcOn() ? 'on' : ''}" role="switch" aria-checked="${hcOn()}" aria-label="High contrast colors" data-act="hc"></button></div></div>
+    <h2 class="sub2">Colors</h2><div class="chips">
+    ${Object.entries(SCHEMES).map(([k, l]) => `<button class="chip sch-${k} ${scheme() === k ? 'on' : ''}" data-act="schemeset" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">High contrast: black on white, best in sun. Red: red on white. Night: yellow on black, less glare. The ◐ button at the top steps Normal, High contrast, Red.</p>
+    <div class="togrow"><div class="nm">Color-blind safe<small>Wins in blue, losses in orange, instead of green and red.</small></div>
+      <button class="sw ${flag('cb') ? 'on' : ''}" role="switch" aria-checked="${flag('cb')}" aria-label="Color-blind safe colors" data-act="flag" data-v="cb"></button></div>
+    <div class="togrow"><div class="nm">Bold text<small>Heavier letters, easier without readers.</small></div>
+      <button class="sw ${flag('bold') ? 'on' : ''}" role="switch" aria-checked="${flag('bold')}" aria-label="Bold text" data-act="flag" data-v="bold"></button></div></div>
   <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
     <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
     ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
@@ -732,7 +743,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
   else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = true; }
   else if (a === 'acepar') S.acePar = !S.acePar;
-  else if (a === 'hc') { localStorage.setItem(HKEY2, hcOn() ? '0' : '1'); applyHc(); return render(); }
+  else if (a === 'hc') { const i = CYCLE.indexOf(scheme()); localStorage.setItem(HKEY2, CYCLE[(i + 1) % CYCLE.length]); applyHc(); return render(); }
+  else if (a === 'schemeset') { localStorage.setItem(HKEY2, b.dataset.v); applyHc(); return render(); }
+  else if (a === 'flag') { const k = 'wolf.' + b.dataset.v + '.v1'; localStorage.setItem(k, flag(b.dataset.v) ? '0' : '1'); applyHc(); return render(); }
   else if (a === 'easy' || a === 'easyset') { localStorage.setItem(EKEY, String(a === 'easy' ? (easyLvl() + 1) % 4 : +b.dataset.v)); applyEasy(); return render(); }
   else if (a === 'info') return infoBox(b.dataset.id);
   else if (a === 'green') return greenBox();

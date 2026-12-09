@@ -209,8 +209,8 @@ table.scard td, table.scard th { text-align: center; padding: 4px 2px; }
    off at phone width) and every grey/faded text pushed to full contrast. */
 .easycard { padding: 10px 14px; }
 .togrow.first { border-top: 0; padding-top: 0; }
-html.easy1 #app, html.easy1 #dlg { zoom: 1.3; }
-html.easy2 #app, html.easy2 #dlg { zoom: 1.5; }
+html.easy1 #app, html.easy1 #dlg { zoom: 1.23; }   /* even steps to 1.7 (owner 12-09: first step was too big) */
+html.easy2 #app, html.easy2 #dlg { zoom: 1.47; }
 html.easy3 #app, html.easy3 #dlg { zoom: 1.7; }
 .iconbtn.aa .lv { font-size: 13px; margin-left: 1px; vertical-align: super; }
 .easycard .chips { flex-wrap: wrap; }
@@ -278,3 +278,40 @@ html.easy .hero .pills { position: static; align-items: flex-start; margin-top: 
 html.easy .hero .pills .vid { margin-top: 0; }
 .hero:has(.pills .vid + .vid) { min-height: 186px; }
 html.easy .hero:has(.pills .vid + .vid) { min-height: 0; }
+
+/* Red (12-09, a senior reads red best): the high-contrast layout with deep red in place of black. #9e0000 on white = 9.7:1. */
+html.hc.red { --ink: #9e0000; --muted: #9e0000; --line: #9e0000; --bg2: #9e0000; --green: #9e0000; --win: #004fa3; --red: #9e0000; }
+html.red body, html.red .card, html.red .card h2, html.red .hint, html.red .card small, html.red .togrow .nm small, html.red .top, html.red .top .sub, html.red .top h1, html.red .hint.onbg { color: #9e0000 !important; }
+html.red .card, html.red .hero, html.red dialog, html.red .ghost { border-color: #9e0000; }
+html.red .iconbtn, html.red .strip button.done { background: #9e0000; color: #fff; border-color: #9e0000; }
+html.red .iconbtn.hcb.on { background: #fff; color: #9e0000; border-color: #9e0000; }
+html.red .strip button, html.red .bar button, html.red .ghost { color: #9e0000; border-color: #9e0000; }
+html.red .bar { border-top-color: #9e0000; }
+html.red .chip, html.red .faces button, html.red .step, html.red .mini, html.red .field input, html.red select, html.red .field .mv, html.red .pbtn, html.red .nine, html.red .pars button { border-color: #9e0000; color: #9e0000; }
+html.red .chip.on, html.red .nine.on { background: #9e0000; color: #fff; }
+html.red .hero { background: #9e0000; }
+
+/* Night (12-09): yellow on black. Light-on-dark is easier for many older eyes (less glare, cataracts) and at dusk. */
+html.night { --bg: #000; --bg2: #000; --card: #000; --ink: #ffe14d; --muted: #ffe14d; --line: #ffe14d; --win: #7dff9a; --red: #ff8a7a; --green: #000; }
+html.night .card, html.night .hero, html.night dialog { border: 2px solid #ffe14d; box-shadow: none; }
+html.night .hero { background: #000; color: #ffe14d; }
+html.night .hero .vid { color: #ffe14d; border: 2px solid #ffe14d; background: #000; }
+html.night .card h2, html.night .hint, html.night .card small, html.night .togrow .nm small, html.night .top, html.night .top .sub, html.night .hint.onbg, html.night .hero * { color: #ffe14d !important; opacity: 1 !important; }
+html.night .chip, html.night .faces button, html.night .step, html.night .mini, html.night .field input, html.night select, html.night .field .mv, html.night .pbtn,
+html.night .nine, html.night .pars button, html.night .team, html.night .money div, html.night dialog .acts button, html.night .bigdie, html.night .ghost, html.night .iconbtn,
+html.night .strip button, html.night .bar button, html.night .rollbtn { background: #000; color: #ffe14d; border: 2px solid #ffe14d; box-shadow: none; }
+html.night .chip.on, html.night .nine.on, html.night .strip button.cur, html.night .bar button.go, html.night .rollbtn, html.night .iconbtn.on { background: #ffe14d; color: #000; }
+html.night .bar { background: #000; border-top: 2px solid #ffe14d; }
+html.night .lb .pl, html.night .field .num { background: #ffe14d; color: #000; }
+html.night .bigdie svg circle, html.night .faces button svg circle { fill: #ffe14d; }
+html.night .faces button.on { background: #333; }
+html.night table, html.night th, html.night td { color: #ffe14d; border-color: #ffe14d; }
+
+/* Color-blind safe (12-09): 1 man in 12 cannot split green from red; blue = win, orange = loss, in every scheme. */
+html.cb { --win: #0057c2 !important; --red: #c24e00 !important; }
+html.cb.night { --win: #7fb8ff !important; --red: #ffad5c !important; }
+
+/* Bold text (12-09) */
+html.bold body { font-weight: 600; }
+html.bold .hint, html.bold small, html.bold td, html.bold input { font-weight: 600; }
+.card h2.sub2 { margin-top: 14px; }
