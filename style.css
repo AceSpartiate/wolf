@@ -242,3 +242,39 @@ html.easy .bar button:first-child { flex: 0 0 38px; }
 html.easy2 .bar button, html.easy3 .bar button { font-size: 14px; }
 html.easy2 .bar .dl, html.easy3 .bar .dl { display: none; }
 html.easy .bar button.go { flex: 1.15; }
+
+/* High contrast (12-09): black on white, for players who need readers. html.hc, independent of the size levels. */
+.iconbtn.hcb { font-size: 18px; font-weight: 800; padding: 6px 11px; border: 2px solid rgba(255,255,255,.25); }
+.iconbtn.hcb.on { background: #fff; color: #000; border-color: #000; }
+html.hc { --bg: #ffffff; --bg2: #0b3d27; --card: #ffffff; --ink: #000; --muted: #000; --line: #4a4a4a; --win: #046b34; --red: #a3180c; --green: #0b5a37; }
+html.hc .card { border: 3px solid #000; box-shadow: none; }
+html.hc .card h2, html.hc .hint, html.hc .card small, html.hc .togrow .nm small { color: #000 !important; opacity: 1 !important; }
+html.hc .hint.onbg { color: #000 !important; font-weight: 600; }
+html.hc .top, html.hc .top .sub { color: #000; }
+html.hc .top h1 { color: #0b3d27; }
+html.hc .iconbtn { background: #000; color: #fff; border: 2px solid #000; }
+html.hc .iconbtn.aa.on { background: var(--gold); color: #000; border-color: #000; }
+html.hc .iconbtn.hcb.on { background: #fff; color: #000; border: 3px solid #000; }
+html.hc .strip button { background: #fff; color: #000; border: 2px solid #000; }
+html.hc .strip button.done { background: #0b5a37; color: #fff; }
+html.hc .strip button.cur { background: var(--gold); color: #000; border-color: #000; }
+html.hc .ghost { background: #fff; color: #000; border: 3px solid #000; }
+html.hc .bar { background: #fff; border-top: 3px solid #000; }
+html.hc .bar button { background: #fff; color: #000; border: 2px solid #000; }
+html.hc .bar button.go { background: var(--gold); color: #000; }
+html.hc .chip, html.hc .faces button, html.hc .step, html.hc .mini, html.hc .field input, html.hc select, html.hc .field .mv, html.hc .pbtn, html.hc .nine, html.hc .pars button { border-color: #000; }
+html.hc .primary { color: #000; border: 3px solid #000; }
+html.hc .hero { border: 3px solid #000; }
+html.hc dialog { border: 3px solid #000; }
+
+/* Green read (12-09): the pills on the hole card stack on the right; the green picture opens in the dialog */
+.hero .pills { position: absolute; right: 14px; top: 84px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.hero .pills .vid { position: static; }
+.hero .vid.gr { font: inherit; cursor: pointer; }
+.hero .vid .pl.gpl { background: linear-gradient(135deg, #c8361d, #f0c419 45%, #2fb36b 70%, #2563c9); }
+.hero .vid .pl.gpl::after { display: none; }
+.greenimg { width: 100%; height: auto; display: block; border-radius: 12px; border: 2px solid var(--line); }
+html.easy .hero .pills { position: static; align-items: flex-start; margin-top: 12px; }
+html.easy .hero .pills .vid { margin-top: 0; }
+.hero:has(.pills .vid + .vid) { min-height: 186px; }
+html.easy .hero:has(.pills .vid + .vid) { min-height: 0; }

@@ -1,7 +1,7 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
 import { scoreRound, PAY } from './wolf.js';
-import { LIBERTY, holeVideo, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
+import { LIBERTY, holeVideo, greenRead, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
 import { track, flush, fetchBoard, boardKey, sharedCourses, shareCourse, refreshShared } from './leaderboard.js';
@@ -19,6 +19,12 @@ const EKEY = 'wolf.easy.v1';
 const SIZES = ['Normal', 'Big', 'Bigger', 'Biggest'];
 const easyLvl = () => Math.max(0, Math.min(3, +localStorage.getItem(EKEY) || 0));
 const easyOn = () => easyLvl() > 0;
+// High contrast (12-09, owner: "a color scheme that is better for people who need readers"): black on white, the most
+// legible in sun for tired eyes. Its own per-phone toggle, independent of the size.
+const HKEY2 = 'wolf.hc.v1';
+const hcOn = () => localStorage.getItem(HKEY2) === '1';
+const applyHc = () => document.documentElement.classList.toggle('hc', hcOn());
+applyHc();
 const applyEasy = () => { const c = document.documentElement.classList, l = easyLvl(); c.toggle('easy', l > 0); [1, 2, 3].forEach(k => c.toggle('easy' + k, l === k)); };
 applyEasy();
 
@@ -49,6 +55,13 @@ const INFO = {
     <p><b>On:</b> a hole in one pays for how far under par it is:<br>par 3 ace = Eagle (${usd(S.pay[2])})<br>par 4 ace = Albatross (${usd(S.pay[3])})<br>par 5 ace = Hole in one (${usd(S.pay[4])})</p>
     <p>It is <b>${S.acePar ? 'on' : 'off'}</b> for this round.</p>`],
 };
+function greenBox() {
+  const d = document.getElementById('dlg'), src = greenRead(course(), S.cur);
+  document.getElementById('dlgBody').innerHTML = `<h3 class="dlgh">Hole ${S.cur + 1} green</h3><img class="greenimg" src="${src}" alt="Hole ${S.cur + 1} green: lidar slope map, high is red, low is blue, arrows point downhill">
+    <div class="acts"><button data-x="ok">Close</button></div>`;
+  d.onclick = (e) => { if (e.target.dataset.x || e.target === d) d.close(); };
+  d.showModal();
+}
 function infoBox(id) {
   const [h, body] = INFO[id](), d = document.getElementById('dlg');
   document.getElementById('dlgBody').innerHTML = `<h3 class="dlgh">${h}</h3><div class="dlgtext">${body}</div><div class="acts"><button data-x="ok">Got it</button></div>`;
@@ -72,6 +85,7 @@ function easyButton() {
   const t = $app.querySelector('.top'); if (!t) return;
   const g = document.createElement('div'); g.className = 'topbtns';
   [...t.children].slice(1).forEach(c => g.appendChild(c));
+  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn hcb ${hcOn() ? 'on' : ''}" data-act="hc" role="switch" aria-checked="${hcOn()}" aria-label="High contrast colors">◐</button>`);
   g.insertAdjacentHTML('afterbegin', `<button class="iconbtn aa ${easyOn() ? 'on' : ''}" data-act="easy" aria-label="Text size: ${SIZES[easyLvl()]}. Tap for ${SIZES[(easyLvl() + 1) % 4]}">Aa${easyLvl() ? `<span class="lv">${'+'.repeat(easyLvl())}</span>` : ''}</button>`);
   t.appendChild(g);
 }
@@ -96,7 +110,9 @@ function setupView() {
     ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
   <div class="card easycard"><h2>Easy to read</h2><div class="chips">
     ${SIZES.map((l, k) => `<button class="chip ${easyLvl() === k ? 'on' : ''}" data-act="easyset" data-v="${k}">${l}</button>`).join('')}</div>
-    <p class="hint">Bigger text and stronger contrast. The Aa button at the top of every screen steps through these.</p></div>
+    <p class="hint">Bigger text and stronger contrast. The Aa button at the top of every screen steps through these.</p>
+    <div class="togrow"><div class="nm">High contrast colors<small>Black on white, easiest to read in sun. The ◐ button at the top turns it on and off.</small></div>
+      <button class="sw ${hcOn() ? 'on' : ''}" role="switch" aria-checked="${hcOn()}" aria-label="High contrast colors" data-act="hc"></button></div></div>
   <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
     <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
     ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
@@ -139,7 +155,8 @@ function holeView() {
   <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
     <div class="facts">${T.yds ? `<span><b>${T.yds[S.cur]}</b>yds</span>` : ''}${T.hcp ? `<span><b>${T.hcp[S.cur]}</b>hcp</span>` : ''}</div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
-    ${holeVideo(course(), S.cur) ? `<a class="vid" href="https://youtu.be/${holeVideo(course(), S.cur)}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">How to play it<small>Hole guide video</small></span></a>` : ''}
+    ${holeVideo(course(), S.cur) || greenRead(course(), S.cur) ? `<div class="pills">${holeVideo(course(), S.cur) ? `<a class="vid" href="https://youtu.be/${holeVideo(course(), S.cur)}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">How to play it<small>Hole guide video</small></span></a>` : ''}
+      ${greenRead(course(), S.cur) ? `<button class="vid gr" data-act="green"><span class="pl gpl"></span><span class="t">Green read<small>Lidar slopes</small></span></button>` : ''}</div>` : ''}
     ${h.last3 ? `<span class="tag">Last ${S.noDie} · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
 
   if (!h.last3) {
@@ -715,8 +732,10 @@ document.addEventListener('click', (e) => {
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
   else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = true; }
   else if (a === 'acepar') S.acePar = !S.acePar;
+  else if (a === 'hc') { localStorage.setItem(HKEY2, hcOn() ? '0' : '1'); applyHc(); return render(); }
   else if (a === 'easy' || a === 'easyset') { localStorage.setItem(EKEY, String(a === 'easy' ? (easyLvl() + 1) % 4 : +b.dataset.v)); applyEasy(); return render(); }
   else if (a === 'info') return infoBox(b.dataset.id);
+  else if (a === 'green') return greenBox();
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
     H.scores[i] = v == null ? par()[S.cur] : v + +b.dataset.d;

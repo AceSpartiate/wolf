@@ -20,6 +20,15 @@ export function holeVideo(c, i) {   // YouTube id for hole index i of course c, 
   if (c.group === 'atascocita' && c.front && c.back) return (NINE_VIDEOS[i < 9 ? c.front : c.back] || [])[i % 9] || '';
   return (HOLE_VIDEOS[c.id] || [])[i] || '';
 }
+// Green reads (12-09, owner: "for the holes that we have lidar data for ... you just see the green by itself (and fringe
+// and bunkers that are around it) with the lidar picture"): pictures from tools/green_reads.py in greens/<course>/.
+const NINE_PREFIX = { Pinehurst: 'pi', Point: 'po', Shores: 'sh' };
+export function greenRead(c, i) {   // picture path for hole index i of course c, or ''
+  if (c.id === 'liberty') return `greens/liberty/${i % 9 + 1}.jpg`;
+  if (c.group === 'atascocita' && c.front && c.back) { const p = NINE_PREFIX[i < 9 ? c.front : c.back]; return p ? `greens/atascocita/${p}${i % 9 + 1}.jpg` : ''; }
+  if (c.id === 'nb-eagle-pointe-golf-club') return `greens/nb-eagle-pointe-golf-club/h${String(i + 1).padStart(2, '0')}.jpg`;
+  return '';
+}
 const KEY = 'wolf.courses.v1';
 const API = 'https://api.opengolfapi.org/v1/courses';
 export const CREDIT = 'Course search: OpenGolfAPI · data © OpenStreetMap contributors (ODbL)';
