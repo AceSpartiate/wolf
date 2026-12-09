@@ -209,7 +209,11 @@ table.scard td, table.scard th { text-align: center; padding: 4px 2px; }
    off at phone width) and every grey/faded text pushed to full contrast. */
 .easycard { padding: 10px 14px; }
 .togrow.first { border-top: 0; padding-top: 0; }
-html.easy #app, html.easy #dlg { zoom: 1.3; }
+html.easy1 #app, html.easy1 #dlg { zoom: 1.3; }
+html.easy2 #app, html.easy2 #dlg { zoom: 1.5; }
+html.easy3 #app, html.easy3 #dlg { zoom: 1.7; }
+.iconbtn.aa .lv { font-size: 13px; margin-left: 1px; vertical-align: super; }
+.easycard .chips { flex-wrap: wrap; }
 html.easy #app { padding-left: 8px; padding-right: 8px; }
 html.easy { --muted: #2f3a34; --line: #8f856c; --ink: #000; --card: #fffdf7; }
 html.easy body { font-weight: 500; }
@@ -226,3 +230,15 @@ html.easy .hint.onbg { color: #fff !important; }
 .topbtns { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
 .iconbtn.aa { font-weight: 800; font-size: 16px; padding: 7px 11px; border: 2px solid rgba(255,255,255,.25); }
 .iconbtn.aa.on { background: var(--gold); color: #3a2a00; border-color: var(--gold); }
+/* bigger sizes: nothing may run off the side */
+html.easy .top { flex-wrap: wrap; align-items: center; }
+html.easy .top h1 { white-space: nowrap; }
+html.easy .hero .vid { position: static; display: inline-flex; margin-top: 12px; }
+html.easy .bar .in { gap: 6px; }
+html.easy .bar button { min-width: 0; padding: 12px 4px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+html.easy .card:has(> table.grid) { overflow-x: auto; }
+html.easy table.grid th, html.easy table.grid td { white-space: nowrap; }
+html.easy .bar button:first-child { flex: 0 0 38px; }
+html.easy2 .bar button, html.easy3 .bar button { font-size: 14px; }
+html.easy2 .bar .dl, html.easy3 .bar .dl { display: none; }
+html.easy .bar button.go { flex: 1.15; }

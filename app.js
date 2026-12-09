@@ -14,8 +14,12 @@ let rolling = false;
 // Easy-read mode (2026-12-09, owner: "easier for seniors and people with vision issues to read"): bigger everything + stronger
 // contrast. A per-phone setting (not part of the round), so it survives new rounds and releases.
 const EKEY = 'wolf.easy.v1';
-const easyOn = () => localStorage.getItem(EKEY) === '1';
-const applyEasy = () => document.documentElement.classList.toggle('easy', easyOn());
+// 12-09 owner: "push it again, it'll get even bigger, and then one more time. After that it cycles back to normal."
+// Levels 0 (normal), 1, 2, 3; the Aa button steps 0 -> 1 -> 2 -> 3 -> 0.
+const SIZES = ['Normal', 'Big', 'Bigger', 'Biggest'];
+const easyLvl = () => Math.max(0, Math.min(3, +localStorage.getItem(EKEY) || 0));
+const easyOn = () => easyLvl() > 0;
+const applyEasy = () => { const c = document.documentElement.classList, l = easyLvl(); c.toggle('easy', l > 0); [1, 2, 3].forEach(k => c.toggle('easy' + k, l === k)); };
 applyEasy();
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
@@ -68,7 +72,7 @@ function easyButton() {
   const t = $app.querySelector('.top'); if (!t) return;
   const g = document.createElement('div'); g.className = 'topbtns';
   [...t.children].slice(1).forEach(c => g.appendChild(c));
-  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn aa ${easyOn() ? 'on' : ''}" data-act="easy" role="switch" aria-checked="${easyOn()}" aria-label="Easy to read">Aa</button>`);
+  g.insertAdjacentHTML('afterbegin', `<button class="iconbtn aa ${easyOn() ? 'on' : ''}" data-act="easy" aria-label="Text size: ${SIZES[easyLvl()]}. Tap for ${SIZES[(easyLvl() + 1) % 4]}">Aa${easyLvl() ? `<span class="lv">${'+'.repeat(easyLvl())}</span>` : ''}</button>`);
   t.appendChild(g);
 }
 function renderView() {
@@ -90,9 +94,9 @@ function setupView() {
   $app.innerHTML = `
   <div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${esc(course().name)}</div></div>
     ${inRound ? '<button class="iconbtn" data-act="view" data-v="hole">Back</button>' : ''}</div>
-  <div class="card easycard"><div class="togrow first"><div class="nm">Easy to read
-      <small>${easyOn() ? 'Big text and strong contrast are on' : 'Bigger text and stronger contrast, for tired eyes'}</small></div>
-      <button class="sw ${easyOn() ? 'on' : ''}" role="switch" aria-checked="${easyOn()}" aria-label="Easy to read" data-act="easy"></button></div></div>
+  <div class="card easycard"><h2>Easy to read</h2><div class="chips">
+    ${SIZES.map((l, k) => `<button class="chip ${easyLvl() === k ? 'on' : ''}" data-act="easyset" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">Bigger text and stronger contrast. The Aa button at the top of every screen steps through these.</p></div>
   <div class="card"><div class="h2row"><h2>Players, in tee order</h2>
     <button class="mini" data-act="clearnames" ${S.draft.some(x => x.trim()) ? '' : 'disabled'}>Clear names</button></div>
     ${S.draft.map((p, i) => `<div class="field"><span class="num">${i + 1}</span>
@@ -194,9 +198,9 @@ function holeView() {
     if (need) html += `<p class="hint onbg" style="color:#b9c9bf;text-align:center">${need}</p>`;
   }
   html += `<div class="bar"><div class="in"><button data-act="go" data-i="${S.cur - 1}" ${S.cur === 0 ? 'disabled' : ''}>◀</button>
-    <button data-act="view" data-v="board">$ Board</button>
+    <button data-act="view" data-v="board"><span class="dl">$ </span>Board</button>
     <button data-act="view" data-v="card">Card</button>
-    <button class="go" data-act="go" data-i="${S.cur + 1}" ${S.cur === 17 ? 'disabled' : ''}>Hole ${Math.min(S.cur + 2, 18)} ▶</button></div></div>`;
+    <button class="go" data-act="go" data-i="${S.cur + 1}" ${S.cur === 17 ? 'disabled' : ''}>Hole ${Math.min(S.cur + 2, 18)}<span class="dl"> ▶</span></button></div></div>`;
   $app.innerHTML = html;
   const cur = $app.querySelector('.strip .cur'); if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 120;
 }
@@ -711,7 +715,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'pay') { const k = +b.dataset.k; S.pay[k] = Math.min(100, Math.max(1, S.pay[k] + +b.dataset.d)); }
   else if (a === 'payreset') { S.pay = [...PAY]; S.acePar = true; }
   else if (a === 'acepar') S.acePar = !S.acePar;
-  else if (a === 'easy') { localStorage.setItem(EKEY, easyOn() ? '0' : '1'); applyEasy(); return render(); }
+  else if (a === 'easy' || a === 'easyset') { localStorage.setItem(EKEY, String(a === 'easy' ? (easyLvl() + 1) % 4 : +b.dataset.v)); applyEasy(); return render(); }
   else if (a === 'info') return infoBox(b.dataset.id);
   else if (a === 'sc') {
     const i = +b.dataset.i, v = H.scores[i];
