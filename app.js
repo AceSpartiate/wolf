@@ -22,13 +22,13 @@ const easyOn = () => easyLvl() > 0;
 // Colour schemes (12-09, owner): the ◐ button cycles Normal > High contrast (black on white) > Red ("one of the seniors
 // said they can read better with red") > Normal. Night (yellow on black, for glare/cataracts and evenings) is picked in
 // Setup. Two switches work with any scheme: colour-blind-safe win/loss colours (blue/orange, not green/red) and bold text.
-const HKEY2 = 'wolf.scheme.v1', SCHEMES = { normal: 'Normal', hc: 'High contrast', red: 'Red', night: 'Night' }, CYCLE = ['normal', 'hc', 'red'];
+const HKEY2 = 'wolf.scheme.v1', SCHEMES = { normal: 'Normal', hc: 'High contrast', red: 'Red on white', rb: 'Red on black', night: 'Night' }, CYCLE = ['normal', 'hc', 'red', 'rb'];
 if (localStorage.getItem('wolf.hc.v1') === '1' && !localStorage.getItem(HKEY2)) localStorage.setItem(HKEY2, 'hc');
 const scheme = () => SCHEMES[localStorage.getItem(HKEY2)] ? localStorage.getItem(HKEY2) : 'normal';
 const hcOn = () => scheme() !== 'normal';
 const flag = (k) => localStorage.getItem('wolf.' + k + '.v1') === '1';
 const applyHc = () => { const c = document.documentElement.classList, s = scheme();
-  c.toggle('hc', s === 'hc' || s === 'red'); c.toggle('red', s === 'red'); c.toggle('night', s === 'night');
+  c.toggle('hc', s === 'hc' || s === 'red'); c.toggle('red', s === 'red'); c.toggle('night', s === 'night'); c.toggle('rb', s === 'rb');
   c.toggle('cb', flag('cb')); c.toggle('bold', flag('bold')); };
 applyHc();
 const applyEasy = () => { const c = document.documentElement.classList, l = easyLvl(); c.toggle('easy', l > 0); [1, 2, 3].forEach(k => c.toggle('easy' + k, l === k)); };
@@ -119,7 +119,7 @@ function setupView() {
     <p class="hint">Bigger text and stronger contrast. The Aa button at the top of every screen steps through these.</p>
     <h2 class="sub2">Colors</h2><div class="chips">
     ${Object.entries(SCHEMES).map(([k, l]) => `<button class="chip sch-${k} ${scheme() === k ? 'on' : ''}" data-act="schemeset" data-v="${k}">${l}</button>`).join('')}</div>
-    <p class="hint">High contrast: black on white, best in sun. Red: red on white. Night: yellow on black, less glare. The ◐ button at the top steps Normal, High contrast, Red.</p>
+    <p class="hint">High contrast: black on white, best in sun. Red on white or red on black, for players who read red best. Night: yellow on black, less glare. The ◐ button at the top steps Normal, High contrast, Red on white, Red on black.</p>
     <div class="togrow"><div class="nm">Color-blind safe<small>Wins in blue, losses in orange, instead of green and red.</small></div>
       <button class="sw ${flag('cb') ? 'on' : ''}" role="switch" aria-checked="${flag('cb')}" aria-label="Color-blind safe colors" data-act="flag" data-v="cb"></button></div>
     <div class="togrow"><div class="nm">Bold text<small>Heavier letters, easier without readers.</small></div>

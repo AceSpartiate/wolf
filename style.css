@@ -307,9 +307,25 @@ html.night .bigdie svg circle, html.night .faces button svg circle { fill: #ffe1
 html.night .faces button.on { background: #333; }
 html.night table, html.night th, html.night td { color: #ffe14d; border-color: #ffe14d; }
 
+/* Red on black (12-09, owner: "Red/White and Red/Black"): the Night layout in bright red; #ff5a5a on black = 6.9:1. */
+html.rb { --bg: #000; --bg2: #000; --card: #000; --ink: #ff5a5a; --muted: #ff5a5a; --line: #ff5a5a; --win: #7dff9a; --red: #ffad5c; --green: #000; }
+html.rb .card, html.rb .hero, html.rb dialog { border: 2px solid #ff5a5a; box-shadow: none; }
+html.rb .hero { background: #000; color: #ff5a5a; }
+html.rb .hero .vid { color: #ff5a5a; border: 2px solid #ff5a5a; background: #000; }
+html.rb .card h2, html.rb .hint, html.rb .card small, html.rb .togrow .nm small, html.rb .top, html.rb .top .sub, html.rb .hint.onbg, html.rb .hero * { color: #ff5a5a !important; opacity: 1 !important; }
+html.rb .chip, html.rb .faces button, html.rb .step, html.rb .mini, html.rb .field input, html.rb select, html.rb .field .mv, html.rb .pbtn,
+html.rb .nine, html.rb .pars button, html.rb .team, html.rb .money div, html.rb dialog .acts button, html.rb .bigdie, html.rb .ghost, html.rb .iconbtn,
+html.rb .strip button, html.rb .bar button, html.rb .rollbtn { background: #000; color: #ff5a5a; border: 2px solid #ff5a5a; box-shadow: none; }
+html.rb .chip.on, html.rb .nine.on, html.rb .strip button.cur, html.rb .bar button.go, html.rb .rollbtn, html.rb .iconbtn.on { background: #ff5a5a; color: #000; }
+html.rb .bar { background: #000; border-top: 2px solid #ff5a5a; }
+html.rb .lb .pl, html.rb .field .num { background: #ff5a5a; color: #000; }
+html.rb .bigdie svg circle, html.rb .faces button svg circle { fill: #ff5a5a; }
+html.rb .faces button.on { background: #333; }
+html.rb table, html.rb th, html.rb td { color: #ff5a5a; border-color: #ff5a5a; }
+
 /* Color-blind safe (12-09): 1 man in 12 cannot split green from red; blue = win, orange = loss, in every scheme. */
 html.cb { --win: #0057c2 !important; --red: #c24e00 !important; }
-html.cb.night { --win: #7fb8ff !important; --red: #ffad5c !important; }
+html.cb.night, html.cb.rb { --win: #7fb8ff !important; --red: #ffad5c !important; }
 
 /* Bold text (12-09) */
 html.bold body { font-weight: 600; }
