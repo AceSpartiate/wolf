@@ -331,3 +331,10 @@ html.cb.night, html.cb.rb { --win: #7fb8ff !important; --red: #ffad5c !important
 html.bold body { font-weight: 600; }
 html.bold .hint, html.bold small, html.bold td, html.bold input { font-weight: 600; }
 .card h2.sub2 { margin-top: 14px; }
+
+/* Easy to read card folds (12-10) */
+.easyhead { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 6px 0; background: none; color: inherit; font: inherit; }
+.easyhead b { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.easyhead small { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
+.easyhead i { font-style: normal; font-size: 22px; line-height: 1; }
+.easycard.open .easyhead { margin-bottom: 8px; }
