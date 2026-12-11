@@ -30,7 +30,9 @@ export function scoreRound(round) {
     const N = round.noDie ?? (round.last3 ? 3 : 0);
     const last3 = N > 0 && h > 18 - N;
     // V: roller (1-based)
-    let roller, tie = false;
+    let roller, tie = false, tied = [];
+    // tied (12-11): everyone level for most down on a no-die hole, in tee order; the app's roll-off screen settles it
+    if (last3) { const m = Math.min(...cum); for (let s = 1; s <= n; s++) if (cum[s - 1] === m) tied.push(s); if (tied.length < 2) tied = []; }
     if (!last3) roller = ((h - 1) % n) + 1;
     else if (Number.isInteger(H.die) && H.die >= 1 && H.die <= n) roller = H.die;
     else {
@@ -73,7 +75,7 @@ export function scoreRound(round) {
       money[p - 1] = (onR ? winner === 'R' : winner === 'O') ? pool / sz : -pool / sz;
     }
     money.forEach((m, i) => { if (m !== null) cum[i] += m; });
-    out.push({ hole: h, par, last3, roller, tie, die, picks, mode, partner, allIn, valid, winner, gross, base, betX, wolfX, pool, money,
+    out.push({ hole: h, par, last3, roller, tie, tied, die, picks, mode, partner, allIn, valid, winner, gross, base, betX, wolfX, pool, money,
       label: label(P, roller, partner, mode, winner, tier, betX, picks, die, n, last3, tie, H, gross) });
     prevRoller = roller;
   }

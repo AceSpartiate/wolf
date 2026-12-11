@@ -107,6 +107,8 @@ function renderView() {
   if (S.view === 'club') return NC ? clubView() : courseView();
   if (S.view === 'editcourse') return editCourseView();
   if (S.view === 'atasc') return atascView();
+  if (S.view === 'rolloff') return rolloffView();
+  if (S.view === 'final') return finalView();
   return holeView();
 }
 
@@ -160,12 +162,100 @@ function setupView() {
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>`;
 }
 
+/* Roll-off (owner 12-11): players tied for most down on a no-die hole roll for it. Tap which tied player calls (same chips
+   as the overrule), they call Evens or Odds (the other gets the rest), one roll (app die or the number you rolled) decides.
+   Three or more tied = knockout pairs in tee order: the winner rolls off against the next tied player. The winner picks on
+   that hole only; the next hole re-checks the money. Kept per hole in H.ro = { tied, steps: [{ caller, call, roll }], win };
+   the winner goes into H.die (the overrule field), so the rules engine needs nothing new. */
+const parity = (k) => k % 2 ? 'odd' : 'even';
+const roStale = (h, H) => !!H.ro && H.ro.tied.join() !== h.tied.join();
+function roPlay(h, H) {
+  const st = H.ro && !roStale(h, H) ? H.ro.steps : [], out = [];
+  let champ = h.tied[0];
+  for (let k = 1; k < h.tied.length; k++) {
+    const s = st[k - 1] || {}, a = champ, b = h.tied[k];
+    const win = s.roll ? (parity(s.roll) === s.call ? s.caller : s.caller === a ? b : a) : 0;
+    out.push({ a, b, caller: s.caller || 0, call: s.call || null, roll: s.roll || 0, win });
+    if (!win) return { steps: out, win: 0 };
+    champ = win;
+  }
+  return { steps: out, win: champ };
+}
+function roStep(h, H, f) {   // change the current pair's step, starting the roll-off fresh if the tie changed
+  if (!H.ro || roStale(h, H)) H.ro = { tied: h.tied.slice(), steps: [], win: 0 };
+  const G = roPlay(h, H), k = G.steps.findIndex(x => !x.win); if (k < 0) return;
+  H.ro.steps[k] = { ...(H.ro.steps[k] || { caller: 0, call: null, roll: 0 }) }; f(H.ro.steps[k]);
+  H.ro.steps.length = k + 1;
+  const W = roPlay(h, H).win;
+  if (W) { if (H.die !== W) H.pick = null; H.die = W; H.ro.win = W; H.roSkip = false; }
+}
+function rolloffView() {
+  const R = scoreRound(round()), h = R.holes[S.cur], H = S.holes[S.cur], P = S.players, nm = (i) => esc(P[i - 1]);
+  if (!h.tied.length) { S.view = 'hole'; return holeView(); }
+  const G = roPlay(h, H), cur = G.steps.find(x => !x.win), many = h.tied.length > 2;
+  const down = R.holes.slice(0, S.cur).reduce((t, x) => t + (x.money[h.tied[0] - 1] || 0), 0);
+  let html = `<div class="top"><div><h1>Roll-off</h1><div class="sub">Hole ${S.cur + 1} · tied for most down</div></div>
+    <button class="iconbtn" data-act="view" data-v="hole">Hole ${S.cur + 1}</button></div>
+  <div class="card"><h2>Tied at ${money(down)}</h2><p class="rotied">${h.tied.map(nm).join(' · ')}</p>
+    <p class="hint">${many ? 'Knockout: the first two roll off, then the winner rolls off against the next one, until one is left.' : 'One roll decides.'} The winner picks on this hole only.</p></div>`;
+  G.steps.filter(x => x.win).forEach((x, k) => { html += `<div class="card rodone"><h2>${many ? `Roll ${k + 1}: ` : ''}${nm(x.a)} vs ${nm(x.b)}</h2>
+    <p style="margin:0">${nm(x.caller)} called ${x.call}s. Rolled <b>${x.roll}</b>, ${parity(x.roll)}: <b>${nm(x.win)} wins</b>.</p></div>`; });
+  if (cur) {
+    const k = G.steps.indexOf(cur), other = cur.caller === cur.a ? cur.b : cur.a;
+    html += `<div class="card"><h2>${many ? `Roll ${k + 1} of ${G.steps.length}: ` : ''}${nm(cur.a)} vs ${nm(cur.b)}</h2>
+      <p class="hint" style="margin:0 0 8px">Who calls evens or odds?</p>
+      <div class="chips">${[cur.a, cur.b].map(i => `<button class="chip ${cur.caller === i ? 'on' : ''}" data-act="rocaller" data-k="${i}">${nm(i)}</button>`).join('')}</div>
+      ${cur.caller ? `<p class="hint" style="margin:14px 0 8px">${nm(cur.caller)} calls</p><div class="chips">
+        ${['even', 'odd'].map(v => `<button class="chip ${cur.call === v ? 'on' : ''}" data-act="rocall" data-v="${v}">${v === 'even' ? 'Evens' : 'Odds'}</button>`).join('')}</div>
+        ${cur.call ? `<p class="hint">${nm(other)} gets ${cur.call === 'even' ? 'odds' : 'evens'}.</p>` : ''}` : ''}</div>`;
+    if (cur.call) html += `<div class="card"><h2>Roll</h2>
+      <div class="dierow"><div class="bigdie ${rolling ? 'rolling' : ''}" id="bigdie">${die(null)}</div>
+        <button class="rollbtn" data-act="roroll" ${rolling ? 'disabled' : ''}>🎲 Roll for me</button></div>
+      <p class="or">or tap the number you rolled</p>
+      <div class="faces">${[1, 2, 3, 4, 5, 6].map(k => `<button data-act="rodie" data-k="${k}" aria-label="${k}">${die(k)}</button>`).join('')}</div></div>`;
+  } else html += `<div class="card result"><div class="big">${nm(G.win)} picks on hole ${S.cur + 1}</div></div>
+    <button class="primary" data-act="view" data-v="hole">Go to hole ${S.cur + 1}</button>`;
+  if (H.ro && H.ro.steps.length && !roStale(h, H)) html += `<button class="ghost" data-act="roredo">Start the roll-off over</button>`;
+  if (!G.win) html += `<button class="ghost" data-act="roskip">Skip it: next in tee order picks</button>`;
+  $app.innerHTML = html;
+}
+
+/* Finish round (owner 12-11): a button on the money board and on hole 18, with a confirm. A finished round is locked
+   (any change asks to reopen it first), shows Final results, and sends its leaderboard rows at once. Finishing early
+   (rain, dark) is allowed; only players with all 18 holes post to the leaderboards, as before. */
+const fdate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); };
+function finalView() {
+  if (!S.done) { S.view = 'hole'; return holeView(); }
+  const R = scoreRound(round()), n = R.n, P = S.players.slice(0, n);
+  const order = P.map((p, i) => i).sort((a, b) => R.totals[b] - R.totals[a]);
+  const played = R.holes.filter(h => h.winner).length;
+  const full = P.map((_, i) => S.holes.every(h => h.scores[i] != null));
+  const gross = P.map((_, i) => S.holes.reduce((s, h) => s + (h.scores[i] || 0), 0));
+  const toPar = (i) => { const d = gross[i] - parTot(par()); return d === 0 ? 'E' : d > 0 ? '+' + d : String(d); };
+  const lbNote = full.every(Boolean) ? 'Gross and money go to the course leaderboards (sent as soon as the phone has signal).'
+    : full.some(Boolean) ? 'Gross goes to the leaderboards for players with all 18 holes. Money posts only when everyone has all 18.'
+    : 'Rounds stopped early don’t post to the leaderboards.';
+  $app.innerHTML = `<div class="top"><div><h1>Final results</h1><div class="sub">${esc(course().name)} · ${fdate(S.done)}</div></div>
+    <button class="iconbtn" data-act="view" data-v="hole">Holes</button></div>
+  <div class="card"><h2>Round finished${played < 18 ? ` · ${played} of 18 holes settled` : ''}</h2>
+    ${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${gross[i] ? gross[i] + ' strokes' + (full[i] ? ` (${toPar(i)})` : '') : ''}</span></span>
+      <span class="amt ${cls(R.totals[i])}">${money(R.totals[i])}</span></div>`).join('')}
+    <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
+  <p class="hint onbg" style="color:#b9c9bf;text-align:center">${lbNote}</p>
+  <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
+  <button class="ghost" data-act="view" data-v="board">Money hole by hole</button>
+  <button class="ghost" data-act="view" data-v="lb">🏆 Leaderboards</button>
+  <button class="ghost" data-act="reopen">Reopen round (fix a score)</button>
+  <button class="ghost" data-act="newround">New round</button>`;
+}
+
 function holeView() {
   const R = scoreRound(round()), h = R.holes[S.cur], H = S.holes[S.cur], n = R.n, T = tee(), P = S.players;
   const name = (i) => esc(P[i - 1]);
   let html = `<div class="top"><div><h1>Wolf with Dice</h1><div class="sub">${T.name ? esc(T.name) + ' tees' : esc(course().name)}</div></div>
     <button class="iconbtn" data-act="view" data-v="setup">Setup</button></div>
   <div class="strip">${R.holes.map((x, i) => `<button data-act="go" data-i="${i}" class="${i === S.cur ? 'cur' : x.winner ? 'done' : ''}">${i + 1}</button>`).join('')}</div>
+  ${S.done ? `<button class="donebar" data-act="view" data-v="final">✓ Round finished · Final results ▶</button>` : ''}
   <div class="hero"><div class="no">${h.hole}<small>Par ${h.par}</small></div>
     <div class="facts">${T.yds ? `<span><b>${T.yds[S.cur]}</b>yds</span>` : ''}${T.hcp ? `<span><b>${T.hcp[S.cur]}</b>hcp</span>` : ''}</div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
@@ -185,8 +275,12 @@ function holeView() {
       <div class="faces">${[1, 2, 3, 4, 5, 6].map(k => `<button data-act="die" data-k="${k}" class="${d === k ? 'on' : ''}" aria-label="${k}">${die(k)}</button>`).join('')}</div>
       <p class="hint">${why}</p></div>`;
   } else {
-    html += `<div class="card"><h2>Who picks</h2>
-      <p class="hint" style="margin:0 0 10px">${name(h.roller)} ${H.die ? 'was chosen by hand' : 'is the most money down' + (h.tie ? ' (tied: next in tee order after the last roller)' : '')}.</p>
+    const G = h.tied.length ? roPlay(h, H) : null, won = G && G.win && H.die === G.win && !roStale(h, H);
+    const ro = !h.tied.length ? '' : won ? `<div class="robox"><span>${name(G.win)} won the roll-off.</span><button class="chip" data-act="view" data-v="rolloff">See it</button></div>`
+      : roStale(h, H) && H.ro.win && H.die === H.ro.win ? `<div class="robox warn"><span>⚠ Money before this hole changed. Tied now: ${h.tied.map(name).join(' · ')}.</span><button class="chip" data-act="roredo">Redo roll-off</button></div>`
+      : `<div class="robox"><span>Tied for most down: ${h.tied.map(name).join(' · ')}.</span><button class="chip on" data-act="view" data-v="rolloff">Roll off</button></div>`;
+    html += `<div class="card"><h2>Who picks</h2>${ro}
+      <p class="hint" style="margin:0 0 10px">${name(h.roller)} ${won ? 'won the roll-off' : H.die ? 'was chosen by hand' : 'is the most money down' + (h.tie ? ' (tied: next in tee order after the last roller)' : '')}.</p>
       <div class="chips"><button class="chip ${!H.die ? 'on' : ''}" data-act="over" data-k="0">Auto</button>
       ${P.slice(0, n).map((p, i) => `<button class="chip ${H.die === i + 1 ? 'on' : ''}" data-act="over" data-k="${i + 1}">${esc(p)}</button>`).join('')}</div>
       <p class="hint">Tap a name to overrule it (coin flip, etc.).</p></div>`;
@@ -228,6 +322,7 @@ function holeView() {
     const need = !h.valid && (H.die != null || h.last3) && h.picks && !H.pick ? `Waiting on ${name(h.roller)}’s pick.` : !h.mode ? (h.last3 ? '' : 'Waiting on the die.') : !h.allIn ? 'Money shows when every score is in.' : '';
     if (need) html += `<p class="hint onbg" style="color:#b9c9bf;text-align:center">${need}</p>`;
   }
+  if (S.cur === 17 && !S.done) html += `<button class="primary finish" data-act="finish">Finish round</button>`;
   html += `<div class="bar"><div class="in"><button data-act="go" data-i="${S.cur - 1}" ${S.cur === 0 ? 'disabled' : ''}>◀</button>
     <button data-act="view" data-v="board"><span class="dl">$ </span>Board</button>
     <button data-act="view" data-v="card">Card</button>
@@ -249,6 +344,7 @@ function boardView() {
     ${R.holes.map((h, i) => `<tr data-act="go" data-i="${i}"><td>${h.hole}</td>${P.map((_, k) => `<td class="${cls(h.money[k])}">${money(h.money[k])}</td>`).join('')}</tr>`).join('')}</table></div>
   <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>
+  ${S.done ? '<button class="ghost" data-act="view" data-v="final">Final results</button>' : '<button class="primary finish" data-act="finish">Finish round</button>'}
   <button class="ghost" data-act="newround">New round</button>`;
 }
 
@@ -495,7 +591,7 @@ function rulesView() {
     <p><b>Six players:</b> every roll names a player, so the roller never chooses. <b>Five players:</b> a 6 lets the roller pick. <b>Four players:</b> a 5 means he picks as each player hits (take or pass right after each tee shot); a 6 means he sees every tee shot, then picks.</p>
     <p><b>Picking:</b> a partner, or Wolf (doubles the bet), or “forgot to pick” (left the tee without choosing: alone, no double, no ½ stroke).</p>
     <p><b>Scoring:</b> lowest gross on each side is the best ball. Ties push.</p>
-    <p><b>No-die finish (optional):</b> no die on the last 3 holes (16–18), or only the last 2 (17–18). The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: the tied player who comes next after the last roller picks.</p></div>
+    <p><b>No-die finish (optional):</b> no die on the last 3 holes (16–18), or only the last 2 (17–18). The most-down player picks after tee shots and sets the bet: Double on 16 (five or six players) and 17, Double or Triple on 18. Tied for most down: a roll-off. One tied player calls evens or odds, one roll decides, and the winner picks that hole. Three or more tied: knockout pairs, the winner rolls the next. (Or skip it: the tied player next after the last roller picks.)</p></div>
   <div class="card"><h2>Payouts per player${payDefault() ? '' : ' (this round)'}</h2><table class="grid">
     <tr><th></th><th>3-man team or each Wolf opponent</th><th>2-man team</th></tr>
     ${TIERS.map((l, k) => `<tr><td>${tierName(k)}</td><td>${usd(S.pay[k])}</td><td>${usd(S.pay[k] * 1.5)}</td></tr>`).join('')}</table>
@@ -716,13 +812,13 @@ function confirmBox(msg, ok) {
   d.onclick = (e) => { const x = e.target.dataset.x; if (!x) return; d.close(); if (x === 'yes') ok(); };
   d.showModal();
 }
-function roll() {
+function roll(done = setDie) {
   if (rolling) return;
   rolling = true; render();
   const el = () => document.getElementById('bigdie');
   let t = 0; const iv = setInterval(() => { if (el()) el().innerHTML = die(1 + Math.floor(Math.random() * 6)); if (++t > 9) {
     clearInterval(iv); const a = new Uint8Array(1); do crypto.getRandomValues(a); while (a[0] >= 252);
-    rolling = false; setDie(1 + (a[0] % 6)); if (navigator.vibrate) navigator.vibrate(30); } }, 70);
+    rolling = false; done(1 + (a[0] % 6)); if (navigator.vibrate) navigator.vibrate(30); } }, 70);
 }
 function setDie(k) {
   const H = S.holes[S.cur]; H.die = k;
@@ -734,9 +830,28 @@ function setDie(k) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, H = S.holes[S.cur];
+  const LOCKED = ['sc', 'roll', 'die', 'over', 'pick', 'bet', 'nodie', 'pay', 'payreset', 'acepar', 'rocaller', 'rocall', 'rodie', 'roroll', 'roredo', 'roskip', 'start'];
+  if (S.done && LOCKED.includes(a)) return confirmBox('This round is finished, so it’s locked. Reopen it to make a change?', () => { S.done = null; save(); render(); });
+  const hh = () => scoreRound(round()).holes[S.cur];
   if (a === 'view') { if (['rules', 'lb'].includes(b.dataset.v)) back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
   else if (a === 'back') S.view = back === 'rules' ? 'hole' : back;
-  else if (a === 'go') { const i = +b.dataset.i; if (i < 0 || i > 17) return; S.cur = i; S.view = 'hole'; window.scrollTo(0, 0); }
+  else if (a === 'go') { const i = +b.dataset.i; if (i < 0 || i > 17) return; S.cur = i; S.view = 'hole'; window.scrollTo(0, 0);
+    // a tie for most down opens the roll-off once the hole before is settled (not when it was settled by hand or skipped)
+    const R = scoreRound(round()), Hn = S.holes[i];
+    if (!S.done && R.holes[i].tied.length && !Hn.die && !Hn.roSkip && (i === 0 || R.holes[i - 1].winner)) S.view = 'rolloff'; }
+  else if (a === 'rocaller') roStep(hh(), H, x => { if (x.caller !== +b.dataset.k) { x.caller = +b.dataset.k; x.call = null; x.roll = 0; } });
+  else if (a === 'rocall') roStep(hh(), H, x => { x.call = b.dataset.v; x.roll = 0; });
+  else if (a === 'rodie') roStep(hh(), H, x => { x.roll = +b.dataset.k; });
+  else if (a === 'roroll') return roll(k => { roStep(hh(), S.holes[S.cur], x => { x.roll = k; }); save(); render(); });
+  else if (a === 'roredo') { if (H.ro && H.die === H.ro.win) H.die = null; H.ro = null; H.roSkip = false; S.view = 'rolloff'; }
+  else if (a === 'roskip') { H.roSkip = true; S.view = 'hole'; }
+  else if (a === 'finish') {
+    const k = scoreRound(round()).holes.filter(x => x.winner).length;
+    return confirmBox(k === 18 ? 'Finish the round? Scores lock and the final money goes to the leaderboards. You can reopen it if something’s wrong.'
+      : `Only ${k} of 18 holes are settled. Finish the round here anyway? Scores lock. You can reopen it if something’s wrong.`,
+      () => { S.done = new Date().toLocaleDateString('en-CA'); S.view = 'final'; save(); flush(); render(); window.scrollTo(0, 0); });
+  }
+  else if (a === 'reopen') return confirmBox('Reopen the round? Scores can be changed again. A fixed score also updates the leaderboards.', () => { S.done = null; S.view = 'hole'; save(); render(); });
   else if (a === 'roll') return roll();
   else if (a === 'die') return setDie(H.die === +b.dataset.k ? null : +b.dataset.k);
   else if (a === 'over') H.die = +b.dataset.k || null;
@@ -841,6 +956,7 @@ document.addEventListener('change', (e) => {
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-q]')) { e.preventDefault(); doSearch(); } });
 if (['editcourse', 'course', 'atasc'].includes(S.view)) S.view = 'setup';
+if (S.view === 'rolloff' && rolling) S.view = 'hole';
 if (S.view === 'lb' || S.view === 'scard') S.view = 'setup';
 flush();   // send any scores or courses that were waiting for signal
 savedCourses().filter(c => !SH[c.id]).forEach(c => shareCourse(c));   // courses added before sharing existed: share them now
