@@ -846,10 +846,20 @@ document.addEventListener('click', (e) => {
   else if (a === 'roredo') { if (H.ro && H.die === H.ro.win) H.die = null; H.ro = null; H.roSkip = false; S.view = 'rolloff'; }
   else if (a === 'roskip') { H.roSkip = true; S.view = 'hole'; }
   else if (a === 'finish') {
-    const k = scoreRound(round()).holes.filter(x => x.winner).length;
-    return confirmBox(k === 18 ? 'Finish the round? Scores lock and the final money goes to the leaderboards. You can reopen it if something’s wrong.'
-      : `Only ${k} of 18 holes are settled. Finish the round here anyway? Scores lock. You can reopen it if something’s wrong.`,
-      () => { S.done = new Date().toLocaleDateString('en-CA'); S.view = 'final'; save(); flush(); render(); window.scrollTo(0, 0); });
+    // 12-11 owner: "All the scores are entered, but it's saying there's one missing?" -> name each unsettled hole and why
+    const R = scoreRound(round()), open = R.holes.filter(x => !x.winner), H2 = (x) => S.holes[x.hole - 1];
+    const why = (x) => !x.allIn ? 'a score is missing' : x.picks && !H2(x).pick ? `${esc(S.players[x.roller - 1])} hasn’t picked`
+      : !x.mode ? (x.last3 ? 'no pick yet' : 'no die roll entered') : !x.valid ? esc(x.label) : 'not settled';
+    const fin = () => { S.done = new Date().toLocaleDateString('en-CA'); S.view = 'final'; save(); flush(); render(); window.scrollTo(0, 0); };
+    if (!open.length) return confirmBox('Finish the round? Scores lock and the final money goes to the leaderboards. You can reopen it if something’s wrong.', fin);
+    const d = document.getElementById('dlg'), first = open[0].hole - 1;
+    document.getElementById('dlgBody').innerHTML = `<p style="margin:0 0 8px;font-size:17px"><b>${open.length === 1 ? `Hole ${open[0].hole} isn’t settled yet` : `${open.length} holes aren’t settled yet`}</b>, so ${open.length === 1 ? 'its' : 'their'} money isn’t counted:</p>
+      <ul style="margin:0 0 6px;padding-left:20px;font-size:16px">${open.slice(0, 5).map(x => `<li>Hole ${x.hole}: ${why(x)}</li>`).join('')}${open.length > 5 ? `<li>…and ${open.length - 5} more</li>` : ''}</ul>
+      <div class="acts"><button class="dang" data-x="go" style="background:var(--gold);color:#3a2a00">Go to hole ${first + 1}</button></div>
+      <div class="acts"><button data-x="no">Cancel</button><button class="dang" data-x="yes">Finish anyway</button></div>`;
+    d.onclick = (e) => { const x = e.target.dataset.x; if (!x) return; d.close();
+      if (x === 'yes') fin(); else if (x === 'go') { S.cur = first; S.view = 'hole'; save(); render(); window.scrollTo(0, 0); } };
+    return d.showModal();
   }
   else if (a === 'reopen') return confirmBox('Reopen the round? Scores can be changed again. A fixed score also updates the leaderboards.', () => { S.done = null; S.view = 'hole'; save(); render(); });
   else if (a === 'roll') return roll();
