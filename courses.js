@@ -14,12 +14,12 @@ export const HOLE_VIDEOS = { liberty: ["zaTxq-YjDzg", "5xzF7HNNzJ8", "ajcZdFEFcT
   // Eagle Pointe 2026-12-08 (Blue-tee videos, 15-18 on the 4-4-3-5 card), from Hole Guide Pipeline/courses/eagle-pointe/work/yt_ledger.json
   "nb-eagle-pointe-golf-club": ["9QAzBiSrLPI", "BPCq3h1l1uc", "op3-AS2Qx_A", "HCNOBN_a_9M", "ZGZI7awcs68", "GCVr8kkw4Sw", "8j1pQdUoUgA", "HN8tAMw8HIc", "XMqVioQeqRA", "CuGPpPaeagE", "zZROKZ7ydws", "0TQQM5nHCqs", "XUXtYU3EphI", "aabWTCmGl0E", "KUdSMlc4n9U", "u-M4HOPLqD4", "EnsQEqTwpNk", "4pUzw1HR3c0"],
   // Highland Pines 2026-12-13 (Masters-tee videos), from Hole Guide Pipeline/courses/highland-pines/work/yt_ledger.json
-  "nb-highland-pines-golf-club": ["q4XAK3jQYEQ", "bP6x-zckBL4", "jelF2jGTDEE", "YuWpEEFQOzQ", "_H7yzRY_L5E", "pyefrwT_Lho", "j3SM-xfJ37A", "V_yR9rJUKwo", "6kHIfXzWINA", "dDg2WP5GjcE", "", "pI8bM5EybVM", "V2wcYev8XUA", "NLOKqMfbbAo", "", "htHJNS0Yll4", "", ""] };
+  "nb-highland-pines-golf-club": ["q4XAK3jQYEQ", "bP6x-zckBL4", "jelF2jGTDEE", "YuWpEEFQOzQ", "_H7yzRY_L5E", "pyefrwT_Lho", "j3SM-xfJ37A", "V_yR9rJUKwo", "6kHIfXzWINA", "dDg2WP5GjcE", "Uf-u5jkcxW4", "pI8bM5EybVM", "V2wcYev8XUA", "NLOKqMfbbAo", "m3FN_89tBV0", "htHJNS0Yll4", "RFcVFQOiRM0", "KF9Ykv0b3iQ"] };
 // Atascocita 2026-12-08, per nine (Blue-tee videos), from Atascocita Hole Guides/work/yt_ledger.json. A round's course
 // is a front/back pair (atascocita.js), so hole i < 9 is the front nine's hole i+1, else the back nine's.
 export const NINE_VIDEOS = {"Pinehurst": ["TGmKr2OPVZU", "Egp8Fi1bAys", "wRTox52A3ys", "rkm5qseZTFk", "fb50hVpeXoM", "mjfGn7towZI", "1GP5iXc-snU", "I6Ayw0nTm34", "KSQfn3NReCs"], "Point": ["TcSndQgU4bA", "-jBuUuovyts", "Rp5ro-OGJOA", "52fWeEC366c", "57alINMeMu4", "_itiIaK0BZo", "C_UnfScGnwE", "PAuTgUhyWoY", "qYe_mSCJIb0"], "Shores": ["ruHt6Yfvk2g", "QQ8CvU1-ASk", "S41jHhCONzw", "a10D2N5R6rs", "Y4Xh5CJODRo", "ibDhH6pmvBU", "5_BfHn3P1-U", "YIAz84xVm54", "gzKAXsc05xQ"]};
 // Yardage-book cuts (2026-12-13, Highland Pines first): the same hole guide with exact numbers on screen + the book page.
-export const YB_VIDEOS = {"nb-highland-pines-golf-club": ["d9KZo2x0FJ8", "8MjA6K5E3Xk", "pGf_JX9KAw8", "T4cAMH4S03o", "s4EKNJ7EeuQ", "2j4n7m4ESWE", "3tQa7Z2DbwA", "Qm6huSWa1ts", "7K7Uq8WF8Qk", "0s8YrTzTfq4", "", "aKJqXp9Q1xk", "z19GRCNn92k", "N1_cMicbck8", "", "xJrzzM9GAVc", "", ""]};
+export const YB_VIDEOS = {"nb-highland-pines-golf-club": ["d9KZo2x0FJ8", "8MjA6K5E3Xk", "pGf_JX9KAw8", "T4cAMH4S03o", "s4EKNJ7EeuQ", "2j4n7m4ESWE", "3tQa7Z2DbwA", "Qm6huSWa1ts", "7K7Uq8WF8Qk", "0s8YrTzTfq4", "O63ZCz8a8ew", "aKJqXp9Q1xk", "z19GRCNn92k", "N1_cMicbck8", "ZGcRwKee5-4", "xJrzzM9GAVc", "-JzHuSUqksE", "HEaMpDT4VdM"]};
 export function holeYB(c, i) { return (YB_VIDEOS[c.id] || [])[i] || ''; }
 export function holeVideo(c, i) {   // YouTube id for hole index i of course c, or ''
   if (c.group === 'atascocita' && c.front && c.back) return (NINE_VIDEOS[i < 9 ? c.front : c.back] || [])[i % 9] || '';
