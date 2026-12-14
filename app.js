@@ -1,7 +1,7 @@
 /* Wolf with Dice: phone app UI. Rules live in wolf.js (checked against the Google Sheet); this file only shows and edits a round.
    The round is saved on this phone (localStorage) after every tap, so closing the app or losing signal loses nothing. */
 import { scoreRound, PAY } from './wolf.js';
-import { LIBERTY, holeVideo, greenRead, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
+import { LIBERTY, holeVideo, holeYB, greenRead, CREDIT, allCourses, savedCourses, saveCourse, removeCourse, searchCourses, fetchCourse, checkPars, blankCourse } from './courses.js';
 import { atascocita, NINE_NAMES, ninePar, ATASC_NAME, ATASC_PLACE } from './atascocita.js';
 import { NEARBY, NEARBY_CLUBS } from './nearby.js';
 import { track, flush, fetchBoard, boardKey, sharedCourses, shareCourse, refreshShared } from './leaderboard.js';
@@ -260,6 +260,7 @@ function holeView() {
     <div class="facts">${T.yds ? `<span><b>${T.yds[S.cur]}</b>yds</span>` : ''}${T.hcp ? `<span><b>${T.hcp[S.cur]}</b>hcp</span>` : ''}</div>
     <div class="roller"><div class="lab">${h.last3 ? 'Picks' : 'Rolls'}</div><div class="who">${name(h.roller)}</div></div>
     ${holeVideo(course(), S.cur) || greenRead(course(), S.cur) ? `<div class="pills">${holeVideo(course(), S.cur) ? `<a class="vid" href="https://youtu.be/${holeVideo(course(), S.cur)}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">How to play it<small>Hole guide video</small></span></a>` : ''}
+      ${holeYB(course(), S.cur) ? `<a class="vid" href="https://youtu.be/${holeYB(course(), S.cur)}" target="_blank" rel="noopener"><span class="pl"></span><span class="t">Exact numbers<small>Yardage book video</small></span></a>` : ''}
       ${greenRead(course(), S.cur) ? `<button class="vid gr" data-act="green"><span class="pl gpl"></span><span class="t">Green read<small>Lidar slopes</small></span></button>` : ''}</div>` : ''}
     ${h.last3 ? `<span class="tag">Last ${S.noDie} · no die${h.tie ? ' · tie for most down' : ''}</span>` : ''}</div>`;
 

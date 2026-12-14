@@ -142,10 +142,29 @@
     {
      "name": "Forward",
      "gender": "F",
-     "yards": null,
+     "yards": 5667,
      "rating": 72.1,
      "slope": 122,
-     "yds": null
+     "yds": [
+      327,
+      312,
+      343,
+      181,
+      303,
+      449,
+      276,
+      113,
+      473,
+      334,
+      366,
+      136,
+      350,
+      337,
+      444,
+      349,
+      148,
+      426
+     ]
     },
     {
      "name": "First",
@@ -177,10 +196,29 @@
     {
      "name": "First",
      "gender": "F",
-     "yards": null,
+     "yards": 4999,
      "rating": 68.4,
      "slope": 114,
-     "yds": null
+     "yds": [
+      298,
+      266,
+      318,
+      160,
+      219,
+      410,
+      256,
+      97,
+      433,
+      291,
+      317,
+      107,
+      311,
+      297,
+      402,
+      309,
+      120,
+      388
+     ]
     }
    ],
    "hcp_men": [
@@ -224,10 +262,12 @@
     16
    ],
    "sources": [
+    "https://golfhighlandpines.com/wp-content/uploads/2023/06/Scorecard-2023-Highland-Pines.pdf",
     "https://www.golfpass.com/courses/43448-highland-pines-golf-club/scorecard-and-layout",
-    "https://www.hole19golf.com/courses/highland-pines-golf-club"
+    "https://www.hole19golf.com/courses/highland-pines-golf-club",
+    "https://ncrdb.usga.org/courseTeeInfo?CourseID=32684"
    ],
-   "par_check": "GolfPass and Hole19 agree hole by hole; 36+36=72",
+   "par_check": "Club scorecard 2023 PDF (pars, yards, men/ladies hcp, ratings) = GolfPass = Hole19; ratings = USGA NCRDB (2026-12-13)",
    "confidence": "high"
   }
  ],
