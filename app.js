@@ -314,7 +314,7 @@ function finalView() {
   $app.innerHTML = `<div class="top"><div><h1>Final results</h1><div class="sub">${esc(course().name)} · ${fdate(S.done)}</div></div>
     <button class="iconbtn" data-act="view" data-v="hole">Holes</button></div>
   ${settleCard()}
-  <div class="card"><h2>Round finished${played < 18 ? ` · ${played} of 18 holes settled` : ''}</h2>
+  <div class="card"><h2>${S.skins.on && skinsMoney().live ? 'Wolf game' : 'Round finished'}${played < 18 ? ` · ${played} of 18 holes settled` : ''}</h2>
     ${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${gross[i] ? gross[i] + ' strokes' + (full[i] ? ` (${toPar(i)})` : '') : ''}</span></span>
       <span class="amt ${cls(WD[i])}">${money(WD[i])}</span></div>`).join('')}
     <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
