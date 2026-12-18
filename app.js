@@ -42,28 +42,41 @@ function skinsMoney() {   // only players who are in: a skin = the lone low amon
     if (who.length === 1) won[who[0]]++; });
   const K = won.reduce((a, b) => a + b, 0), each = sk.mode === 'pot' ? (K ? sk.pot * m / K : 0) : sk.per * (m - 1);
   const net = won.map((w, i) => !live || !inn[i] ? 0 : sk.mode === 'pot' ? (K ? w * each - sk.pot : 0) : w * sk.per * (m - 1) - (K - w) * sk.per);
-  return { n, m, inn, live, won, K, each, net };
+  return { n, m, inn, live, won, K, each, net, dol: wholeDollars(net) };   // dol = whole dollars, still balanced
 }
-/* Who pays who (owner 12-18): Wolf money + skins money per player, then the fewest payments that settle it
-   (biggest owed pays biggest owed-to first). Cents rounded. */
+/* Settle up (owner 12-18): Wolf and skins per player, then the fewest payments. "No one is using cents": each pot is rounded
+   to whole dollars on its own and still balances (largest remainder; a tie goes the payer's way, so a $7.50 / -$7.50 hole
+   becomes $7 / -$7). Totals = rounded Wolf + rounded skins, so every payment is whole dollars. Exact cents stay in the
+   hole-by-hole board and the leaderboards. */
+function wholeDollars(v) {
+  const f = v.map(x => Math.floor(x + 1e-9)); let d = Math.round(-f.reduce((a, b) => a + b, 0) + v.reduce((a, b) => a + b, 0));
+  v.map((x, i) => i).sort((a, b) => (v[b] - f[b]) - (v[a] - f[a]) || v[a] - v[b] || a - b).forEach(i => { if (d > 0 && v[i] - f[i] > 1e-9) { f[i]++; d--; } });
+  return f;
+}
 function settleUp() {
-  const R = scoreRound(round()), M = skinsMoney(), P = S.players.slice(0, R.n);
-  const tot = P.map((_, i) => Math.round(((R.totals[i] || 0) + (M.net[i] || 0)) * 100));
+  const R = scoreRound(round()), M = skinsMoney(), P = S.players.slice(0, R.n), sk = S.skins.on && M.live;
+  const wx = P.map((_, i) => R.totals[i] || 0), sx = P.map((_, i) => sk ? M.net[i] || 0 : 0);
+  const wolf = wholeDollars(wx), skins = wholeDollars(sx), tot = P.map((_, i) => wolf[i] + skins[i]);
+  const rounded = wx.some((x, i) => Math.abs(x - wolf[i]) > 1e-9) || sx.some((x, i) => Math.abs(x - skins[i]) > 1e-9);
   const cr = tot.map((v, i) => [i, v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const db = tot.map((v, i) => [i, -v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   const pays = [];
   for (let a = 0, c = 0; a < db.length && c < cr.length;) {
-    const x = Math.min(db[a][1], cr[c][1]); pays.push({ from: db[a][0], to: cr[c][0], amt: x / 100 });
+    const x = Math.min(db[a][1], cr[c][1]); pays.push({ from: db[a][0], to: cr[c][0], amt: x });
     db[a][1] -= x; cr[c][1] -= x; if (!db[a][1]) a++; if (!cr[c][1]) c++;
   }
-  return { P, tot: tot.map(v => v / 100), wolf: R.totals, skins: M.net, pays, M };
+  return { P, sk, wolf, skins, tot, pays, rounded, M };
 }
 function settleCard() {
   if (S.players.length < 4) return '';
-  const X = settleUp(), sk = S.skins.on && X.M.live;
-  return `<div class="card"><h2>Who pays who</h2>
+  const X = settleUp(), order = X.P.map((_, i) => i).sort((a, b) => X.tot[b] - X.tot[a]);
+  const cell = (v) => `<td class="${cls(v)}">${money(v)}</td>`;
+  return `<div class="card settle"><h2>Settle up</h2>
+    <table class="grid"><tr><th>Player</th><th>Wolf</th>${X.sk ? '<th>Skins</th><th>Total</th>' : ''}</tr>
+    ${order.map(i => `<tr><td>${esc(X.P[i])}</td>${cell(X.wolf[i])}${X.sk ? (X.M.inn[i] ? cell(X.skins[i]) : '<td>–</td>') + `<td class="${cls(X.tot[i])}"><b>${money(X.tot[i])}</b></td>` : ''}</tr>`).join('')}</table>
+    <h2 class="sub2">Who pays who</h2>
     ${X.pays.length ? X.pays.map(p => `<div class="lb"><span class="nm"><b>${esc(X.P[p.from])}</b> pays <b>${esc(X.P[p.to])}</b></span><span class="amt">${usd(p.amt)}</span></div>`).join('') : '<p class="hint">Nobody owes anybody.</p>'}
-    <p class="hint">${sk ? 'Wolf and skins added together' : 'Wolf money'}${sk ? ': ' + X.P.map((p, i) => `${esc(p)} ${money(X.tot[i])}${X.M.inn[i] ? '' : ' (no skins)'}`).join(' · ') : ''}. Fewest payments that settle everyone.</p></div>`;
+    <p class="hint">Whole dollars${X.rounded ? ', rounded so it still balances (a half dollar goes the payer’s way)' : ''}. Fewest payments that settle everyone.</p></div>`;
 }
 const skinsSum = () => !S.skins.on ? 'Off' : (S.skins.out.length ? `${S.skins.out.length} out · ` : '') + (S.skins.mode === 'pot' ? `Everyone puts in ${usd(S.skins.pot)}` : `${usd(S.skins.per)} a skin from each player`);
 function skinsCard() {
@@ -71,11 +84,11 @@ function skinsCard() {
   const M = skinsMoney(), P = S.players.slice(0, M.n), order = P.map((_, i) => i).filter(i => M.inn[i]).sort((a, b) => M.net[b] - M.net[a] || M.won[b] - M.won[a]);
   if (!M.live) return `<div class="card"><h2>Skins</h2><p class="hint">Fewer than two players are in, so no skins this round.</p></div>`;
   const note = S.skins.mode === 'pot'
-    ? `Pot ${usd(S.skins.pot * M.m)} (${usd(S.skins.pot)} from each of ${M.m}). ${M.K ? `${M.K} skin${M.K > 1 ? 's' : ''}${S.done ? '' : ' so far'}, ${usd(M.each)} each.` : `No skins yet. If nobody wins one, everyone gets their ${usd(S.skins.pot)} back.`}`
+    ? `Pot ${usd(S.skins.pot * M.m)} (${usd(S.skins.pot)} from each of ${M.m}). ${M.K ? `${M.K} skin${M.K > 1 ? 's' : ''}${S.done ? '' : ' so far'}, ${Number.isInteger(M.each) ? usd(M.each) + ' each' : 'about ' + usd(Math.round(M.each)) + ' each, rounded to whole dollars'}.` : `No skins yet. If nobody wins one, everyone gets their ${usd(S.skins.pot)} back.`}`
     : `Each skin: every other player pays the winner ${usd(S.skins.per)} (${usd(M.each)} a skin).`;
   return `<div class="card"><h2>Skins · ${skinsSum()}</h2>${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span>
     <span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${M.won[i]} skin${M.won[i] === 1 ? '' : 's'}</span></span>
-    <span class="amt ${cls(M.net[i])}">${money(M.net[i])}</span></div>`).join('')}
+    <span class="amt ${cls(M.dol[i])}">${money(M.dol[i])}</span></div>`).join('')}
     <p class="hint">${note} Lone low gross among the players in wins a hole; ties = no skin.${M.m < M.n ? ` Not playing skins: ${P.filter((_, i) => !M.inn[i]).map(esc).join(', ')}.` : ''}</p></div>`;
 }   // Setup's Easy to read card starts folded (owner 12-10: not everyone needs it)
 const flag = (k) => localStorage.getItem('wolf.' + k + '.v1') === '1';
@@ -290,7 +303,7 @@ const fdate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new D
 function finalView() {
   if (!S.done) { S.view = 'hole'; return holeView(); }
   const R = scoreRound(round()), n = R.n, P = S.players.slice(0, n);
-  const order = P.map((p, i) => i).sort((a, b) => R.totals[b] - R.totals[a]);
+  const order = P.map((p, i) => i).sort((a, b) => R.totals[b] - R.totals[a]), WD = wholeDollars(P.map((_, i) => R.totals[i] || 0));
   const played = R.holes.filter(h => h.winner).length;
   const full = P.map((_, i) => S.holes.every(h => h.scores[i] != null));
   const gross = P.map((_, i) => S.holes.reduce((s, h) => s + (h.scores[i] || 0), 0));
@@ -300,12 +313,12 @@ function finalView() {
     : 'Rounds stopped early don’t post to the leaderboards.';
   $app.innerHTML = `<div class="top"><div><h1>Final results</h1><div class="sub">${esc(course().name)} · ${fdate(S.done)}</div></div>
     <button class="iconbtn" data-act="view" data-v="hole">Holes</button></div>
+  ${settleCard()}
   <div class="card"><h2>Round finished${played < 18 ? ` · ${played} of 18 holes settled` : ''}</h2>
     ${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${gross[i] ? gross[i] + ' strokes' + (full[i] ? ` (${toPar(i)})` : '') : ''}</span></span>
-      <span class="amt ${cls(R.totals[i])}">${money(R.totals[i])}</span></div>`).join('')}
+      <span class="amt ${cls(WD[i])}">${money(WD[i])}</span></div>`).join('')}
     <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
   ${skinsCard()}
-  ${settleCard()}
   <p class="hint onbg" style="color:#b9c9bf;text-align:center">${lbNote}</p>
   <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
   <button class="ghost" data-act="view" data-v="board">Money hole by hole</button>
@@ -455,7 +468,7 @@ function cardView() {
     <span class="amt">${toPar(g.toPar)}</span></div>`).join('') : '<p class="hint">No scores yet.</p>'}</div>
   <div class="card"><table class="grid card18"><tr><th>#</th><th class="par">Par</th>${P.map(p => `<th>${esc(p.slice(0, 5))}</th>`).join('')}<th>Low</th></tr>${body}
     <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${(S.skins.on && skinsMoney().live ? (skinsMoney().inn[i] ? skinsMoney().won[i] : '–') : skins[i]) || ''}</td>`).join('')}<td></td></tr>
-    ${S.skins.on ? (() => { const M = skinsMoney(); return `<tr class="tot"><td colspan="2">Skins $</td>${P.map((_, i) => `<td class="${cls(M.net[i])}">${M.inn[i] ? money(M.net[i]) : '–'}</td>`).join('')}<td></td></tr>`; })() : ''}</table>
+    ${S.skins.on ? (() => { const M = skinsMoney(); return `<tr class="tot"><td colspan="2">Skins $</td>${P.map((_, i) => `<td class="${cls(M.dol[i])}">${M.inn[i] ? money(M.dol[i]) : '–'}</td>`).join('')}<td></td></tr>`; })() : ''}</table>
     <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.${S.skins.on && S.skins.out.length ? ' Skins rows count only the players in skins (– = out), so they can differ from the gold marks.' : ''}</p></div>
   <button class="ghost" data-act="view" data-v="board">$ Money board</button>
   <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboards</button>`;
