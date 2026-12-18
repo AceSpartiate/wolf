@@ -26,7 +26,58 @@ const HKEY2 = 'wolf.scheme.v1', SCHEMES = { normal: 'Normal', hc: 'High contrast
 if (localStorage.getItem('wolf.hc.v1') === '1' && !localStorage.getItem(HKEY2)) localStorage.setItem(HKEY2, 'hc');
 const scheme = () => SCHEMES[localStorage.getItem(HKEY2)] ? localStorage.getItem(HKEY2) : 'normal';
 const hcOn = () => scheme() !== 'normal';
-let easyOpen = false;   // Setup's Easy to read card starts folded (owner 12-10: not everyone needs it)
+let easyOpen = false;
+/* Skins money (owner 12-18): Off, a pot (everyone puts in S.skins.pot, the pot is split by skins won; no skins = everyone gets
+   it back) or per skin (every other player pays the winner S.skins.per). Same skins as the scorecard: gross, own group, a lone
+   low wins, ties = no skin, no carryover. Kept apart from the Wolf money and the leaderboards. Setting carries to new rounds. */
+const SKD = { on: false, mode: 'pot', pot: 20, per: 2, out: [] };   // out = lower-case names who said no to skins
+let skinsOpen = false;
+const skinIn = (name) => !S.skins.out.includes(String(name).trim().toLowerCase());
+function skinsMoney() {   // only players who are in: a skin = the lone low among them
+  const n = Math.min(S.players.length, 6), sk = S.skins, inn = S.players.slice(0, n).map(skinIn), m = inn.filter(Boolean).length;
+  const won = Array(n).fill(0), live = sk.on && m >= 2;
+  if (live) S.holes.forEach(h => {
+    const sc = h.scores.slice(0, n); if (inn.some((x, i) => x && sc[i] == null)) return;
+    const lo = Math.min(...sc.filter((v, i) => inn[i])), who = sc.map((v, i) => inn[i] && v === lo ? i : -1).filter(i => i >= 0);
+    if (who.length === 1) won[who[0]]++; });
+  const K = won.reduce((a, b) => a + b, 0), each = sk.mode === 'pot' ? (K ? sk.pot * m / K : 0) : sk.per * (m - 1);
+  const net = won.map((w, i) => !live || !inn[i] ? 0 : sk.mode === 'pot' ? (K ? w * each - sk.pot : 0) : w * sk.per * (m - 1) - (K - w) * sk.per);
+  return { n, m, inn, live, won, K, each, net };
+}
+/* Who pays who (owner 12-18): Wolf money + skins money per player, then the fewest payments that settle it
+   (biggest owed pays biggest owed-to first). Cents rounded. */
+function settleUp() {
+  const R = scoreRound(round()), M = skinsMoney(), P = S.players.slice(0, R.n);
+  const tot = P.map((_, i) => Math.round(((R.totals[i] || 0) + (M.net[i] || 0)) * 100));
+  const cr = tot.map((v, i) => [i, v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const db = tot.map((v, i) => [i, -v]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const pays = [];
+  for (let a = 0, c = 0; a < db.length && c < cr.length;) {
+    const x = Math.min(db[a][1], cr[c][1]); pays.push({ from: db[a][0], to: cr[c][0], amt: x / 100 });
+    db[a][1] -= x; cr[c][1] -= x; if (!db[a][1]) a++; if (!cr[c][1]) c++;
+  }
+  return { P, tot: tot.map(v => v / 100), wolf: R.totals, skins: M.net, pays, M };
+}
+function settleCard() {
+  if (S.players.length < 4) return '';
+  const X = settleUp(), sk = S.skins.on && X.M.live;
+  return `<div class="card"><h2>Who pays who</h2>
+    ${X.pays.length ? X.pays.map(p => `<div class="lb"><span class="nm"><b>${esc(X.P[p.from])}</b> pays <b>${esc(X.P[p.to])}</b></span><span class="amt">${usd(p.amt)}</span></div>`).join('') : '<p class="hint">Nobody owes anybody.</p>'}
+    <p class="hint">${sk ? 'Wolf and skins added together' : 'Wolf money'}${sk ? ': ' + X.P.map((p, i) => `${esc(p)} ${money(X.tot[i])}${X.M.inn[i] ? '' : ' (no skins)'}`).join(' · ') : ''}. Fewest payments that settle everyone.</p></div>`;
+}
+const skinsSum = () => !S.skins.on ? 'Off' : (S.skins.out.length ? `${S.skins.out.length} out · ` : '') + (S.skins.mode === 'pot' ? `Everyone puts in ${usd(S.skins.pot)}` : `${usd(S.skins.per)} a skin from each player`);
+function skinsCard() {
+  if (!S.skins.on || S.players.length < 4) return '';
+  const M = skinsMoney(), P = S.players.slice(0, M.n), order = P.map((_, i) => i).filter(i => M.inn[i]).sort((a, b) => M.net[b] - M.net[a] || M.won[b] - M.won[a]);
+  if (!M.live) return `<div class="card"><h2>Skins</h2><p class="hint">Fewer than two players are in, so no skins this round.</p></div>`;
+  const note = S.skins.mode === 'pot'
+    ? `Pot ${usd(S.skins.pot * M.m)} (${usd(S.skins.pot)} from each of ${M.m}). ${M.K ? `${M.K} skin${M.K > 1 ? 's' : ''}${S.done ? '' : ' so far'}, ${usd(M.each)} each.` : `No skins yet. If nobody wins one, everyone gets their ${usd(S.skins.pot)} back.`}`
+    : `Each skin: every other player pays the winner ${usd(S.skins.per)} (${usd(M.each)} a skin).`;
+  return `<div class="card"><h2>Skins · ${skinsSum()}</h2>${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span>
+    <span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${M.won[i]} skin${M.won[i] === 1 ? '' : 's'}</span></span>
+    <span class="amt ${cls(M.net[i])}">${money(M.net[i])}</span></div>`).join('')}
+    <p class="hint">${note} Lone low gross among the players in wins a hole; ties = no skin.${M.m < M.n ? ` Not playing skins: ${P.filter((_, i) => !M.inn[i]).map(esc).join(', ')}.` : ''}</p></div>`;
+}   // Setup's Easy to read card starts folded (owner 12-10: not everyone needs it)
 const flag = (k) => localStorage.getItem('wolf.' + k + '.v1') === '1';
 const applyHc = () => { const c = document.documentElement.classList, s = scheme();
   c.toggle('hc', s === 'hc' || s === 'red'); c.toggle('red', s === 'red'); c.toggle('night', s === 'night'); c.toggle('rb', s === 'rb');
@@ -147,6 +198,18 @@ function setupView() {
   <div class="card"><h2>No-die finish</h2><div class="chips">
     ${[[0, 'Off'], [2, 'Last 2 holes'], [3, 'Last 3 holes']].map(([v, l]) => `<button class="chip ${S.noDie === v ? 'on' : ''}" data-act="nodie" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="hint">${S.noDie ? `On ${S.noDie === 3 ? '16–18' : '17–18'} there is no die: the most-down player picks and sets the bet.` : 'Every hole uses the die.'}</p></div>
+  <div class="card easycard ${skinsOpen ? 'open' : ''}"><button class="easyhead" data-act="skinsopen" aria-expanded="${skinsOpen}">
+    <span><b>Skins</b><small>${skinsSum()}</small></span><i>${skinsOpen ? '▴' : '▾'}</i></button>
+  ${skinsOpen ? `<div class="togrow"><div class="nm">Play skins for money<small>A lone low gross score wins the hole. Ties: no skin.</small></div>
+      <button class="sw ${S.skins.on ? 'on' : ''}" role="switch" aria-checked="${S.skins.on}" aria-label="Play skins for money" data-act="skinson"></button></div>
+    ${S.skins.on ? `<div class="chips">${[['pot', 'Everyone puts in'], ['per', 'Pay per skin']].map(([v, l]) => `<button class="chip ${S.skins.mode === v ? 'on' : ''}" data-act="skinmode" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="srow"><div class="nm">${S.skins.mode === 'pot' ? 'Each player puts in' : 'Each skin is worth'}<small>${S.skins.mode === 'pot' ? 'The pot is split by skins won' : 'from every other player'}</small></div>
+      <button class="step" data-act="skinamt" data-d="-1" aria-label="Less">−</button>
+      <div class="sv pay">${usd(S.skins.mode === 'pot' ? S.skins.pot : S.skins.per)}</div>
+      <button class="step" data-act="skinamt" data-d="1" aria-label="More">+</button></div>
+    <h2 class="sub2">Who's in</h2><div class="chips">${S.draft.map(x => x.trim()).filter(Boolean).map(nm => `<button class="chip ${skinIn(nm) ? 'on' : ''}" data-act="skinwho" data-n="${esc(nm)}" aria-pressed="${skinIn(nm)}">${skinIn(nm) ? '✓ ' : ''}${esc(nm)}</button>`).join('') || '<span class="hint" style="margin:0">Type the players’ names first.</span>'}</div>
+    <p class="hint">Skins are optional: tap a name to take that player out (or back in). Only players in can win or pay a skin.</p>
+    <p class="hint">${S.skins.mode === 'pot' ? `With 4 players a ${usd(S.skins.pot)} buy-in is a ${usd(S.skins.pot * 4)} pot; 5 skins would be ${usd(S.skins.pot * 4 / 5)} each. No skins at all: everyone gets their money back.` : `With 4 players a skin wins ${usd(S.skins.per * 3)}: ${usd(S.skins.per)} from each of the other three.`}</p>` : ''}` : ''}</div>
   <div class="card"><div class="h2row"><h2 class="withinfo">Money per player ${info('money', 'the money')}</h2>
     <button class="mini" data-act="payreset" ${payDefault() ? 'disabled' : ''}>Reset</button></div>
     ${TIERS.map((l, k) => `<div class="srow"><div class="nm">${tierName(k)}<small>2-man team ${usd(S.pay[k] * 1.5)}</small></div>
@@ -241,6 +304,8 @@ function finalView() {
     ${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span><span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${gross[i] ? gross[i] + ' strokes' + (full[i] ? ` (${toPar(i)})` : '') : ''}</span></span>
       <span class="amt ${cls(R.totals[i])}">${money(R.totals[i])}</span></div>`).join('')}
     <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
+  ${skinsCard()}
+  ${settleCard()}
   <p class="hint onbg" style="color:#b9c9bf;text-align:center">${lbNote}</p>
   <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
   <button class="ghost" data-act="view" data-v="board">Money hole by hole</button>
@@ -343,6 +408,8 @@ function boardView() {
     <div class="okline">${R.balanced ? '✓ Money check: balanced' : '⚠ Money check is off'}</div></div>
   <div class="card"><h2>Hole by hole</h2><table class="grid"><tr><th>#</th>${P.map(p => `<th>${esc(p.slice(0, 6))}</th>`).join('')}</tr>
     ${R.holes.map((h, i) => `<tr data-act="go" data-i="${i}"><td>${h.hole}</td>${P.map((_, k) => `<td class="${cls(h.money[k])}">${money(h.money[k])}</td>`).join('')}</tr>`).join('')}</table></div>
+  ${skinsCard()}
+  ${settleCard()}
   <button class="ghost" data-act="view" data-v="card">Scorecard &amp; gross standings</button>
   <button class="ghost" data-act="view" data-v="rules">How the game works</button>
   ${S.done ? '<button class="ghost" data-act="view" data-v="final">Final results</button>' : '<button class="primary finish" data-act="finish">Finish round</button>'}
@@ -387,8 +454,9 @@ function cardView() {
     <span class="nm">${esc(g.name)}<br><span class="hint" style="margin:0">${g.st} strokes · thru ${g.thru}</span></span>
     <span class="amt">${toPar(g.toPar)}</span></div>`).join('') : '<p class="hint">No scores yet.</p>'}</div>
   <div class="card"><table class="grid card18"><tr><th>#</th><th class="par">Par</th>${P.map(p => `<th>${esc(p.slice(0, 5))}</th>`).join('')}<th>Low</th></tr>${body}
-    <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${skins[i] || ''}</td>`).join('')}<td></td></tr></table>
-    <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.</p></div>
+    <tr class="tot"><td colspan="2">Skins</td>${P.map((_, i) => `<td>${(S.skins.on && skinsMoney().live ? (skinsMoney().inn[i] ? skinsMoney().won[i] : '–') : skins[i]) || ''}</td>`).join('')}<td></td></tr>
+    ${S.skins.on ? (() => { const M = skinsMoney(); return `<tr class="tot"><td colspan="2">Skins $</td>${P.map((_, i) => `<td class="${cls(M.net[i])}">${M.inn[i] ? money(M.net[i]) : '–'}</td>`).join('')}<td></td></tr>`; })() : ''}</table>
+    <p class="hint"><span class="sc skin">4</span> lone low = skin &nbsp; <span class="sc low">4</span> tied low = no skin. Low column: compare with the other groups.${S.skins.on && S.skins.out.length ? ' Skins rows count only the players in skins (– = out), so they can differ from the gold marks.' : ''}</p></div>
   <button class="ghost" data-act="view" data-v="board">$ Money board</button>
   <button class="ghost" data-act="view" data-v="lb">🏆 Course leaderboards</button>`;
 }
@@ -831,7 +899,7 @@ function setDie(k) {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, H = S.holes[S.cur];
-  const LOCKED = ['sc', 'roll', 'die', 'over', 'pick', 'bet', 'nodie', 'pay', 'payreset', 'acepar', 'rocaller', 'rocall', 'rodie', 'roroll', 'roredo', 'roskip', 'start'];
+  const LOCKED = ['sc', 'roll', 'die', 'over', 'pick', 'bet', 'nodie', 'pay', 'payreset', 'acepar', 'skinson', 'skinmode', 'skinamt', 'skinwho', 'rocaller', 'rocall', 'rodie', 'roroll', 'roredo', 'roskip', 'start'];
   if (S.done && LOCKED.includes(a)) return confirmBox('This round is finished, so it’s locked. Reopen it to make a change?', () => { S.done = null; save(); render(); });
   const hh = () => scoreRound(round()).holes[S.cur];
   if (a === 'view') { if (['rules', 'lb'].includes(b.dataset.v)) back = S.view; if (b.dataset.v === 'setup') S.draft = [...S.players, '', '', '', '', '', ''].slice(0, 6); S.view = b.dataset.v; }
@@ -874,6 +942,11 @@ document.addEventListener('click', (e) => {
   else if (a === 'acepar') S.acePar = !S.acePar;
   else if (a === 'hc') { const i = CYCLE.indexOf(scheme()); localStorage.setItem(HKEY2, CYCLE[(i + 1) % CYCLE.length]); applyHc(); return render(); }
   else if (a === 'easyopen') { easyOpen = !easyOpen; return render(); }
+  else if (a === 'skinsopen') { skinsOpen = !skinsOpen; return render(); }
+  else if (a === 'skinson') S.skins.on = !S.skins.on;
+  else if (a === 'skinmode') S.skins.mode = b.dataset.v;
+  else if (a === 'skinwho') { const k = b.dataset.n.trim().toLowerCase(); S.skins.out = S.skins.out.includes(k) ? S.skins.out.filter(x => x !== k) : [...S.skins.out, k]; }
+  else if (a === 'skinamt') { const k = S.skins.mode, st = k === 'pot' ? 5 : 1; S.skins[k] = Math.min(k === 'pot' ? 500 : 100, Math.max(st, S.skins[k] + st * +b.dataset.d)); }
   else if (a === 'schemeset') { localStorage.setItem(HKEY2, b.dataset.v); applyHc(); return render(); }
   else if (a === 'flag') { const k = 'wolf.' + b.dataset.v + '.v1'; localStorage.setItem(k, flag(b.dataset.v) ? '0' : '1'); applyHc(); return render(); }
   else if (a === 'easy' || a === 'easyset') { localStorage.setItem(EKEY, String(a === 'easy' ? (easyLvl() + 1) % 4 : +b.dataset.v)); applyEasy(); return render(); }
@@ -930,7 +1003,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'clearnames') return confirmBox('Clear all the player names?', () => {
     S.draft = ['', '', '', '', '', '']; save(); render(); document.querySelector('[data-name="0"]')?.focus(); });
   else if (a === 'newround') return confirmBox('Start a new round? This clears every score and die on this phone.', () => {
-    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: true, course: null, holes: blank(), cur: 0 }; followHome(); save(); render(); });
+    S = { view: 'setup', players: [], draft: [...S.players, '', '', '', '', '', ''].slice(0, 6), tee: S.tee, noDie: S.noDie, pay: [...PAY], acePar: true, skins: { ...S.skins, out: [...S.skins.out] }, course: null, holes: blank(), cur: 0 }; followHome(); save(); render(); });
   save(); render();
 });
 function renamePicks(oldP, newP) {
@@ -975,6 +1048,7 @@ loadSH();
 refreshShared(() => { loadSH(); if (['course', 'club', 'scard'].includes(S.view)) render(); });
 if (S.course && S.course.id.startsWith('atascocita-') && !S.course.group) { const [f, b] = S.course.name.split(' – ')[1].split('/'); S.course = atascocita(f, b); }   // wolf-v6 kept 3 fixed pairings   // ED/CV are not saved across reloads
 if (!Array.isArray(S.pay)) S.pay = [...PAY];
+if (!S.skins) S.skins = { ...SKD }; if (!S.skins.out) S.skins.out = [];   // rounds saved before skins money (12-18)
 if (S.acePar === undefined) S.acePar = true;   // default on (owner 2026-12-05 "Set the adaptive toggle default to on")
 if (S.pay.length < PAY.length) S.pay = [...S.pay, ...PAY.slice(S.pay.length)];   // wolf-v8 had par/birdie/eagle only
 if (S.noDie === undefined) { S.noDie = S.last3 === false ? 0 : 3; delete S.last3; }   // rounds saved before the last-2 option
