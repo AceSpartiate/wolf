@@ -82,14 +82,15 @@ const skinsSum = () => !S.skins.on ? 'Off' : (S.skins.out.length ? `${S.skins.ou
 function skinsCard() {
   if (!S.skins.on || S.players.length < 4) return '';
   const M = skinsMoney(), P = S.players.slice(0, M.n), order = P.map((_, i) => i).filter(i => M.inn[i]).sort((a, b) => M.net[b] - M.net[a] || M.won[b] - M.won[a]);
+  const pot = S.skins.mode === 'pot';   // pot: big number = payout from the pot (owner 12-18 expected $50 for 4 of 8 skins), net below
   if (!M.live) return `<div class="card"><h2>Skins</h2><p class="hint">Fewer than two players are in, so no skins this round.</p></div>`;
   const note = S.skins.mode === 'pot'
     ? `Pot ${usd(S.skins.pot * M.m)} (${usd(S.skins.pot)} from each of ${M.m}). ${M.K ? `${M.K} skin${M.K > 1 ? 's' : ''}${S.done ? '' : ' so far'}, ${Number.isInteger(M.each) ? usd(M.each) + ' each' : 'about ' + usd(Math.round(M.each)) + ' each, rounded to whole dollars'}.` : `No skins yet. If nobody wins one, everyone gets their ${usd(S.skins.pot)} back.`}`
     : `Each skin: every other player pays the winner ${usd(S.skins.per)} (${usd(M.each)} a skin).`;
   return `<div class="card"><h2>Skins · ${skinsSum()}</h2>${order.map((i, k) => `<div class="lb"><span class="pl">${k + 1}</span>
-    <span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${M.won[i]} skin${M.won[i] === 1 ? '' : 's'}</span></span>
-    <span class="amt ${cls(M.dol[i])}">${money(M.dol[i])}</span></div>`).join('')}
-    <p class="hint">${note} Lone low gross among the players in wins a hole; ties = no skin.${M.m < M.n ? ` Not playing skins: ${P.filter((_, i) => !M.inn[i]).map(esc).join(', ')}.` : ''}</p></div>`;
+    <span class="nm">${esc(P[i])}<br><span class="hint" style="margin:0">${M.won[i]} skin${M.won[i] === 1 ? '' : 's'}${pot ? ` · ${M.dol[i] >= 0 ? 'up' : 'down'} ${usd(Math.abs(M.dol[i]))} after the ${usd(S.skins.pot)} in` : ''}</span></span>
+    <span class="amt ${pot ? (M.won[i] ? 'pos' : '') : cls(M.dol[i])}">${pot ? usd(M.dol[i] + S.skins.pot) : money(M.dol[i])}</span></div>`).join('')}
+    <p class="hint">${note} ${pot ? 'Big number = paid out of the pot. Settle up uses the up/down amount. ' : ''}Lone low gross among the players in wins a hole; ties = no skin.${M.m < M.n ? ` Not playing skins: ${P.filter((_, i) => !M.inn[i]).map(esc).join(', ')}.` : ''}</p></div>`;
 }   // Setup's Easy to read card starts folded (owner 12-10: not everyone needs it)
 const flag = (k) => localStorage.getItem('wolf.' + k + '.v1') === '1';
 const applyHc = () => { const c = document.documentElement.classList, s = scheme();
